@@ -9,7 +9,6 @@
      crossorigin="anonymous"></script>
     <title>DSMNRU Previous Year Question Papers (PYQ) | Notes Store</title> 
     <script src="https://cdn.tailwindcss.com"></script>
-    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -96,9 +95,19 @@
     </style>
 </head>
 <body>
+    <!-- Top Information Banner -->
+    <div class="w-full bg-gradient-to-r from-blue-600 to-indigo-600 text-white text-center py-2.5 px-4 text-xs sm:text-sm font-medium shadow-md z-20">
+        <span class="inline-flex items-center justify-center gap-1.5">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/>
+            </svg>
+            <span><strong>INFORMATION:</strong> After you have done the payment, please wait for 25 seconds — you will automatically land on the PDF notes.</span>
+        </span>
+    </div>
+
     <canvas id="bg-canvas"></canvas>
 
-    <div id="loading-screen" class="loading-screen">
+    <div id="loading-screen" class="loading-screen hidden">
         <div class="loader"></div>
         <p class="mt-8 text-2xl md:text-3xl font-bold text-gray-700 tracking-wide animate-pulse">DSMNRU</p>
     </div>
@@ -131,14 +140,38 @@
                     <div id="breadcrumb" class="ml-0 sm:ml-4 text-gray-600 text-sm md:text-base flex-wrap"></div>
                 </nav>
                 <main id="main-content" class="container mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-                    </main>
+                </main>
             </section>
 
             <section id="notes-section" class="bg-white/80 rounded-xl shadow-lg p-6 hidden transition-all duration-300 transform border border-gray-200 backdrop-blur-sm">
                 <h2 class="text-3xl font-extrabold text-blue-600 text-center mb-2">Study Material Store</h2>
-                <p class="text-center text-gray-500 mb-8">High-quality handwritten notes & exam guides</p>
-                <div id="notes-grid" class="container mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <p class="text-center text-gray-500 mb-6">High-quality handwritten notes & exam guides</p>
+
+                <!-- Search Bar (Only visible when Premium Notes tab is open) -->
+                <div id="notes-search-wrapper" class="max-w-md mx-auto mb-8 hidden">
+                    <div class="relative flex items-center">
+                        <button type="button" id="notes-search-toggle" onclick="toggleNotesSearchInput()" aria-label="Search Premium Notes" class="p-2.5 rounded-full bg-blue-50 text-blue-600 hover:bg-blue-100 border border-blue-200 shadow-sm transition-all flex items-center justify-center shrink-0">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                            </svg>
+                        </button>
+                        <div id="notes-search-box" class="flex-1 ml-2 relative">
+                            <input
+                                type="text"
+                                id="notes-search-input"
+                                oninput="filterNotes(this.value)"
+                                placeholder="Search notes by subject or title..."
+                                class="w-full pl-3.5 pr-8 py-2 text-sm rounded-full bg-white border border-blue-200 text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 shadow-sm transition-all"
+                            />
+                            <button type="button" id="notes-search-clear" onclick="clearNotesSearch()" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 text-xs font-bold p-1" aria-label="Clear search">
+                                ✕
+                            </button>
+                        </div>
                     </div>
+                </div>
+
+                <div id="notes-grid" class="container mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                </div>
             </section>
         
             <section id="calculator-section" class="flex justify-center p-4 md:p-8 bg-white/80 rounded-xl shadow-lg transition-all duration-300 transform border border-gray-200 backdrop-blur-sm">
@@ -163,12 +196,33 @@
             </section>
         </div>
     </div>
+
+    <!-- Footer: Content Ownership and Copyright Notice -->
+    <footer class="w-full bg-white/85 border-t border-gray-200 backdrop-blur-sm mt-10 py-8 px-4 md:px-8 text-gray-600">
+        <div class="max-w-4xl mx-auto text-center space-y-3">
+            <h3 class="text-base md:text-lg font-bold text-gray-800">
+                Content Ownership and Copyright Notice
+            </h3>
+            <p class="text-xs md:text-sm leading-relaxed">
+                The content published on this website is either original material created by me or information obtained from publicly available sources. I make every effort to ensure that the information shared is accurate, informative, and useful to visitors.
+            </p>
+            <p class="text-xs md:text-sm leading-relaxed">
+                Any third-party content, references, or materials remain the property of their respective owners and are used for informational or educational purposes. Wherever applicable, appropriate credit and attribution are provided.
+            </p>
+            <p class="text-xs md:text-sm leading-relaxed">
+                If you believe any content on this website infringes your copyright or intellectual property rights, please contact me so that I can review and address your concern promptly.
+            </p>
+            <div class="pt-3 border-t border-gray-200/80 text-xs text-gray-500">
+                &copy; 2026 DSMNRU PYQ Hub &amp; Notes Store. All rights reserved.
+            </div>
+        </div>
+    </footer>
     
     <div id="message-modal" class="fixed inset-0 bg-gray-900 bg-opacity-75 flex items-center justify-center p-4 z-50 hidden transition-opacity duration-300">
         <div class="bg-white rounded-2xl shadow-2xl p-6 w-full max-w-sm md:max-w-md transform transition-all scale-95 opacity-0 duration-300 ease-out">
             <h2 id="modal-title" class="text-xl md:text-2xl font-bold mb-2 text-gray-800"></h2>
             <p id="modal-content" class="text-sm md:text-base text-gray-700 mb-4"></p>
-            <a id="modal-link" href="#" target="_blank" class="block w-full text-center bg-blue-500 hover:bg-blue-600 text-white font-semibold py-2 px-4 rounded-xl transition-all shadow-md hover:shadow-lg mt-4 hidden">Open PDF</a>
+            <a id="modal-link" href="#" target="_blank" class="block w-full text-center bg-green-600 hover:bg-green-700 text-white font-semibold py-2 px-4 rounded-xl transition-all shadow-md hover:shadow-lg mt-4 hidden">Open PDF</a>
             <button id="modal-close-btn" class="w-full bg-blue-500 hover:bg-blue-600 text-white font-semibold py-2 px-4 rounded-xl transition-all shadow-md hover:shadow-lg mt-4">
                 Close
             </button>
@@ -178,11 +232,6 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
     
     <script>
-        // --- CONFIGURATION ---
-        // Your Razorpay Key ID
-        const RAZORPAY_KEY_ID = "rzp_test_SEQgAGbQCQfCjT"; 
-        // Note: Key Secret is NOT needed for this client-side integration.
-
         window.onload = function() {
             // --- Loading screen logic ---
             const loadingScreen = document.getElementById('loading-screen');
@@ -327,42 +376,108 @@
             ];
 
             // --- DATA: PREMIUM NOTES ---
-            // Add your own notes here with price in INR
             const notesData = [
-                { 
-                    id: 'n1', 
-                    title: 'DSA Complete Handwritten Notes', 
-                    subject: 'Data Structures', 
-                    price: 49, 
-                    desc: 'Complete Stack, Queue, Trees, and Graphs notes with diagrams.',
-                    url: 'https://example.com/dsa-notes-demo.pdf' // Replace with your Drive Link
+                {
+                    id: 'n1',
+                    title: 'ML Complete Notes',
+                    subject: 'Machine Learning',
+                    price: 15,
+                    pages: 24,
+                    desc: 'Complete Machine Learning notes covering all units and key concepts.',
+                    pdfUrl: 'https://drive.google.com/file/d/1Z-KEhJ6TReaWmW9WIfDJvoK6xPDiydsl/view?usp=drivesdk',
+                    paymentLink: 'https://rzp.io/rzp/c96MEXy'
                 },
-                { 
-                    id: 'n2', 
-                    title: 'Digital Electronics All Units', 
-                    subject: 'Digital Electronics', 
-                    price: 39, 
-                    desc: 'K-Maps, Logic Gates, and Boolean Algebra solved examples.',
-                    url: 'https://example.com/de-notes-demo.pdf' 
+                {
+                    id: 'n2',
+                    title: 'Fundamental of Electrical & Electronics Engineering',
+                    subject: 'BEEE / Electrical & Electronics',
+                    price: 49,
+                    pages: 109,
+                    desc: 'Complete Fundamental of Electrical & Electronics Engineering notes covering all units, circuits, and exam concepts.',
+                    pdfUrl: '',
+                    paymentLink: 'https://rzp.io/rzp/8fw83B8'
                 },
-                { 
-                    id: 'n3', 
-                    title: 'Financial Accounting Formulas', 
-                    subject: 'Finance', 
-                    price: 29, 
-                    desc: 'Quick revision sheet for accounting formulas and ratios.',
-                    url: 'https://example.com/fa-notes-demo.pdf' 
+                {
+                    id: 'n3',
+                    title: 'Environmental Science',
+                    subject: 'Environmental Science',
+                    price: 9,
+                    pages: 12,
+                    desc: 'Complete Environmental Science notes covering ecosystems, biodiversity, pollution control, and sustainability.',
+                    pdfUrl: '',
+                    paymentLink: 'https://rzp.io/rzp/BAxAqygH'
                 },
-                { 
-                    id: 'n4', 
-                    title: 'Web Dev Interview Q&A', 
-                    subject: 'Web Technology', 
-                    price: 59, 
-                    desc: 'Top 50 HTML/CSS/JS questions asked in interviews.',
-                    url: 'https://example.com/web-notes-demo.pdf' 
+                {
+                    id: 'n4',
+                    title: 'Financial Accounting',
+                    subject: 'Financial Accounting',
+                    price: 5,
+                    pages: 7,
+                    desc: 'Complete Financial Accounting notes covering journal entries, ledgers, trial balance, and financial statements.',
+                    pdfUrl: '',
+                    paymentLink: 'https://rzp.io/rzp/BdB4yiZ'
+                },
+                {
+                    id: 'n5',
+                    title: 'AI For Finance',
+                    subject: 'Artificial Intelligence',
+                    price: 19,
+                    pages: 33,
+                    desc: 'Complete AI For Finance notes covering predictive modeling, algorithmic trading, risk analytics, and fintech applications.',
+                    pdfUrl: '',
+                    paymentLink: 'https://rzp.io/rzp/mKmzjvb'
+                },
+                {
+                    id: 'n6',
+                    title: 'DBMS Complete Notes',
+                    subject: 'Database Management System',
+                    price: 39,
+                    pages: 70,
+                    desc: 'Complete DBMS notes covering ER modeling, relational algebra, SQL queries, normalization, transactions, and concurrency control.',
+                    pdfUrl: '',
+                    paymentLink: 'https://rzp.io/rzp/WZJ7GifJ'
+                },
+                {
+                    id: 'n7',
+                    title: 'Engineering Mathematics 1st',
+                    subject: 'Mathematics 1',
+                    price: 49,
+                    pages: 55,
+                    desc: 'Complete Engineering Mathematics 1st notes covering differential calculus, matrices, vector calculus, and integration.',
+                    pdfUrl: '',
+                    paymentLink: 'https://rzp.io/rzp/3iXlKpm'
+                },
+                {
+                    id: 'n8',
+                    title: 'Engineering Mathematics 2nd',
+                    subject: 'Mathematics 2',
+                    price: 49,
+                    pages: 72,
+                    desc: 'Complete Engineering Mathematics 2nd notes covering differential equations, Laplace transforms, Fourier series, and complex variables.',
+                    pdfUrl: '',
+                    paymentLink: 'https://rzp.io/rzp/HN0RMNlQ'
+                },
+                {
+                    id: 'n9',
+                    title: 'Digital Electronics',
+                    subject: 'Digital Electronics',
+                    price: 39,
+                    pages: 51,
+                    desc: 'Complete Digital Electronics notes covering number systems, Boolean algebra, K-maps, combinational and sequential logic circuits.',
+                    pdfUrl: '',
+                    paymentLink: 'https://rzp.io/rzp/jTYG3Q2z'
+                },
+                {
+                    id: 'n10',
+                    title: 'Mathematical Foundation For AIDS',
+                    subject: 'Mathematics for AI & DS',
+                    price: 39,
+                    pages: 65,
+                    desc: 'Complete Mathematical Foundation for AIDS notes covering linear algebra, probability, statistics, and optimization.',
+                    pdfUrl: '',
+                    paymentLink: 'https://rzp.io/rzp/i2T9nh2b'
                 }
             ];
-
 
             // --- DOM ELEMENTS ---
             const mainContainer = document.getElementById('main-content');
@@ -378,12 +493,45 @@
             const notesSection = document.getElementById('notes-section');
             const tabPyq = document.getElementById('tab-pyq');
             const tabNotes = document.getElementById('tab-notes');
+            const notesSearchWrapper = document.getElementById('notes-search-wrapper');
+            const notesSearchBox = document.getElementById('notes-search-box');
+            const notesSearchInput = document.getElementById('notes-search-input');
+            const notesSearchClear = document.getElementById('notes-search-clear');
+
+            // --- NOTES SEARCH HELPERS ---
+            window.toggleNotesSearchInput = function() {
+                notesSearchBox.classList.toggle('hidden');
+                if (!notesSearchBox.classList.contains('hidden')) {
+                    notesSearchInput.focus();
+                }
+            };
+
+            window.filterNotes = function(query) {
+                const trimmed = query.trim();
+                if (trimmed.length > 0) {
+                    notesSearchClear.classList.remove('hidden');
+                } else {
+                    notesSearchClear.classList.add('hidden');
+                }
+                renderNotes(trimmed);
+            };
+
+            window.clearNotesSearch = function() {
+                notesSearchInput.value = '';
+                notesSearchClear.classList.add('hidden');
+                renderNotes('');
+                notesSearchInput.focus();
+            };
 
             // --- TAB SWITCHING LOGIC ---
             window.switchTab = function(tabName) {
                 if(tabName === 'pyq') {
                     pyqSection.classList.remove('hidden');
                     notesSection.classList.add('hidden');
+                    // Close & reset search bar when switching back to PYQ Hub
+                    notesSearchWrapper.classList.add('hidden');
+                    notesSearchInput.value = '';
+                    notesSearchClear.classList.add('hidden');
                     tabPyq.classList.replace('bg-white', 'bg-blue-600');
                     tabPyq.classList.replace('text-blue-600', 'text-white');
                     tabNotes.classList.replace('bg-blue-600', 'bg-white');
@@ -391,17 +539,18 @@
                 } else {
                     pyqSection.classList.add('hidden');
                     notesSection.classList.remove('hidden');
+                    // Show search icon & bar when Premium Notes opens
+                    notesSearchWrapper.classList.remove('hidden');
+                    notesSearchBox.classList.remove('hidden');
                     tabNotes.classList.replace('bg-white', 'bg-blue-600');
                     tabNotes.classList.replace('text-blue-600', 'text-white');
                     tabPyq.classList.replace('bg-blue-600', 'bg-white');
                     tabPyq.classList.replace('text-white', 'text-blue-600');
-                    renderNotes();
+                    renderNotes('');
                 }
             }
 
             // --- RENDER FUNCTIONS ---
-
-            // 1. Render PYQ Cards (Existing logic)
             let currentPath = [];
             const pathStack = [];
 
@@ -454,24 +603,48 @@
                 });
             }
 
-            // 2. Render Note Cards (New Logic)
-            function renderNotes() {
+            // Render Note Cards
+            function renderNotes(searchQuery = '') {
                 notesContainer.innerHTML = '';
-                notesData.forEach(note => {
+                const query = searchQuery.toLowerCase();
+                const filteredNotes = query
+                    ? notesData.filter(note =>
+                        note.title.toLowerCase().includes(query) ||
+                        note.subject.toLowerCase().includes(query) ||
+                        note.desc.toLowerCase().includes(query)
+                    )
+                    : notesData;
+
+                if (filteredNotes.length === 0) {
+                    notesContainer.innerHTML = `
+                        <div class="col-span-full text-center py-12 bg-white/70 rounded-xl border border-indigo-100">
+                            <p class="text-xl font-bold text-gray-700 mb-2">${query ? 'No Matching Notes Found' : 'No Notes Available Yet'}</p>
+                            <p class="text-gray-500 text-sm">${query ? `No notes matched "${searchQuery}". Try another keyword.` : 'New study materials and handwritten notes will be added soon!'}</p>
+                        </div>
+                    `;
+                    return;
+                }
+                filteredNotes.forEach(note => {
                     const card = document.createElement('div');
                     card.className = 'bg-white rounded-xl shadow-md p-6 flex flex-col justify-between hover:shadow-xl transition-shadow border border-indigo-100';
                     
                     card.innerHTML = `
                         <div>
-                            <div class="flex justify-between items-start mb-2">
+                            <div class="flex justify-between items-start gap-2 mb-2">
                                 <span class="bg-indigo-100 text-indigo-800 text-xs font-bold px-2 py-1 rounded uppercase tracking-wide">${note.subject}</span>
-                                <span class="text-green-600 font-bold text-lg">₹${note.price}</span>
+                                <span class="text-green-600 font-bold text-lg shrink-0">₹${note.price}</span>
                             </div>
                             <h3 class="text-xl font-bold text-gray-800 mb-2">${note.title}</h3>
+                            <div class="inline-flex items-center gap-1.5 bg-blue-50 text-blue-700 text-xs font-semibold px-2.5 py-1 rounded-md border border-blue-100 mb-3">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/>
+                                </svg>
+                                <span>${note.pages} Pages PDF</span>
+                            </div>
                             <p class="text-gray-600 text-sm mb-4">${note.desc}</p>
                         </div>
                         <button onclick="buyNote('${note.id}')" class="w-full bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-bold py-2 px-4 rounded-lg transition-all transform active:scale-95 shadow-md flex items-center justify-center">
-                            <span>Buy Now</span>
+                            <span>Buy Now • ₹${note.price}</span>
                             <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 ml-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z" />
                             </svg>
@@ -481,44 +654,28 @@
                 });
             }
 
-            // --- PAYMENT LOGIC ---
+            // --- SIMPLE NO-BACKEND PAYMENT LINK HANDLER ---
             window.buyNote = function(noteId) {
                 const note = notesData.find(n => n.id === noteId);
                 if (!note) return;
 
-                var options = {
-                    "key": RAZORPAY_KEY_ID, // Use the variable defined at top
-                    "amount": note.price * 100, // Amount in paise (e.g. 4900 paise = ₹49)
-                    "currency": "INR",
-                    "name": "DSMNRU Notes",
-                    "description": "Purchase " + note.title,
-                    "image": "https://cdn-icons-png.flaticon.com/512/2922/2922510.png",
-                    "handler": function (response){
-                        // SUCCESS HANDLER
-                        // In a real app, send response.razorpay_payment_id to your backend to verify
-                        alert("Payment Successful! Payment ID: " + response.razorpay_payment_id);
-                        
-                        // Unlock the content (Open the Drive Link)
-                        window.open(note.url, '_blank');
-                    },
-                    "prefill": {
-                        "name": "Student Name",
-                        "email": "student@example.com",
-                        "contact": "9999999999"
-                    },
-                    "theme": {
-                        "color": "#2563EB"
-                    }
-                };
-                
-                var rzp1 = new Razorpay(options);
-                rzp1.on('payment.failed', function (response){
-                    alert("Payment Failed: " + response.error.description);
-                });
-                rzp1.open();
+                if (!note.paymentLink) {
+                    showModal(
+                        'Payment Link Not Set Yet',
+                        `To enable payments for "${note.title}" (₹${note.price}), create a Payment Page in your Razorpay Dashboard, set its Redirect URL to your Google Drive PDF, and paste the link into paymentLink in index.html.`
+                    );
+                    return;
+                }
+
+                // Open the live Razorpay Payment Page in a new tab (works inside sandboxed previews & iframes)
+                const paymentWindow = window.open(note.paymentLink, '_blank', 'noopener,noreferrer');
+                if (!paymentWindow) {
+                    // Fallback if browser blocks popups
+                    window.top.location.href = note.paymentLink;
+                }
             }
 
-            // --- BREADCRUMB & NAV LOGIC (Existing) ---
+            // --- BREADCRUMB & NAV LOGIC ---
             function updateBreadcrumb() {
                 breadcrumb.innerHTML = '';
                 let pathHtml = `<span class="text-gray-600 font-bold cursor-pointer transition-colors hover:text-blue-600" onclick="navigate('home')">Home</span>`;
@@ -587,7 +744,7 @@
 
             renderCards(pyqData);
 
-            // --- Three.js Background Animation (Existing) ---
+            // --- Three.js Background Animation ---
             const canvas = document.getElementById('bg-canvas');
             const scene = new THREE.Scene();
             const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
@@ -638,7 +795,7 @@
             });
             animate();
 
-            // --- Calculator Logic (Existing) ---
+            // --- Calculator Logic ---
             const num1Input = document.getElementById('num1');
             const num2Input = document.getElementById('num2');
             const resultText = document.getElementById('result-text');
