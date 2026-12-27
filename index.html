@@ -1,257 +1,1777 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>  
+<head>
     <meta name="google-site-verification" content="zFlQRpcAyYvnB846dJ12Lj354zTMe1E5-KXOltcYbLc" />
     <meta name="monetag" content="14b78de2264254670184101774fae869">
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8613397769667223"
      crossorigin="anonymous"></script>
-    <title>DSMNRU Previous Year Question Papers (PYQ) | Notes Store</title> 
+    <title>DSMNRU Previous Year Question Papers (PYQ) | Notes Store</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@700;800;900&family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
     <style>
+        :root {
+            --vc-dark: #171715;
+            --vc-dark-deep: #11110f;
+            --vc-dark-soft: #22221f;
+            --vc-cream: #f4e8d3;
+            --vc-cream-light: #f9f3e7;
+            --vc-cream-soft: #efe0c6;
+            --vc-paper: #fdfaf4;
+            --vc-amber: #f2a93b;
+            --vc-amber-soft: #f0d097;
+            --vc-ink: #171715;
+            --vc-ink-muted: #5a574f;
+            --vc-offwhite: #edeae3;
+            --vc-ease: cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        html {
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+            background-color: var(--vc-dark);
+        }
+
         body {
             font-family: 'Inter', sans-serif;
-            background: linear-gradient(135deg, #e0f2fe 0%, #bfdbfe 100%);
-            color: #1f2937;
+            background-color: var(--vc-dark);
+            color: var(--vc-offwhite);
             min-height: 100vh;
             display: flex;
             flex-direction: column;
-            overflow-y: auto;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
         }
 
-        #bg-canvas {
+        .font-display {
+            font-family: 'Barlow Semi Condensed', 'Inter', sans-serif;
+            font-weight: 800;
+            letter-spacing: -0.025em;
+            line-height: 0.92;
+            text-transform: uppercase;
+        }
+
+        .font-editorial {
+            font-family: 'Playfair Display', Georgia, serif;
+        }
+
+        /* --- Top Information Marquee Ticker --- */
+        @keyframes marquee-scroll {
+            0% { transform: translateX(0%); }
+            100% { transform: translateX(-50%); }
+        }
+        .marquee-track {
+            display: flex;
+            width: max-content;
+            animation: marquee-scroll 34s linear infinite;
+        }
+        .marquee-container:hover .marquee-track {
+            animation-play-state: paused;
+        }
+
+        /* --- Floating Persistent VCASS Header --- */
+        .vc-floating-item {
             position: fixed;
-            top: 0;
+            top: 48px;
+            z-index: 60;
+            transition: top 0.4s var(--vc-ease), transform 0.35s var(--vc-ease), background-color 0.3s ease, box-shadow 0.3s ease;
+        }
+        @media (min-width: 768px) {
+            .vc-floating-item {
+                top: 52px;
+            }
+        }
+        body.is-scrolled .vc-floating-item,
+        body.menu-open .vc-floating-item {
+            top: 14px;
+        }
+        @media (min-width: 768px) {
+            body.is-scrolled .vc-floating-item,
+            body.menu-open .vc-floating-item {
+                top: 20px;
+            }
+        }
+
+        .vc-logo-badge {
+            background: rgba(23, 23, 21, 0.96);
+            border: 1px solid rgba(244, 232, 211, 0.12);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+            backdrop-filter: blur(12px);
+        }
+        .vc-logo-badge:hover {
+            transform: translateY(-1px);
+            border-color: rgba(242, 169, 59, 0.4);
+        }
+        .vc-logo-badge:hover .vc-emblem {
+            transform: rotate(45deg);
+        }
+        .vc-emblem {
+            transition: transform 0.7s var(--vc-ease);
+        }
+
+        .vc-menu-pill {
+            background: rgba(38, 37, 34, 0.86);
+            border: 1px solid rgba(244, 232, 211, 0.16);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+            backdrop-filter: blur(14px);
+            color: var(--vc-offwhite);
+        }
+        .vc-menu-pill:hover {
+            background: rgba(23, 23, 21, 0.98);
+            border-color: rgba(242, 169, 59, 0.45);
+        }
+        .vc-menu-circle {
+            background: var(--vc-offwhite);
+            color: var(--vc-dark);
+            transition: transform 0.35s var(--vc-ease), background-color 0.3s ease;
+        }
+        .vc-menu-pill:hover .vc-menu-circle {
+            background: var(--vc-amber-soft);
+            transform: scale(1.06);
+        }
+        .vc-burger-line {
+            display: block;
+            width: 15px;
+            height: 1.8px;
+            background-color: var(--vc-dark);
+            border-radius: 99px;
+            transition: transform 0.35s var(--vc-ease), opacity 0.25s ease;
+            transform-origin: center;
+        }
+        body.menu-open .vc-burger-line.line-1 {
+            transform: translateY(5px) rotate(45deg);
+        }
+        body.menu-open .vc-burger-line.line-2 {
+            opacity: 0;
+            transform: scaleX(0);
+        }
+        body.menu-open .vc-burger-line.line-3 {
+            transform: translateY(-5px) rotate(-45deg);
+        }
+
+        /* --- Full-Screen VCASS Menu Overlay --- */
+        #vcass-menu {
+            position: fixed;
+            inset: 0;
+            z-index: 50;
+            background: var(--vc-dark);
+            color: var(--vc-offwhite);
+            clip-path: inset(0 0 100% 0);
+            opacity: 0;
+            pointer-events: none;
+            transition: clip-path 0.65s var(--vc-ease), opacity 0.45s ease;
+            overflow-y: auto;
+            overscroll-behavior: contain;
+        }
+        #vcass-menu.is-open {
+            clip-path: inset(0 0 0% 0);
+            opacity: 1;
+            pointer-events: auto;
+        }
+        #vcass-menu .menu-stagger {
+            opacity: 0;
+            transform: translateY(22px);
+            transition: opacity 0.5s var(--vc-ease), transform 0.6s var(--vc-ease);
+        }
+        #vcass-menu.is-open .menu-stagger {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* --- VCASS Signature Dual-Text Hover Roll --- */
+        .roll-link {
+            position: relative;
+            display: inline-flex;
+            overflow: hidden;
+            line-height: 1.18;
+            vertical-align: middle;
+        }
+        .roll-link > span {
+            display: inline-block;
+            transition: transform 0.42s var(--vc-ease);
+        }
+        .roll-link > span:last-child {
+            position: absolute;
+            top: 100%;
             left: 0;
             width: 100%;
-            height: 100%;
-            z-index: -1;
+        }
+        .group:hover .roll-link > span,
+        .roll-link:hover > span {
+            transform: translateY(-100%);
         }
 
+        /* --- VCASS Signature Pill CTA Button --- */
+        .vc-pill {
+            display: inline-flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            border-radius: 9999px;
+            padding: 0.45rem 0.45rem 0.45rem 1.5rem;
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.13em;
+            text-transform: uppercase;
+            transition: transform 0.3s var(--vc-ease), background-color 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+            cursor: pointer;
+            min-height: 46px;
+        }
+        .vc-pill:active {
+            transform: scale(0.98);
+        }
+        .vc-pill-cream {
+            background: var(--vc-cream);
+            color: var(--vc-dark);
+            border: 1px solid transparent;
+            box-shadow: 0 10px 26px rgba(0, 0, 0, 0.24);
+        }
+        .vc-pill-cream:hover {
+            background: var(--vc-cream-light);
+            transform: translateY(-2px);
+        }
+        .vc-pill-cream .vc-pill-badge {
+            background: var(--vc-amber-soft);
+            color: var(--vc-dark);
+        }
+        .vc-pill-cream:hover .vc-pill-badge {
+            background: var(--vc-amber);
+        }
+
+        .vc-pill-dark {
+            background: var(--vc-dark);
+            color: var(--vc-cream);
+            border: 1px solid rgba(23, 23, 21, 0.15);
+        }
+        .vc-pill-dark:hover {
+            background: #262522;
+            transform: translateY(-2px);
+        }
+        .vc-pill-dark .vc-pill-badge {
+            background: var(--vc-amber-soft);
+            color: var(--vc-dark);
+        }
+        .vc-pill-dark:hover .vc-pill-badge {
+            background: var(--vc-amber);
+        }
+
+        .vc-pill-glass {
+            background: rgba(244, 232, 211, 0.08);
+            color: var(--vc-cream);
+            border: 1px solid rgba(244, 232, 211, 0.32);
+            backdrop-filter: blur(10px);
+        }
+        .vc-pill-glass:hover {
+            background: rgba(244, 232, 211, 0.16);
+            border-color: var(--vc-amber-soft);
+            transform: translateY(-2px);
+        }
+        .vc-pill-glass .vc-pill-badge {
+            background: rgba(244, 232, 211, 0.16);
+            color: var(--vc-cream);
+        }
+        .vc-pill-glass:hover .vc-pill-badge {
+            background: var(--vc-cream);
+            color: var(--vc-dark);
+        }
+
+        .vc-pill-badge {
+            width: 36px;
+            height: 36px;
+            border-radius: 9999px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            flex-shrink: 0;
+            transition: background-color 0.3s ease, color 0.3s ease, transform 0.3s var(--vc-ease);
+        }
+        .vc-pill-badge svg {
+            transition: transform 0.38s var(--vc-ease);
+        }
+        .vc-pill-badge .arrow-clone {
+            position: absolute;
+            transform: translateX(-180%);
+        }
+        .vc-pill:hover .vc-pill-badge .arrow-main,
+        .group:hover .vc-pill-badge .arrow-main {
+            transform: translateX(180%);
+        }
+        .vc-pill:hover .vc-pill-badge .arrow-clone,
+        .group:hover .vc-pill-badge .arrow-clone {
+            transform: translateX(0);
+        }
+
+        /* --- Glowing Warm Amber Accent Dot --- */
+        @keyframes amber-pulse {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.28); opacity: 0.72; }
+        }
+        .vc-amber-dot {
+            display: inline-block;
+            width: 9px;
+            height: 9px;
+            border-radius: 9999px;
+            background: var(--vc-amber);
+            box-shadow: 0 0 14px rgba(242, 169, 59, 0.65);
+            animation: amber-pulse 2.8s ease-in-out infinite;
+            flex-shrink: 0;
+        }
+
+        /* --- Exact 90° Right-Rotated Campus Photo Frames --- */
+        .rotated-frame {
+            position: relative;
+            overflow: hidden;
+            background: #201f1c;
+        }
+        .rotated-campus-img {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform-origin: center center;
+            /* Instant clean default before JS computes exact pixel-cover fit */
+            width: 140%;
+            height: 140%;
+            max-width: none;
+            max-height: none;
+            object-fit: cover;
+            transform: translate(-50%, -50%) rotate(90deg);
+            opacity: 0;
+            transition: opacity 0.75s var(--vc-ease);
+            user-select: none;
+            pointer-events: none;
+            image-rendering: auto;
+        }
+        .rotated-campus-img[data-rotate="0"] {
+            transform: translate(-50%, -50%) rotate(0deg);
+        }
+        .rotated-campus-img.is-ready {
+            opacity: 1;
+        }
+
+        /* Hero multi-photo smooth crossfade slides */
+        .hero-slide {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            z-index: 0;
+            transition: opacity 1.35s var(--vc-ease);
+        }
+        .hero-slide.is-active {
+            opacity: 1;
+            z-index: 1;
+        }
+        .hero-slide-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            padding: 0.4rem 0.78rem;
+            border-radius: 9999px;
+            background: rgba(23, 23, 21, 0.62);
+            border: 1px solid rgba(244, 232, 211, 0.22);
+            color: rgba(244, 232, 211, 0.78);
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            backdrop-filter: blur(10px);
+            transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease, transform 0.25s var(--vc-ease);
+            cursor: pointer;
+            min-height: 34px;
+        }
+        .hero-slide-btn:hover,
+        .hero-slide-btn.is-active {
+            background: var(--vc-cream);
+            color: var(--vc-dark);
+            border-color: var(--vc-cream);
+        }
+        .hero-slide-btn .slide-dot {
+            width: 5px;
+            height: 5px;
+            border-radius: 9999px;
+            background: currentColor;
+            opacity: 0.5;
+            transition: background-color 0.3s ease, opacity 0.3s ease;
+        }
+        .hero-slide-btn.is-active .slide-dot {
+            background: var(--vc-amber);
+            opacity: 1;
+        }
+
+        /* Hero campus photo atmospheric blend */
+        .hero-photo-grade {
+            filter: contrast(1.06) saturate(1.06) brightness(0.76);
+        }
+        .hero-vignette {
+            background:
+                radial-gradient(ellipse 85% 68% at 50% 42%, rgba(23, 23, 21, 0.14) 0%, rgba(23, 23, 21, 0.68) 72%, #171715 100%),
+                linear-gradient(to bottom, rgba(23, 23, 21, 0.76) 0%, rgba(23, 23, 21, 0.18) 28%, rgba(23, 23, 21, 0.35) 58%, rgba(23, 23, 21, 0.96) 90%, #171715 100%);
+        }
+
+        /* --- VCASS In Action Collage Tiles --- */
+        .collage-tile {
+            position: absolute;
+            border-radius: 4px;
+            overflow: hidden;
+            box-shadow: 0 24px 55px rgba(0, 0, 0, 0.52);
+            will-change: transform;
+        }
+        .collage-tile::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            background: linear-gradient(to bottom, rgba(23, 23, 21, 0.12), rgba(23, 23, 21, 0.34));
+            transition: opacity 0.5s ease;
+        }
+        .collage-tile:hover::after {
+            opacity: 0.15;
+        }
+        .collage-photo-grade {
+            filter: contrast(1.06) saturate(1.05) brightness(0.9);
+        }
+        .collage-photo-dim {
+            filter: contrast(1.04) saturate(0.92) brightness(0.62);
+        }
+
+        /* --- Masked Line & Staggered Reveal Animations --- */
+        @keyframes line-rise {
+            0% {
+                opacity: 0;
+                transform: translateY(105%);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0%);
+            }
+        }
+        .line-mask {
+            display: block;
+            overflow: hidden;
+            padding-bottom: 0.04em;
+        }
+        .line-mask > span {
+            display: block;
+            opacity: 0;
+            animation: line-rise 0.9s var(--vc-ease) forwards;
+        }
+
+        @keyframes editorial-reveal {
+            0% { opacity: 0; transform: translateY(20px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+        .animate-reveal {
+            opacity: 0;
+            animation: editorial-reveal 0.65s var(--vc-ease) forwards;
+        }
+
+        .scroll-reveal {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: opacity 0.8s var(--vc-ease), transform 0.85s var(--vc-ease);
+        }
+        .scroll-reveal.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Scroll-linked editorial statement words */
+        .scrub-word {
+            display: inline-block;
+            color: rgba(23, 23, 21, 0.24);
+            transition: color 0.35s var(--vc-ease);
+            margin-right: 0.22em;
+        }
+        .scrub-word.is-lit {
+            color: var(--vc-ink);
+        }
+
+        /* --- Note & PYQ Cards --- */
+        .vc-card {
+            background: var(--vc-paper);
+            border: 1px solid rgba(23, 23, 21, 0.1);
+            border-radius: 20px;
+            transition: transform 0.38s var(--vc-ease), box-shadow 0.38s var(--vc-ease), border-color 0.3s ease, background-color 0.3s ease;
+        }
+        .vc-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(23, 23, 21, 0.28);
+            box-shadow: 0 18px 40px rgba(23, 23, 21, 0.08);
+            background: #ffffff;
+        }
+
+        /* Loading screen */
         .loading-screen {
             position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(135deg, #e0f2fe 0%, #bfdbfe 100%);
+            inset: 0;
+            background: var(--vc-dark);
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
             z-index: 9999;
-            transition: opacity 1s ease-in-out;
+            transition: opacity 0.6s var(--vc-ease), visibility 0.6s;
         }
-
         .loading-screen.fade-out {
             opacity: 0;
+            visibility: hidden;
             pointer-events: none;
         }
 
-        .loader {
-            width: 80px;
-            height: 80px;
-            position: relative;
-        }
-
-        .loader::before {
-            content: '';
-            position: absolute;
+        /* --- VCASS-Style Smooth Cursor Follower Dot --- */
+        #vc-cursor-dot {
+            position: fixed;
             top: 0;
             left: 0;
-            width: 100%;
-            height: 100%;
-            border-radius: 50%;
-            border: 8px solid rgba(59, 130, 246, 0.2);
-            border-top-color: #3b82f6;
-            animation: spin 1s linear infinite;
+            width: 11px;
+            height: 11px;
+            margin-left: -5.5px;
+            margin-top: -5.5px;
+            border-radius: 9999px;
+            background-color: var(--vc-amber);
+            box-shadow: 0 0 0 1px rgba(23, 23, 21, 0.18), 0 0 14px rgba(242, 169, 59, 0.68);
+            pointer-events: none;
+            z-index: 9999;
+            opacity: 0;
+            display: none;
+            will-change: transform, opacity, width, height;
+            transition:
+                opacity 0.24s ease,
+                width 0.28s var(--vc-ease),
+                height 0.28s var(--vc-ease),
+                margin 0.28s var(--vc-ease),
+                background-color 0.24s ease,
+                box-shadow 0.28s ease;
+        }
+        @media (any-pointer: fine) {
+            #vc-cursor-dot {
+                display: block;
+            }
+        }
+        #vc-cursor-dot.is-visible {
+            opacity: 1;
+        }
+        #vc-cursor-dot.is-hovering {
+            width: 34px;
+            height: 34px;
+            margin-left: -17px;
+            margin-top: -17px;
+            background-color: rgba(242, 169, 59, 0.22);
+            box-shadow: 0 0 0 1.5px rgba(242, 169, 59, 0.85), 0 0 18px rgba(242, 169, 59, 0.35);
+        }
+        #vc-cursor-dot.is-text {
+            width: 6px;
+            height: 6px;
+            margin-left: -3px;
+            margin-top: -3px;
+            opacity: 0.7;
+        }
+        #vc-cursor-dot.is-pressed {
+            width: 8px;
+            height: 8px;
+            margin-left: -4px;
+            margin-top: -4px;
+            background-color: var(--vc-amber-soft);
+            box-shadow: 0 0 0 3px rgba(242, 169, 59, 0.35);
+        }
+        #vc-cursor-dot.is-hovering.is-pressed {
+            width: 26px;
+            height: 26px;
+            margin-left: -13px;
+            margin-top: -13px;
         }
 
-        .loader::after {
-            content: '';
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            width: 10px;
-            height: 10px;
-            background-color: #3b82f6;
-            border-radius: 50%;
-            transform: translate(-50%, -50%);
-            animation: pulse 1s infinite;
-        }
-
-        @keyframes spin {
-            to { transform: rotate(360deg); }
-        }
-
-        @keyframes pulse {
-            0%, 100% { transform: translate(-50%, -50%) scale(1); }
-            50% { transform: translate(-50%, -50%) scale(1.5); }
+        /* Reduced motion accessibility */
+        @media (prefers-reduced-motion: reduce) {
+            .marquee-track, .vc-amber-dot { animation: none; }
+            .line-mask > span, .animate-reveal, .scroll-reveal {
+                opacity: 1;
+                transform: none;
+                animation: none;
+                transition: none;
+            }
+            .scrub-word { color: var(--vc-ink); }
+            .collage-tile { transform: none !important; }
+            #vc-cursor-dot { transition: opacity 0.15s ease; }
         }
     </style>
 </head>
 <body>
-    <!-- Top Information Banner -->
-    <div class="w-full bg-gradient-to-r from-blue-600 to-indigo-600 text-white text-center py-2.5 px-4 text-xs sm:text-sm font-medium shadow-md z-20">
-        <span class="inline-flex items-center justify-center gap-1.5">
-            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/>
-            </svg>
-            <span><strong>INFORMATION:</strong> After you have done the payment, please wait for 25 seconds — you will automatically land on the PDF notes.</span>
+    <!-- Subtle Top Information Marquee Ticker -->
+    <div id="top-marquee" class="marquee-container relative w-full h-9 flex items-center bg-[#11110f] text-[#f4e8d3]/90 text-[11px] tracking-[0.14em] uppercase font-medium z-30 overflow-hidden whitespace-nowrap border-b border-white/10">
+        <div class="marquee-track">
+            <span class="px-7 inline-flex items-center gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-[#f2a93b]"></span><strong class="text-white">Information:</strong> After completing payment, please wait 25 seconds — you will automatically land on the PDF notes.</span>
+            <span class="px-7 opacity-40">•</span>
+            <span class="px-7">DSMNRU Academic Archive &amp; Study Material Store</span>
+            <span class="px-7 opacity-40">•</span>
+            <span class="px-7 inline-flex items-center gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-[#f2a93b]"></span><strong class="text-white">Information:</strong> After completing payment, please wait 25 seconds — you will automatically land on the PDF notes.</span>
+            <span class="px-7 opacity-40">•</span>
+            <span class="px-7">DSMNRU Academic Archive &amp; Study Material Store</span>
+            <span class="px-7 opacity-40">•</span>
+        </div>
+    </div>
+
+    <!-- Fast Optional Loading Screen (kept non-blocking for snappy preview) -->
+    <div id="loading-screen" class="loading-screen hidden" aria-hidden="true">
+        <p class="font-editorial text-3xl text-[#f4e8d3] tracking-[0.22em] uppercase">DSMNRU</p>
+    </div>
+
+    <!-- Persistent Floating Left Logo Card (VCASS Signature) -->
+    <a href="#hero" id="floating-logo" onclick="closeMenu()" aria-label="DSMNRU Home" class="vc-floating-item vc-logo-badge left-3 sm:left-6 md:left-8 rounded-xl px-3.5 sm:px-4 py-2.5 inline-flex items-center gap-2.5 text-[#edeae3]">
+        <!-- Delicate Golden Geometric Rosette Emblem -->
+        <svg class="vc-emblem w-6 h-6 sm:w-7 sm:h-7 text-[#f2a93b] shrink-0" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.15" aria-hidden="true">
+            <circle cx="18" cy="18" r="15" opacity="0.55"/>
+            <ellipse cx="18" cy="18" rx="6.2" ry="14"/>
+            <ellipse cx="18" cy="18" rx="6.2" ry="14" transform="rotate(60 18 18)"/>
+            <ellipse cx="18" cy="18" rx="6.2" ry="14" transform="rotate(120 18 18)"/>
+            <circle cx="18" cy="18" r="3" fill="currentColor" opacity="0.25"/>
+        </svg>
+        <span class="font-editorial text-lg sm:text-xl font-semibold tracking-[0.06em] leading-none">DSMNRU</span>
+    </a>
+
+    <!-- Persistent Floating Right MENU Pill Button (VCASS Signature) -->
+    <button type="button" id="floating-menu-btn" onclick="toggleMenu()" aria-expanded="false" aria-controls="vcass-menu" aria-label="Toggle navigation menu" class="vc-floating-item vc-menu-pill right-3 sm:right-6 md:right-8 rounded-full pl-5 pr-1.5 py-1.5 inline-flex items-center gap-3 min-h-[46px]">
+        <span id="menu-btn-label" class="text-[11px] sm:text-xs font-bold uppercase tracking-[0.16em]">Menu</span>
+        <span class="vc-menu-circle w-9 h-9 rounded-full flex flex-col items-center justify-center gap-[3.5px]">
+            <span class="vc-burger-line line-1"></span>
+            <span class="vc-burger-line line-2"></span>
+            <span class="vc-burger-line line-3"></span>
         </span>
-    </div>
+    </button>
 
-    <canvas id="bg-canvas"></canvas>
-
-    <div id="loading-screen" class="loading-screen hidden">
-        <div class="loader"></div>
-        <p class="mt-8 text-2xl md:text-3xl font-bold text-gray-700 tracking-wide animate-pulse">DSMNRU</p>
-    </div>
-
-    <div class="content-container p-4 md:p-8 flex-grow">
-        <header class="text-center my-8 md:my-12"> 
-            <h1 class="text-3xl md:text-5xl font-extrabold text-blue-600 drop-shadow-lg">
-                <svg xmlns="http://www.w3.org/2000/svg" class="inline-block w-10 h-10 md:w-12 md:h-12 mr-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20a1 1 0 0 1 1 1v15.5a2.5 2.5 0 0 1-2.5 2.5H6.5a2.5 2.5 0 0 1-2.5-2.5Z"/><path d="M12 5v14"/><path d="M10 5h4"/><path d="M8 19h8"/>
-                </svg>
-                DSMNRU
-            </h1>
-            <p class="mt-2 text-lg md:text-xl text-gray-600">
-                PYQ Hub & Premium Notes
-            </p>
-        </header>
-
-        <div class="flex justify-center mb-8 space-x-4">
-            <button onclick="switchTab('pyq')" id="tab-pyq" class="px-6 py-2 rounded-full font-bold bg-blue-600 text-white shadow-md transition-all">PYQ Hub</button>
-            <button onclick="switchTab('notes')" id="tab-notes" class="px-6 py-2 rounded-full font-bold bg-white text-blue-600 shadow-md hover:bg-gray-100 transition-all">Premium Notes</button>
-        </div>
-
-        <div id="main-content-container" class="space-y-8">
-            
-            <section id="pyq-section" class="bg-white/80 rounded-xl shadow-lg p-6 transition-all duration-300 transform border border-gray-200 backdrop-blur-sm">
-                <nav class="mb-6 flex flex-col sm:flex-row items-start sm:items-center justify-between">
-                    <button id="back-button" class="bg-blue-500 hover:bg-blue-600 text-white font-semibold py-2 px-4 rounded-xl transition-all shadow-md hover:shadow-lg disabled:opacity-50 disabled:cursor-not-allowed hidden mb-4 sm:mb-0">
-                        Back
+    <!-- Full-Screen VCASS Navigation Menu Overlay -->
+    <nav id="vcass-menu" aria-label="Primary Navigation">
+        <div class="min-h-screen max-w-7xl mx-auto px-5 sm:px-8 md:px-12 pt-28 pb-10 flex flex-col justify-between">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-8">
+                <!-- Column 1: Premium Notes -->
+                <div class="md:col-span-4 menu-stagger" style="transition-delay: 0.1s;">
+                    <p class="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.2em] text-[#f2a93b] mb-4">
+                        <span class="w-1.5 h-1.5 rounded-full bg-[#f2a93b]"></span>
+                        Study Material Store
+                    </p>
+                    <button type="button" onclick="menuGoToNotes()" class="group block text-left font-display text-4xl sm:text-5xl text-[#f4e8d3] mb-5 cursor-pointer">
+                        <span class="roll-link"><span>Premium Notes</span><span class="text-[#f2a93b]">Premium Notes</span></span>
                     </button>
-                    <div id="breadcrumb" class="ml-0 sm:ml-4 text-gray-600 text-sm md:text-base flex-wrap"></div>
-                </nav>
-                <main id="main-content" class="container mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-                </main>
-            </section>
-
-            <section id="notes-section" class="bg-white/80 rounded-xl shadow-lg p-6 hidden transition-all duration-300 transform border border-gray-200 backdrop-blur-sm">
-                <!-- Tutorial Video Banner (Auto-loads on Premium Notes open, clears on PYQ Hub switch) -->
-                <div id="notes-video-banner" class="max-w-sm mx-auto mb-5 hidden">
-                    <div class="bg-blue-50/90 border border-blue-200 rounded-xl p-2.5 shadow-sm text-center">
-                        <p class="text-xs font-bold text-blue-700 mb-1.5">How to Buy &amp; Download</p>
-                        <div id="notes-video-container" class="relative w-full aspect-video rounded-lg overflow-hidden bg-black shadow-inner"></div>
-                        <a href="https://www.youtube.com/watch?v=3kGQ6mnyr-w" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1.5 mt-2 px-3 py-1.5 bg-red-600 hover:bg-red-700 text-white text-xs font-semibold rounded-lg shadow-sm transition-all">
-                            <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24">
-                                <path d="M8 5v14l11-7z"/>
-                            </svg>
-                            <span>Watch Directly in Browser ↗</span>
-                        </a>
-                    </div>
-                </div>
-
-                <h2 class="text-3xl font-extrabold text-blue-600 text-center mb-2">Study Material Store</h2>
-                <p class="text-center text-gray-500 mb-6">High-quality handwritten notes & exam guides</p>
-
-                <!-- Search Bar (Only visible when Premium Notes tab is open) -->
-                <div id="notes-search-wrapper" class="max-w-md mx-auto mb-8 hidden">
-                    <div class="relative flex items-center">
-                        <button type="button" id="notes-search-toggle" onclick="toggleNotesSearchInput()" aria-label="Search Premium Notes" class="p-2.5 rounded-full bg-blue-50 text-blue-600 hover:bg-blue-100 border border-blue-200 shadow-sm transition-all flex items-center justify-center shrink-0">
-                            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                                <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
-                            </svg>
-                        </button>
-                        <div id="notes-search-box" class="flex-1 ml-2 relative">
-                            <input
-                                type="text"
-                                id="notes-search-input"
-                                oninput="filterNotes(this.value)"
-                                placeholder="Search notes by subject or title..."
-                                class="w-full pl-3.5 pr-8 py-2 text-sm rounded-full bg-white border border-blue-200 text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 shadow-sm transition-all"
-                            />
-                            <button type="button" id="notes-search-clear" onclick="clearNotesSearch()" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 text-xs font-bold p-1" aria-label="Clear search">
-                                ✕
+                    <ul class="space-y-1.5 border-t border-white/10 pt-4">
+                        <li>
+                            <button type="button" onclick="menuGoToNotes()" class="group w-full py-1.5 flex items-baseline gap-4 text-left text-base text-[#edeae3]/85 hover:text-white transition-colors cursor-pointer">
+                                <span class="text-[11px] font-mono text-[#f2a93b]/80">01</span>
+                                <span class="roll-link"><span>All Notes (10 PDFs)</span><span>All Notes (10 PDFs)</span></span>
                             </button>
-                        </div>
-                    </div>
+                        </li>
+                        <li>
+                            <button type="button" onclick="menuGoToVideo()" class="group w-full py-1.5 flex items-baseline gap-4 text-left text-base text-[#edeae3]/85 hover:text-white transition-colors cursor-pointer">
+                                <span class="text-[11px] font-mono text-[#f2a93b]/80">02</span>
+                                <span class="roll-link"><span>How to Buy &amp; Download</span><span>How to Buy &amp; Download</span></span>
+                            </button>
+                        </li>
+                        <li>
+                            <button type="button" onclick="menuSearchNotes('Mathematics')" class="group w-full py-1.5 flex items-baseline gap-4 text-left text-base text-[#edeae3]/85 hover:text-white transition-colors cursor-pointer">
+                                <span class="text-[11px] font-mono text-[#f2a93b]/80">03</span>
+                                <span class="roll-link"><span>Engineering Mathematics</span><span>Engineering Mathematics</span></span>
+                            </button>
+                        </li>
+                        <li>
+                            <button type="button" onclick="menuSearchNotes('Machine Learning')" class="group w-full py-1.5 flex items-baseline gap-4 text-left text-base text-[#edeae3]/85 hover:text-white transition-colors cursor-pointer">
+                                <span class="text-[11px] font-mono text-[#f2a93b]/80">04</span>
+                                <span class="roll-link"><span>Machine Learning Notes</span><span>Machine Learning Notes</span></span>
+                            </button>
+                        </li>
+                        <li>
+                            <button type="button" onclick="menuSearchNotes('AI')" class="group w-full py-1.5 flex items-baseline gap-4 text-left text-base text-[#edeae3]/85 hover:text-white transition-colors cursor-pointer">
+                                <span class="text-[11px] font-mono text-[#f2a93b]/80">05</span>
+                                <span class="roll-link"><span>AI For Finance</span><span>AI For Finance</span></span>
+                            </button>
+                        </li>
+                        <li>
+                            <button type="button" onclick="menuSearchNotes('DBMS')" class="group w-full py-1.5 flex items-baseline gap-4 text-left text-base text-[#edeae3]/85 hover:text-white transition-colors cursor-pointer">
+                                <span class="text-[11px] font-mono text-[#f2a93b]/80">06</span>
+                                <span class="roll-link"><span>DBMS &amp; Electronics</span><span>DBMS &amp; Electronics</span></span>
+                            </button>
+                        </li>
+                    </ul>
                 </div>
 
-                <div id="notes-grid" class="container mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Column 2: PYQ Hub Branches -->
+                <div class="md:col-span-4 menu-stagger" style="transition-delay: 0.18s;">
+                    <p class="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.2em] text-[#f2a93b] mb-4">
+                        <span class="w-1.5 h-1.5 rounded-full bg-[#f2a93b]"></span>
+                        Question Papers
+                    </p>
+                    <button type="button" onclick="menuGoToPyq()" class="group block text-left font-display text-4xl sm:text-5xl text-[#f4e8d3] mb-5 cursor-pointer">
+                        <span class="roll-link"><span>PYQ Hub</span><span class="text-[#f2a93b]">PYQ Hub</span></span>
+                    </button>
+                    <ul class="space-y-1.5 border-t border-white/10 pt-4">
+                        <li>
+                            <button type="button" onclick="menuGoToPyq()" class="group w-full py-1.5 flex items-baseline gap-4 text-left text-base text-[#edeae3]/85 hover:text-white transition-colors cursor-pointer">
+                                <span class="text-[11px] font-mono text-[#f2a93b]/80">01</span>
+                                <span class="roll-link"><span>All Branches Overview</span><span>All Branches Overview</span></span>
+                            </button>
+                        </li>
+                        <li>
+                            <button type="button" onclick="menuOpenBranch('Computer Science & Engineering')" class="group w-full py-1.5 flex items-baseline gap-4 text-left text-base text-[#edeae3]/85 hover:text-white transition-colors cursor-pointer">
+                                <span class="text-[11px] font-mono text-[#f2a93b]/80">02</span>
+                                <span class="roll-link"><span>Computer Science &amp; Engg</span><span>Computer Science &amp; Engg</span></span>
+                            </button>
+                        </li>
+                        <li>
+                            <button type="button" onclick="menuOpenBranch('ECE')" class="group w-full py-1.5 flex items-baseline gap-4 text-left text-base text-[#edeae3]/85 hover:text-white transition-colors cursor-pointer">
+                                <span class="text-[11px] font-mono text-[#f2a93b]/80">03</span>
+                                <span class="roll-link"><span>ECE</span><span>ECE</span></span>
+                            </button>
+                        </li>
+                        <li>
+                            <button type="button" onclick="menuOpenBranch('EE')" class="group w-full py-1.5 flex items-baseline gap-4 text-left text-base text-[#edeae3]/85 hover:text-white transition-colors cursor-pointer">
+                                <span class="text-[11px] font-mono text-[#f2a93b]/80">04</span>
+                                <span class="roll-link"><span>EE</span><span>EE</span></span>
+                            </button>
+                        </li>
+                        <li>
+                            <button type="button" onclick="menuOpenBranch('Civil Engineering')" class="group w-full py-1.5 flex items-baseline gap-4 text-left text-base text-[#edeae3]/85 hover:text-white transition-colors cursor-pointer">
+                                <span class="text-[11px] font-mono text-[#f2a93b]/80">05</span>
+                                <span class="roll-link"><span>Civil Engineering</span><span>Civil Engineering</span></span>
+                            </button>
+                        </li>
+                        <li>
+                            <button type="button" onclick="menuOpenBranch('Mechanical Engineering')" class="group w-full py-1.5 flex items-baseline gap-4 text-left text-base text-[#edeae3]/85 hover:text-white transition-colors cursor-pointer">
+                                <span class="text-[11px] font-mono text-[#f2a93b]/80">06</span>
+                                <span class="roll-link"><span>Mechanical Engineering</span><span>Mechanical Engineering</span></span>
+                            </button>
+                        </li>
+                    </ul>
                 </div>
-            </section>
-        
-            <section id="calculator-section" class="flex justify-center p-4 md:p-8 bg-white/80 rounded-xl shadow-lg transition-all duration-300 transform border border-gray-200 backdrop-blur-sm">
-                <div class="w-full max-w-md">
-                    <h2 class="text-2xl font-bold text-center text-blue-600 mb-4">Simple Calculator</h2>
-                    <div class="space-y-4">
-                        <div class="flex items-center space-x-4">
-                            <input type="number" id="num1" placeholder="First Number" class="w-full p-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500">
-                            <input type="number" id="num2" placeholder="Second Number" class="w-full p-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500">
-                        </div>
-                        <div class="grid grid-cols-4 gap-4">
-                            <button class="operator-btn w-full py-3 bg-blue-500 text-white font-bold rounded-lg hover:bg-blue-600 transition duration-200 shadow-md transform hover:scale-105" data-op="+">+</button>
-                            <button class="operator-btn w-full py-3 bg-blue-500 text-white font-bold rounded-lg hover:bg-blue-600 transition duration-200 shadow-md transform hover:scale-105" data-op="-">-</button>
-                            <button class="operator-btn w-full py-3 bg-blue-500 text-white font-bold rounded-lg hover:bg-blue-600 transition duration-200 shadow-md transform hover:scale-105" data-op="*">*</button>
-                            <button class="operator-btn w-full py-3 bg-blue-500 text-white font-bold rounded-lg hover:bg-blue-600 transition duration-200 shadow-md transform hover:scale-105" data-op="/">/</button>
-                        </div>
-                        <div class="mt-4 p-4 text-center rounded-lg bg-gray-100 border border-gray-200">
-                            <p id="result-text" class="text-xl font-semibold text-gray-800">Result: </p>
+
+                <!-- Column 3: Direct Display Links -->
+                <div class="md:col-span-4 menu-stagger flex flex-col justify-between" style="transition-delay: 0.26s;">
+                    <div>
+                        <p class="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.2em] text-[#f2a93b] mb-4">
+                            <span class="w-1.5 h-1.5 rounded-full bg-[#f2a93b]"></span>
+                            Explore
+                        </p>
+                        <div class="space-y-3 border-t border-white/10 pt-5">
+                            <a href="#in-action" onclick="closeMenu()" class="group block font-display text-3xl sm:text-4xl text-[#edeae3] hover:text-[#f2a93b] transition-colors">
+                                <span class="roll-link"><span>DSMNRU In Action</span><span class="text-[#f2a93b]">DSMNRU In Action</span></span>
+                            </a>
+                            <a href="#calculator-section" onclick="closeMenu()" class="group block font-display text-3xl sm:text-4xl text-[#edeae3] hover:text-[#f2a93b] transition-colors">
+                                <span class="roll-link"><span>Simple Calculator</span><span class="text-[#f2a93b]">Simple Calculator</span></span>
+                            </a>
+                            <a href="#copyright-footer" onclick="closeMenu()" class="group block font-display text-3xl sm:text-4xl text-[#edeae3] hover:text-[#f2a93b] transition-colors">
+                                <span class="roll-link"><span>Copyright Notice</span><span class="text-[#f2a93b]">Copyright Notice</span></span>
+                            </a>
+                            <a href="https://www.youtube.com/watch?v=3kGQ6mnyr-w" target="_blank" rel="noopener noreferrer" onclick="closeMenu()" class="group block font-display text-3xl sm:text-4xl text-[#edeae3]/75 hover:text-[#f2a93b] transition-colors">
+                                <span class="roll-link"><span>Tutorial Video ↗</span><span class="text-[#f2a93b]">Tutorial Video ↗</span></span>
+                            </a>
                         </div>
                     </div>
+
+                    <div class="mt-8 p-5 rounded-2xl bg-[#22221f] border border-white/10">
+                        <p class="text-xs leading-relaxed text-[#edeae3]/75 mb-4">
+                            <strong class="text-[#f4e8d3]">Payment Note:</strong> After completing payment, please wait 25 seconds — you will automatically land on the PDF notes.
+                        </p>
+                        <button type="button" onclick="menuGoToNotes()" class="vc-pill vc-pill-cream w-full">
+                            <span class="roll-link"><span>Open Notes Store</span><span>Open Notes Store</span></span>
+                            <span class="vc-pill-badge">
+                                <svg class="arrow-main w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                                <svg class="arrow-clone w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                            </span>
+                        </button>
+                    </div>
                 </div>
-            </section>
+            </div>
+
+            <div class="menu-stagger mt-12 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-[#edeae3]/55" style="transition-delay: 0.32s;">
+                <p>Dr. Shakuntala Misra National Rehabilitation University</p>
+                <p>&copy; 2026 DSMNRU PYQ Hub &amp; Notes Store</p>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ===================================================================== -->
+    <!-- SECTION 1: FULL-BLEED DARK EDITORIAL HERO (90° Right-Rotated Photo)   -->
+    <!-- ===================================================================== -->
+    <header id="hero" class="relative w-full min-h-[88vh] sm:min-h-[92vh] bg-[#171715] flex flex-col justify-end overflow-hidden pt-28 pb-16 sm:pb-24">
+        <!-- Multi-Photo Campus Background (Crossfades smoothly as unnamed-1.webp & unnamed.webp load) -->
+        <div id="hero-parallax-wrap" class="absolute -inset-y-10 inset-x-0 z-0 overflow-hidden bg-[#171715]">
+            <div class="hero-slide rotated-frame is-active" data-hero-slot="main">
+                <img
+                    id="campus-photo-img"
+                    src="https://drive.google.com/thumbnail?id=1L_MUrs9uKrNmYeos_RF1yepWFTaHuk9P&sz=w2400"
+                    alt="DSMNRU Campus"
+                    class="rotated-campus-img hero-photo-grade"
+                    data-slot="main"
+                    data-rotate="90"
+                    data-zoom="1.06"
+                    data-pan-x="0"
+                    data-pan-y="-6"
+                    referrerpolicy="no-referrer"
+                    decoding="async"
+                    loading="eager"
+                />
+            </div>
+            <div class="hero-slide rotated-frame" data-hero-slot="courtyard">
+                <img
+                    alt="DSMNRU Campus Courtyard"
+                    class="rotated-campus-img hero-photo-grade"
+                    data-slot="courtyard"
+                    data-rotate="0"
+                    data-zoom="1.05"
+                    data-pan-x="0"
+                    data-pan-y="16"
+                    referrerpolicy="no-referrer"
+                    decoding="async"
+                    loading="eager"
+                />
+            </div>
+            <div class="hero-slide rotated-frame" data-hero-slot="gate">
+                <img
+                    alt="DSMNRU Main Entrance Gate"
+                    class="rotated-campus-img hero-photo-grade"
+                    data-slot="gate"
+                    data-rotate="0"
+                    data-zoom="1.05"
+                    data-pan-x="0"
+                    data-pan-y="20"
+                    referrerpolicy="no-referrer"
+                    decoding="async"
+                    loading="eager"
+                />
+            </div>
+        </div>
+
+        <!-- Seamless Dark Editorial Vignette & Blend -->
+        <div class="hero-vignette absolute inset-0 z-[1] pointer-events-none"></div>
+
+        <!-- Subtle Warm Ambient Glow -->
+        <div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-[90vw] max-w-4xl h-64 bg-[#f2a93b]/10 blur-[120px] pointer-events-none z-[1]"></div>
+
+        <!-- Hero Content -->
+        <div class="relative z-10 max-w-7xl mx-auto w-full px-5 sm:px-8 md:px-12">
+            <div class="max-w-4xl">
+                <p class="animate-reveal inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-[#171715]/65 border border-[#f4e8d3]/15 backdrop-blur-md text-[10px] sm:text-xs font-semibold uppercase tracking-[0.2em] text-[#f4e8d3]/90 mb-5" style="animation-delay: 0.05s;">
+                    <span class="vc-amber-dot"></span>
+                    Dr. Shakuntala Misra National Rehabilitation University
+                </p>
+
+                <h1 class="font-display text-[3.35rem] sm:text-[5.2rem] md:text-[6.8rem] lg:text-[7.8rem] text-[#f4e8d3] mb-5">
+                    <span class="line-mask"><span style="animation-delay: 0.12s;">PYQ Hub Meets</span></span>
+                    <span class="line-mask"><span style="animation-delay: 0.24s;" class="text-white">Premium Notes</span></span>
+                </h1>
+
+                <p class="animate-reveal text-sm sm:text-base md:text-lg text-[#edeae3]/85 max-w-xl leading-relaxed mb-8" style="animation-delay: 0.36s;">
+                    High-quality handwritten notes, exam guides, and previous year question papers for DSMNRU students — all organized in one place.
+                </p>
+
+                <div class="animate-reveal flex flex-wrap items-center gap-3.5 sm:gap-4" style="animation-delay: 0.46s;">
+                    <button type="button" onclick="goToWorkspace('notes')" class="vc-pill vc-pill-cream group">
+                        <span class="roll-link"><span>Premium Notes</span><span>Premium Notes</span></span>
+                        <span class="vc-pill-badge">
+                            <svg class="arrow-main w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                            <svg class="arrow-clone w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                        </span>
+                    </button>
+
+                    <button type="button" onclick="goToWorkspace('pyq')" class="vc-pill vc-pill-glass group">
+                        <span class="roll-link"><span>Explore PYQ Hub</span><span>Explore PYQ Hub</span></span>
+                        <span class="vc-pill-badge">
+                            <svg class="arrow-main w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                            <svg class="arrow-clone w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                        </span>
+                    </button>
+
+                    <span class="vc-amber-dot ml-1 hidden sm:inline-block" aria-hidden="true"></span>
+                </div>
+            </div>
+
+            <!-- Subtle Hero Photo Switcher (Auto-appears when unnamed-1.webp / unnamed.webp load) -->
+            <div id="hero-slide-controls" class="hidden flex-wrap items-center gap-2 mt-7" aria-label="Switch campus photo"></div>
+        </div>
+    </header>
+
+    <!-- ===================================================================== -->
+    <!-- SECTION 2: WARM CREAM ROUNDED EDITORIAL SHEET (Notes Store & PYQ Hub) -->
+    <!-- ===================================================================== -->
+    <div id="workspace" class="relative z-10 -mt-7 sm:-mt-10 bg-[#f4e8d3] text-[#171715] rounded-t-[28px] sm:rounded-t-[44px] rounded-b-[28px] sm:rounded-b-[44px] shadow-[0_-20px_60px_rgba(0,0,0,0.35)]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-8 md:px-12 pt-12 sm:pt-16 pb-16 sm:pb-24">
+
+            <!-- VCASS-Style Scroll-Highlight Editorial Statement -->
+            <div class="max-w-4xl mx-auto text-center pb-10 sm:pb-14 mb-10 sm:mb-12 border-b border-[#171715]/12">
+                <p class="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.2em] text-[#5a574f] mb-4">
+                    <span class="vc-amber-dot"></span>
+                    DSMNRU Academic Archive
+                </p>
+                <p id="editorial-statement" class="font-display text-2xl sm:text-4xl md:text-5xl leading-[1.06] tracking-[-0.015em] text-[#171715]">
+                    Built for focused exam preparation — browse curated handwritten notes and previous year question papers across every branch.
+                </p>
+
+                <!-- Segmented Pill Tab Switcher (Premium Notes / PYQ Hub) -->
+                <div class="mt-8 inline-flex p-1.5 rounded-full bg-[#171715]/8 border border-[#171715]/12">
+                    <button type="button" onclick="switchTab('notes')" id="tab-notes" class="px-6 sm:px-8 py-2.5 rounded-full text-xs font-bold uppercase tracking-[0.14em] bg-[#171715] text-[#f4e8d3] transition-all duration-300 min-h-[42px]">
+                        Premium Notes
+                    </button>
+                    <button type="button" onclick="switchTab('pyq')" id="tab-pyq" class="px-6 sm:px-8 py-2.5 rounded-full text-xs font-bold uppercase tracking-[0.14em] text-[#171715] hover:bg-[#171715]/10 transition-all duration-300 min-h-[42px]">
+                        PYQ Hub
+                    </button>
+                </div>
+            </div>
+
+            <div id="main-content-container" class="space-y-12">
+                <!-- ================= PREMIUM NOTES SECTION ================= -->
+                <section id="notes-section" class="transition-all duration-500">
+                    <!-- Section Header Row -->
+                    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8 sm:mb-10">
+                        <div>
+                            <p class="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.18em] text-[#5a574f] mb-2">
+                                <span class="w-1.5 h-1.5 rounded-full bg-[#f2a93b]"></span>
+                                Study Material Store
+                            </p>
+                            <h2 class="font-display text-4xl sm:text-5xl md:text-6xl text-[#171715]">Premium Notes</h2>
+                        </div>
+                        <p class="text-sm sm:text-base text-[#5a574f] max-w-md md:text-right">
+                            High-quality handwritten notes &amp; exam guides. Wait 25 seconds after payment to land on your PDF automatically.
+                        </p>
+                    </div>
+
+                    <!-- Tutorial Video Banner + Search Row -->
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center mb-10">
+                        <!-- Tutorial Video Banner (Auto-loads on Premium Notes open, clears on PYQ Hub switch) -->
+                        <div id="notes-video-banner" class="lg:col-span-5 hidden">
+                            <div class="bg-[#171715] text-[#f4e8d3] rounded-2xl p-4 border border-[#171715] shadow-lg">
+                                <div class="flex items-center justify-between gap-2 mb-2.5">
+                                    <p class="inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.18em] text-[#f0d097]">
+                                        <span class="w-1.5 h-1.5 rounded-full bg-[#f2a93b]"></span>
+                                        How to Buy &amp; Download
+                                    </p>
+                                    <a href="https://www.youtube.com/watch?v=3kGQ6mnyr-w" target="_blank" rel="noopener noreferrer" class="text-[10px] font-semibold uppercase tracking-[0.12em] text-[#f4e8d3]/75 hover:text-[#f2a93b] transition-colors">
+                                        Watch in Browser ↗
+                                    </a>
+                                </div>
+                                <div id="notes-video-container" class="relative w-full aspect-video rounded-xl overflow-hidden bg-black"></div>
+                            </div>
+                        </div>
+
+                        <!-- Search Bar & Quick Subject Filters -->
+                        <div id="notes-search-wrapper" class="lg:col-span-7 hidden">
+                            <div class="bg-[#fdfaf4] border border-[#171715]/12 rounded-2xl p-5 sm:p-6">
+                                <label for="notes-search-input" class="block text-[11px] font-bold uppercase tracking-[0.18em] text-[#5a574f] mb-3">
+                                    Find Your Subject Notes
+                                </label>
+                                <div class="relative flex items-center bg-white border border-[#171715]/20 focus-within:border-[#171715] rounded-full px-3 py-1.5 transition-colors">
+                                    <button type="button" id="notes-search-toggle" onclick="toggleNotesSearchInput()" aria-label="Search Premium Notes" class="p-2 text-[#171715] hover:text-[#f2a93b] transition-colors flex items-center justify-center shrink-0">
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                            <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                                        </svg>
+                                    </button>
+                                    <div id="notes-search-box" class="flex-1 ml-1 relative">
+                                        <input
+                                            type="text"
+                                            id="notes-search-input"
+                                            oninput="filterNotes(this.value)"
+                                            placeholder="Search notes by subject or title..."
+                                            class="w-full pl-1 pr-9 py-2 text-sm bg-transparent text-[#171715] placeholder-[#7a756a] focus:outline-none"
+                                        />
+                                        <button type="button" id="notes-search-clear" onclick="clearNotesSearch()" class="hidden absolute right-1 top-1/2 -translate-y-1/2 w-7 h-7 rounded-full bg-[#f4e8d3] text-[#171715] hover:bg-[#171715] hover:text-[#f4e8d3] text-xs font-bold flex items-center justify-center transition-colors" aria-label="Clear search">
+                                            ✕
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="flex flex-wrap items-center gap-2 mt-4">
+                                    <span class="text-[10px] font-bold uppercase tracking-[0.14em] text-[#5a574f] mr-1">Quick:</span>
+                                    <button type="button" onclick="applyQuickSearch('')" class="px-3 py-1 rounded-full text-[11px] font-semibold bg-[#f4e8d3] text-[#171715] hover:bg-[#171715] hover:text-[#f4e8d3] transition-colors">All (10)</button>
+                                    <button type="button" onclick="applyQuickSearch('Mathematics')" class="px-3 py-1 rounded-full text-[11px] font-semibold bg-[#f4e8d3] text-[#171715] hover:bg-[#171715] hover:text-[#f4e8d3] transition-colors">Maths</button>
+                                    <button type="button" onclick="applyQuickSearch('DBMS')" class="px-3 py-1 rounded-full text-[11px] font-semibold bg-[#f4e8d3] text-[#171715] hover:bg-[#171715] hover:text-[#f4e8d3] transition-colors">DBMS</button>
+                                    <button type="button" onclick="applyQuickSearch('Electronics')" class="px-3 py-1 rounded-full text-[11px] font-semibold bg-[#f4e8d3] text-[#171715] hover:bg-[#171715] hover:text-[#f4e8d3] transition-colors">Electronics</button>
+                                    <button type="button" onclick="applyQuickSearch('AI')" class="px-3 py-1 rounded-full text-[11px] font-semibold bg-[#f4e8d3] text-[#171715] hover:bg-[#171715] hover:text-[#f4e8d3] transition-colors">AI / ML</button>
+                                    <button type="button" onclick="applyQuickSearch('Accounting')" class="px-3 py-1 rounded-full text-[11px] font-semibold bg-[#f4e8d3] text-[#171715] hover:bg-[#171715] hover:text-[#f4e8d3] transition-colors">Accounting</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Notes Cards Grid -->
+                    <div id="notes-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6"></div>
+                </section>
+
+                <!-- ================= PYQ HUB SECTION ================= -->
+                <section id="pyq-section" class="hidden transition-all duration-300">
+                    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+                        <div>
+                            <p class="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.18em] text-[#5a574f] mb-2">
+                                <span class="w-1.5 h-1.5 rounded-full bg-[#f2a93b]"></span>
+                                Previous Year Papers
+                            </p>
+                            <h2 class="font-display text-4xl sm:text-5xl md:text-6xl text-[#171715]">PYQ Hub</h2>
+                        </div>
+                        <p class="text-sm sm:text-base text-[#5a574f] max-w-md md:text-right">
+                            Select your engineering branch, specialization, and semester to view or download available question papers.
+                        </p>
+                    </div>
+
+                    <nav class="mb-7 p-3.5 sm:p-4 rounded-2xl bg-[#fdfaf4] border border-[#171715]/12 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+                        <div id="breadcrumb" class="text-[#5a574f] text-xs font-semibold uppercase tracking-[0.12em] flex flex-wrap items-center gap-1"></div>
+                        <button type="button" id="back-button" class="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-[#171715] hover:bg-[#2b2a26] text-[#f4e8d3] text-xs font-bold uppercase tracking-[0.14em] transition-all disabled:opacity-50 disabled:cursor-not-allowed hidden min-h-[38px]">
+                            <span>← Back</span>
+                        </button>
+                    </nav>
+
+                    <main id="main-content" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6"></main>
+                </section>
+            </div>
         </div>
     </div>
 
+    <!-- ===================================================================== -->
+    <!-- SECTION 3: "DSMNRU IN ACTION" DARK COLLAGE (Exact VCASS Screenshot!)  -->
+    <!-- ===================================================================== -->
+    <section id="in-action" class="relative w-full min-h-[78vh] sm:min-h-[92vh] bg-[#171715] overflow-hidden flex items-center justify-center py-24 sm:py-32">
+        <!-- Staggered Edge-Bleeding Parallax Collage Tiles (Blends main, unnamed-1.webp & unnamed.webp) -->
+        <div class="absolute inset-0 pointer-events-none" aria-hidden="true">
+            <!-- Top-Left Wide Tile: Main Entrance Gate (unnamed.webp) -->
+            <div class="collage-tile rotated-frame top-[-4%] left-[-3%] w-[45%] sm:w-[28%] h-[28%] sm:h-[37%]" data-parallax="-0.14">
+                <img alt="" class="rotated-campus-img collage-photo-grade" data-slot="gate" data-allow-fallback="true" data-rotate="0" data-zoom="1.12" data-pan-x="0" data-pan-y="20" data-fallback-zoom="1.55" data-fallback-pan-x="-34" data-fallback-pan-y="-12" referrerpolicy="no-referrer" loading="lazy" />
+            </div>
+
+            <!-- Top-Mid-Left Accent Slice (Desktop): Campus Courtyard (unnamed-1.webp) -->
+            <div class="collage-tile rotated-frame hidden md:block top-[-8%] left-[29%] w-[14%] h-[20%]" data-parallax="0.1">
+                <img alt="" class="rotated-campus-img collage-photo-grade" data-slot="courtyard" data-allow-fallback="true" data-rotate="0" data-zoom="1.35" data-pan-x="-8" data-pan-y="16" data-fallback-zoom="1.9" data-fallback-pan-x="0" data-fallback-pan-y="-25" referrerpolicy="no-referrer" loading="lazy" />
+            </div>
+
+            <!-- Top-Right Corner Tile: Main Campus (90° right-rotated) -->
+            <div class="collage-tile rotated-frame top-[-5%] right-[-2%] w-[40%] sm:w-[22%] h-[24%] sm:h-[26%]" data-parallax="-0.1">
+                <img alt="" class="rotated-campus-img collage-photo-grade" data-slot="main" data-rotate="90" data-zoom="1.65" data-pan-x="36" data-pan-y="-10" referrerpolicy="no-referrer" loading="lazy" />
+            </div>
+
+            <!-- Center Dimmed Tile Directly Behind Headline: Campus Courtyard (unnamed-1.webp) -->
+            <div class="collage-tile rotated-frame top-[16%] sm:top-[18%] left-[44%] sm:left-[45%] w-[46%] sm:w-[25%] h-[28%] sm:h-[34%]" data-parallax="0.06">
+                <img alt="" class="rotated-campus-img collage-photo-dim" data-slot="courtyard" data-allow-fallback="true" data-rotate="0" data-zoom="1.18" data-pan-x="0" data-pan-y="14" data-fallback-zoom="1.35" data-fallback-pan-x="0" data-fallback-pan-y="0" referrerpolicy="no-referrer" loading="lazy" />
+            </div>
+
+            <!-- Bottom-Left Large Feature Tile: Campus Courtyard (unnamed-1.webp) -->
+            <div class="collage-tile rotated-frame bottom-[-3%] left-[2%] sm:left-[3%] w-[48%] sm:w-[34%] h-[31%] sm:h-[41%]" data-parallax="0.14">
+                <img alt="" class="rotated-campus-img collage-photo-grade" data-slot="courtyard" data-allow-fallback="true" data-rotate="0" data-zoom="1.08" data-pan-x="-4" data-pan-y="16" data-fallback-zoom="1.15" data-fallback-pan-x="-10" data-fallback-pan-y="10" referrerpolicy="no-referrer" loading="lazy" />
+            </div>
+
+            <!-- Bottom-Center Tile (Desktop): Main Campus (90° right-rotated) -->
+            <div class="collage-tile rotated-frame hidden md:block bottom-[-4%] left-[45%] w-[24%] h-[27%]" data-parallax="-0.09">
+                <img alt="" class="rotated-campus-img collage-photo-grade" data-slot="main" data-rotate="90" data-zoom="1.75" data-pan-x="4" data-pan-y="22" referrerpolicy="no-referrer" loading="lazy" />
+            </div>
+
+            <!-- Bottom-Right Tile: Main Entrance Gate (unnamed.webp) -->
+            <div class="collage-tile rotated-frame bottom-[-2%] right-[2%] sm:right-[4%] w-[44%] sm:w-[25%] h-[28%] sm:h-[38%]" data-parallax="0.12">
+                <img alt="" class="rotated-campus-img collage-photo-grade" data-slot="gate" data-allow-fallback="true" data-rotate="0" data-zoom="1.18" data-pan-x="4" data-pan-y="22" data-fallback-zoom="1.4" data-fallback-pan-x="28" data-fallback-pan-y="8" referrerpolicy="no-referrer" loading="lazy" />
+            </div>
+        </div>
+
+        <!-- Soft Center Readability Wash -->
+        <div class="absolute inset-0 pointer-events-none bg-[radial-gradient(ellipse_75%_45%_at_50%_50%,rgba(23,23,21,0.58)_0%,rgba(23,23,21,0.1)_75%,rgba(23,23,21,0.45)_100%)]"></div>
+
+        <!-- Massive Centered Headline + Cream Pill CTA + Amber Dot -->
+        <div class="scroll-reveal relative z-10 text-center px-4 max-w-6xl mx-auto">
+            <h2 class="font-display text-[3.4rem] sm:text-[5.8rem] md:text-[7.6rem] lg:text-[9.2rem] text-[#edeae3] tracking-[-0.03em] leading-[0.88] drop-shadow-[0_12px_36px_rgba(0,0,0,0.65)] mb-7 sm:mb-9">
+                DSMNRU IN ACTION
+            </h2>
+            <div class="inline-flex items-center justify-center gap-5 sm:gap-7">
+                <button type="button" onclick="goToWorkspace('notes')" class="vc-pill vc-pill-cream group">
+                    <span class="roll-link"><span>Explore Notes</span><span>Explore Notes</span></span>
+                    <span class="vc-pill-badge">
+                        <svg class="arrow-main w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                        <svg class="arrow-clone w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                    </span>
+                </button>
+                <span class="vc-amber-dot" aria-hidden="true"></span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Editorial Campus Gallery Strip (Auto-reveals when unnamed-1.webp / unnamed.webp load) -->
+    <section id="campus-gallery" class="hidden relative z-10 w-full bg-[#171715] px-5 sm:px-8 md:px-12 pb-16 sm:pb-24">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-7 border-t border-white/10 pt-10">
+                <div>
+                    <p class="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.2em] text-[#f2a93b] mb-2">
+                        <span class="w-1.5 h-1.5 rounded-full bg-[#f2a93b]"></span>
+                        Around Campus
+                    </p>
+                    <h3 class="font-display text-3xl sm:text-4xl text-[#f4e8d3]">DSMNRU Glimpses</h3>
+                </div>
+                <p class="text-xs sm:text-sm text-[#edeae3]/60">Dr. Shakuntala Misra National Rehabilitation University, Lucknow</p>
+            </div>
+
+            <div id="campus-gallery-grid" class="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6">
+                <figure class="group relative rounded-2xl overflow-hidden border border-white/10 bg-[#201f1c] aspect-[16/10]" data-gallery-slot="main">
+                    <div class="w-full h-full transition-transform duration-700 ease-out group-hover:scale-[1.04]">
+                        <div class="rotated-frame w-full h-full">
+                            <img alt="DSMNRU Main Campus" class="rotated-campus-img collage-photo-grade" data-slot="main" data-rotate="90" data-zoom="1.05" data-pan-x="0" data-pan-y="-4" referrerpolicy="no-referrer" loading="lazy" />
+                        </div>
+                    </div>
+                    <figcaption class="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-[#11110f]/90 via-[#11110f]/45 to-transparent flex items-center justify-between text-[11px] font-semibold uppercase tracking-[0.14em] text-[#f4e8d3]">
+                        <span>DSMNRU Campus</span>
+                        <span class="gallery-index font-mono text-[#f2a93b]">01</span>
+                    </figcaption>
+                </figure>
+
+                <figure class="hidden group relative rounded-2xl overflow-hidden border border-white/10 bg-[#201f1c] aspect-[16/10]" data-gallery-slot="courtyard">
+                    <div class="w-full h-full transition-transform duration-700 ease-out group-hover:scale-[1.04]">
+                        <div class="rotated-frame w-full h-full">
+                            <img alt="DSMNRU Campus Courtyard" class="rotated-campus-img collage-photo-grade" data-slot="courtyard" data-rotate="0" data-zoom="1.04" data-pan-x="0" data-pan-y="16" referrerpolicy="no-referrer" loading="lazy" />
+                        </div>
+                    </div>
+                    <figcaption class="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-[#11110f]/90 via-[#11110f]/45 to-transparent flex items-center justify-between text-[11px] font-semibold uppercase tracking-[0.14em] text-[#f4e8d3]">
+                        <span>Campus Courtyard</span>
+                        <span class="gallery-index font-mono text-[#f2a93b]">02</span>
+                    </figcaption>
+                </figure>
+
+                <figure class="hidden group relative rounded-2xl overflow-hidden border border-white/10 bg-[#201f1c] aspect-[16/10]" data-gallery-slot="gate">
+                    <div class="w-full h-full transition-transform duration-700 ease-out group-hover:scale-[1.04]">
+                        <div class="rotated-frame w-full h-full">
+                            <img alt="DSMNRU Main Entrance Gate" class="rotated-campus-img collage-photo-grade" data-slot="gate" data-rotate="0" data-zoom="1.04" data-pan-x="0" data-pan-y="20" referrerpolicy="no-referrer" loading="lazy" />
+                        </div>
+                    </div>
+                    <figcaption class="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-[#11110f]/90 via-[#11110f]/45 to-transparent flex items-center justify-between text-[11px] font-semibold uppercase tracking-[0.14em] text-[#f4e8d3]">
+                        <span>Main Entrance Gate</span>
+                        <span class="gallery-index font-mono text-[#f2a93b]">03</span>
+                    </figcaption>
+                </figure>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SECTION 4: WARM CREAM QUICK UTILITY SHEET (Simple Calculator)         -->
+    <!-- ===================================================================== -->
+    <section id="calculator-section" class="relative z-10 bg-[#f4e8d3] text-[#171715] rounded-t-[28px] sm:rounded-t-[44px] py-16 sm:py-24 px-4 sm:px-8 md:px-12">
+        <div class="scroll-reveal max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+            <div class="lg:col-span-6">
+                <p class="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.2em] text-[#5a574f] mb-3">
+                    <span class="vc-amber-dot"></span>
+                    Quick Utility
+                </p>
+                <h2 class="font-display text-4xl sm:text-6xl text-[#171715] mb-4">Simple Calculator</h2>
+                <p class="text-sm sm:text-base text-[#5a574f] max-w-md leading-relaxed">
+                    Run fast checks while revising formulas or totaling your notes — right inside the hub.
+                </p>
+            </div>
+
+            <div class="lg:col-span-6">
+                <div class="bg-[#fdfaf4] border border-[#171715]/12 rounded-3xl p-6 sm:p-8 shadow-[0_18px_45px_rgba(23,23,21,0.08)]">
+                    <div class="space-y-4">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <input type="number" id="num1" placeholder="First Number" class="w-full px-4 py-3.5 rounded-2xl bg-white border border-[#171715]/18 text-[#171715] text-sm font-medium placeholder-[#7a756a] focus:outline-none focus:border-[#171715] transition-colors">
+                            <input type="number" id="num2" placeholder="Second Number" class="w-full px-4 py-3.5 rounded-2xl bg-white border border-[#171715]/18 text-[#171715] text-sm font-medium placeholder-[#7a756a] focus:outline-none focus:border-[#171715] transition-colors">
+                        </div>
+                        <div class="grid grid-cols-4 gap-3">
+                            <button type="button" class="operator-btn w-full py-3.5 rounded-2xl bg-[#171715] text-[#f4e8d3] text-lg font-bold hover:bg-[#f2a93b] hover:text-[#171715] transition-all active:scale-95 min-h-[50px]" data-op="+">+</button>
+                            <button type="button" class="operator-btn w-full py-3.5 rounded-2xl bg-[#171715] text-[#f4e8d3] text-lg font-bold hover:bg-[#f2a93b] hover:text-[#171715] transition-all active:scale-95 min-h-[50px]" data-op="-">−</button>
+                            <button type="button" class="operator-btn w-full py-3.5 rounded-2xl bg-[#171715] text-[#f4e8d3] text-lg font-bold hover:bg-[#f2a93b] hover:text-[#171715] transition-all active:scale-95 min-h-[50px]" data-op="*">×</button>
+                            <button type="button" class="operator-btn w-full py-3.5 rounded-2xl bg-[#171715] text-[#f4e8d3] text-lg font-bold hover:bg-[#f2a93b] hover:text-[#171715] transition-all active:scale-95 min-h-[50px]" data-op="/">÷</button>
+                        </div>
+                        <div class="mt-2 px-5 py-4 rounded-2xl bg-[#171715] text-[#f4e8d3] flex items-center justify-between">
+                            <span class="text-[10px] font-bold uppercase tracking-[0.18em] text-[#f0d097]">Output</span>
+                            <p id="result-text" class="text-base sm:text-lg font-semibold text-white">Result: </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SECTION 5: VCASS-STYLE DEEP CHARCOAL FOOTER                           -->
+    <!-- ===================================================================== -->
     <!-- Footer: Content Ownership and Copyright Notice -->
-    <footer class="w-full bg-white/85 border-t border-gray-200 backdrop-blur-sm mt-10 py-8 px-4 md:px-8 text-gray-600">
-        <div class="max-w-4xl mx-auto text-center space-y-3">
-            <h3 class="text-base md:text-lg font-bold text-gray-800">
-                Content Ownership and Copyright Notice
-            </h3>
-            <p class="text-xs md:text-sm leading-relaxed">
-                The content published on this website is either original material created by me or information obtained from publicly available sources. I make every effort to ensure that the information shared is accurate, informative, and useful to visitors.
-            </p>
-            <p class="text-xs md:text-sm leading-relaxed">
-                Any third-party content, references, or materials remain the property of their respective owners and are used for informational or educational purposes. Wherever applicable, appropriate credit and attribution are provided.
-            </p>
-            <p class="text-xs md:text-sm leading-relaxed">
-                If you believe any content on this website infringes your copyright or intellectual property rights, please contact me so that I can review and address your concern promptly.
-            </p>
-            <div class="pt-3 border-t border-gray-200/80 text-xs text-gray-500">
-                &copy; 2026 DSMNRU PYQ Hub &amp; Notes Store. All rights reserved.
+    <footer id="copyright-footer" class="relative z-20 -mt-7 sm:-mt-10 w-full bg-[#171715] text-[#d4d0c7] rounded-t-[28px] sm:rounded-t-[44px] pt-16 sm:pt-20 pb-10 px-5 sm:px-8 md:px-12 overflow-hidden">
+        <div class="scroll-reveal max-w-7xl mx-auto">
+            <!-- Top Footer Row -->
+            <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-8 pb-12 border-b border-white/12">
+                <div>
+                    <div class="inline-flex items-center gap-3 text-[#f4e8d3] mb-3">
+                        <svg class="w-8 h-8 text-[#f2a93b]" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.15" aria-hidden="true">
+                            <circle cx="18" cy="18" r="15" opacity="0.55"/>
+                            <ellipse cx="18" cy="18" rx="6.2" ry="14"/>
+                            <ellipse cx="18" cy="18" rx="6.2" ry="14" transform="rotate(60 18 18)"/>
+                            <ellipse cx="18" cy="18" rx="6.2" ry="14" transform="rotate(120 18 18)"/>
+                        </svg>
+                        <span class="font-editorial text-2xl sm:text-3xl font-semibold tracking-[0.06em]">DSMNRU</span>
+                    </div>
+                    <p class="text-xs sm:text-sm text-[#edeae3]/65 max-w-sm">
+                        Dr. Shakuntala Misra National Rehabilitation University — PYQ Hub &amp; Premium Notes Store.
+                    </p>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-x-6 gap-y-3 text-xs font-bold uppercase tracking-[0.14em] text-[#f4e8d3]">
+                    <button type="button" onclick="goToWorkspace('notes')" class="group hover:text-[#f2a93b] transition-colors"><span class="roll-link"><span>Premium Notes</span><span class="text-[#f2a93b]">Premium Notes</span></span></button>
+                    <button type="button" onclick="goToWorkspace('pyq')" class="group hover:text-[#f2a93b] transition-colors"><span class="roll-link"><span>PYQ Hub</span><span class="text-[#f2a93b]">PYQ Hub</span></span></button>
+                    <a href="#in-action" class="group hover:text-[#f2a93b] transition-colors"><span class="roll-link"><span>In Action</span><span class="text-[#f2a93b]">In Action</span></span></a>
+                    <a href="#calculator-section" class="group hover:text-[#f2a93b] transition-colors"><span class="roll-link"><span>Calculator</span><span class="text-[#f2a93b]">Calculator</span></span></a>
+                    <a href="https://www.youtube.com/watch?v=3kGQ6mnyr-w" target="_blank" rel="noopener noreferrer" class="group hover:text-[#f2a93b] transition-colors"><span class="roll-link"><span>Tutorial ↗</span><span class="text-[#f2a93b]">Tutorial ↗</span></span></a>
+                </div>
+            </div>
+
+            <!-- Middle Row: Exact Copyright & Ownership Notice -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 py-12 border-b border-white/12">
+                <div class="lg:col-span-4">
+                    <p class="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.18em] text-[#f2a93b] mb-3">
+                        <span class="w-1.5 h-1.5 rounded-full bg-[#f2a93b]"></span>
+                        Legal &amp; Attribution
+                    </p>
+                    <h3 class="font-display text-2xl sm:text-3xl text-white">
+                        Content Ownership and Copyright Notice
+                    </h3>
+                </div>
+                <div class="lg:col-span-8 space-y-3.5 text-xs sm:text-sm leading-relaxed text-[#edeae3]/68">
+                    <p>
+                        The content published on this website is either original material created by me or information obtained from publicly available sources. I make every effort to ensure that the information shared is accurate, informative, and useful to visitors.
+                    </p>
+                    <p>
+                        Any third-party content, references, or materials remain the property of their respective owners and are used for informational or educational purposes. Wherever applicable, appropriate credit and attribution are provided.
+                    </p>
+                    <p>
+                        If you believe any content on this website infringes your copyright or intellectual property rights, please contact me so that I can review and address your concern promptly.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Bottom Row -->
+            <div class="pt-7 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] uppercase tracking-[0.16em] text-[#edeae3]/50">
+                <span>&copy; 2026 DSMNRU PYQ Hub &amp; Notes Store. All rights reserved.</span>
+                <a href="#hero" class="inline-flex items-center gap-2 text-[#f4e8d3]/80 hover:text-[#f2a93b] transition-colors font-semibold">
+                    <span>Back to Top</span>
+                    <span class="w-7 h-7 rounded-full border border-white/20 flex items-center justify-center">↑</span>
+                </a>
             </div>
         </div>
     </footer>
-    
-    <div id="message-modal" class="fixed inset-0 bg-gray-900 bg-opacity-75 flex items-center justify-center p-4 z-50 hidden transition-opacity duration-300">
-        <div class="bg-white rounded-2xl shadow-2xl p-6 w-full max-w-sm md:max-w-md transform transition-all scale-95 opacity-0 duration-300 ease-out">
-            <h2 id="modal-title" class="text-xl md:text-2xl font-bold mb-2 text-gray-800"></h2>
-            <p id="modal-content" class="text-sm md:text-base text-gray-700 mb-4"></p>
-            <a id="modal-link" href="#" target="_blank" class="block w-full text-center bg-green-600 hover:bg-green-700 text-white font-semibold py-2 px-4 rounded-xl transition-all shadow-md hover:shadow-lg mt-4 hidden">Open PDF</a>
-            <button id="modal-close-btn" class="w-full bg-blue-500 hover:bg-blue-600 text-white font-semibold py-2 px-4 rounded-xl transition-all shadow-md hover:shadow-lg mt-4">
+
+    <!-- VCASS-Styled PDF / Info Modal -->
+    <div id="message-modal" class="fixed inset-0 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4 z-[80] hidden transition-opacity duration-300" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="bg-[#fdfaf4] border border-[#171715]/15 rounded-3xl p-6 sm:p-8 w-full max-w-sm md:max-w-md shadow-2xl transform transition-all scale-95 opacity-0 duration-300 ease-out text-[#171715]">
+            <p class="inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.18em] text-[#5a574f] mb-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-[#f2a93b]"></span>
+                DSMNRU Archive
+            </p>
+            <h2 id="modal-title" class="font-display text-2xl sm:text-3xl text-[#171715] mb-3 leading-tight"></h2>
+            <p id="modal-content" class="text-sm text-[#5a574f] mb-6 leading-relaxed"></p>
+            <a id="modal-link" href="#" target="_blank" rel="noopener noreferrer" class="vc-pill vc-pill-dark w-full mb-3 hidden">
+                <span>Open PDF</span>
+                <span class="vc-pill-badge">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+                </span>
+            </a>
+            <button type="button" id="modal-close-btn" class="w-full py-3 px-5 rounded-full border border-[#171715]/25 hover:border-[#171715] hover:bg-[#f4e8d3] text-[#171715] text-xs font-bold uppercase tracking-[0.15em] transition-all">
                 Close
             </button>
         </div>
     </div>
 
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-    
+    <!-- VCASS-Style Smooth Following Cursor Dot (Desktop / Trackpad) -->
+    <div id="vc-cursor-dot" aria-hidden="true"></div>
+
     <script>
-        window.onload = function() {
-            // --- Loading screen logic ---
-            const loadingScreen = document.getElementById('loading-screen');
-            setTimeout(() => {
-                loadingScreen.classList.add('fade-out');
-            }, 2000);
+        // =========================================================================
+        // 1. MULTI-PHOTO CAMPUS LOADER (0° & 90° ROTATED) + HERO CROSSFADE
+        // =========================================================================
+        function buildDriveSources(fileId, rotate = 0) {
+            if (!fileId) return [];
+            const cleanId = String(fileId).trim();
+            return [
+                { url: `https://drive.google.com/thumbnail?id=${cleanId}&sz=w2400`, rotate },
+                { url: `https://lh3.googleusercontent.com/d/${cleanId}=w2400`, rotate },
+                { url: `https://lh3.googleusercontent.com/d/${cleanId}=w1600`, rotate },
+                { url: `https://drive.google.com/uc?export=view&id=${cleanId}`, rotate }
+            ];
+        }
+
+        const CAMPUS_PHOTO_SLOTS = {
+            main: {
+                label: 'DSMNRU Campus',
+                sources: [
+                    ...buildDriveSources('1L_MUrs9uKrNmYeos_RF1yepWFTaHuk9P', 90),
+                    { url: 'Photo_3.jpg', rotate: 90 },
+                    { url: 'photo_3.jpg', rotate: 90 },
+                    { url: 'Photo_3.webp', rotate: 90 },
+                    { url: 'Photo.webp', rotate: 0 }
+                ]
+            },
+            courtyard: {
+                label: 'Campus Courtyard',
+                sources: [
+                    // Optional: paste Google Drive file ID for unnamed-1.webp below to preview directly
+                    ...buildDriveSources('', 0),
+                    { url: 'unnamed-1.webp', rotate: 0 },
+                    { url: 'Unnamed-1.webp', rotate: 0 },
+                    { url: 'images/unnamed-1.webp', rotate: 0 },
+                    { url: 'assets/unnamed-1.webp', rotate: 0 },
+                    { url: 'photo3.jpg', rotate: 0 },
+                    { url: 'photo3.webp', rotate: 0 }
+                ]
+            },
+            gate: {
+                label: 'Main Entrance Gate',
+                sources: [
+                    // Optional: paste Google Drive file ID for unnamed.webp below to preview directly
+                    ...buildDriveSources('', 0),
+                    { url: 'unnamed.webp', rotate: 0 },
+                    { url: 'Unnamed.webp', rotate: 0 },
+                    { url: 'images/unnamed.webp', rotate: 0 },
+                    { url: 'assets/unnamed.webp', rotate: 0 },
+                    { url: 'photo2.jpg', rotate: 0 },
+                    { url: 'photo2.webp', rotate: 0 }
+                ]
+            }
+        };
+
+        const campusSlotWinners = {};
+        const unlockedExtraSlots = new Set();
+        const HERO_SLIDE_ORDER = ['main', 'courtyard', 'gate'];
+        let activeHeroSlot = 'main';
+        let heroSlideTimer = null;
+
+        // Computes exact pixel-cover dimensions for an image rotated 0° or 90° clockwise
+        window.fitRotatedCampusPhoto = function(img) {
+            try {
+                const frame = img && img.parentElement;
+                if (!frame || !img.naturalWidth || !img.naturalHeight) return;
+                const W = frame.clientWidth;
+                const H = frame.clientHeight;
+                if (!W || !H) return;
+
+                const angle = parseFloat(img.dataset.rotate || '0');
+                const zoom = parseFloat(img.dataset.zoom || '1');
+                const panX = parseFloat(img.dataset.panX || '0');
+                const panY = parseFloat(img.dataset.panY || '0');
+                const nw = img.naturalWidth;
+                const nh = img.naturalHeight;
+                const isQuarterTurn = Math.abs(angle % 180) === 90;
+
+                const effW = isQuarterTurn ? nh : nw;
+                const effH = isQuarterTurn ? nw : nh;
+                const scale = Math.max(W / effW, H / effH) * zoom;
+
+                const drawW = nw * scale;
+                const drawH = nh * scale;
+                const visualW = effW * scale;
+                const visualH = effH * scale;
+
+                const maxShiftX = Math.max(0, (visualW - W) / 2);
+                const maxShiftY = Math.max(0, (visualH - H) / 2);
+                const shiftX = (panX / 50) * maxShiftX;
+                const shiftY = (panY / 50) * maxShiftY;
+
+                img.style.width = `${drawW}px`;
+                img.style.height = `${drawH}px`;
+                img.style.transform = `translate(calc(-50% + ${shiftX}px), calc(-50% + ${shiftY}px)) rotate(${angle}deg)`;
+                img.classList.add('is-ready');
+            } catch (e) {
+                console.warn('Photo fit skipped:', e);
+            }
+        };
+
+        function fitAllRotatedPhotos() {
+            document.querySelectorAll('.rotated-campus-img').forEach(img => {
+                if (img.complete && img.naturalWidth > 0) {
+                    window.fitRotatedCampusPhoto(img);
+                }
+            });
+        }
+
+        function setActiveHeroSlide(slot) {
+            activeHeroSlot = slot;
+            document.querySelectorAll('.hero-slide[data-hero-slot]').forEach(slide => {
+                slide.classList.toggle('is-active', slide.dataset.heroSlot === slot);
+            });
+            document.querySelectorAll('#hero-slide-controls .hero-slide-btn').forEach(btn => {
+                const isCurrent = btn.dataset.heroSlot === slot;
+                btn.classList.toggle('is-active', isCurrent);
+                btn.setAttribute('aria-pressed', String(isCurrent));
+            });
+        }
+
+        function syncHeroAndGallery() {
+            const availableSlots = HERO_SLIDE_ORDER.filter(slot => slot === 'main' || unlockedExtraSlots.has(slot));
+            const controls = document.getElementById('hero-slide-controls');
+
+            if (controls) {
+                if (availableSlots.length > 1) {
+                    controls.innerHTML = availableSlots.map((slot, idx) => {
+                        const num = String(idx + 1).padStart(2, '0');
+                        const label = CAMPUS_PHOTO_SLOTS[slot].label;
+                        const activeClass = slot === activeHeroSlot ? ' is-active' : '';
+                        return `<button type="button" class="hero-slide-btn${activeClass}" data-hero-slot="${slot}" aria-label="Show ${label}" aria-pressed="${slot === activeHeroSlot}"><span class="slide-dot"></span><span>${num}</span><span class="hidden sm:inline">${label}</span></button>`;
+                    }).join('');
+                    controls.classList.remove('hidden');
+                    controls.classList.add('flex');
+
+                    controls.querySelectorAll('.hero-slide-btn').forEach(btn => {
+                        btn.addEventListener('click', () => {
+                            setActiveHeroSlide(btn.dataset.heroSlot);
+                            startHeroSlideRotation(availableSlots);
+                        });
+                    });
+                    startHeroSlideRotation(availableSlots);
+                } else {
+                    controls.classList.add('hidden');
+                    controls.classList.remove('flex');
+                }
+            }
+
+            // Reveal the Campus Glimpses strip only when at least one new photo loads
+            const gallerySection = document.getElementById('campus-gallery');
+            const galleryGrid = document.getElementById('campus-gallery-grid');
+            if (gallerySection && galleryGrid && unlockedExtraSlots.size > 0) {
+                let visibleCount = 0;
+                galleryGrid.querySelectorAll('[data-gallery-slot]').forEach(fig => {
+                    const slot = fig.dataset.gallerySlot;
+                    const show = slot === 'main' || unlockedExtraSlots.has(slot);
+                    fig.classList.toggle('hidden', !show);
+                    if (show) {
+                        visibleCount += 1;
+                        const idxEl = fig.querySelector('.gallery-index');
+                        if (idxEl) idxEl.textContent = String(visibleCount).padStart(2, '0');
+                    }
+                });
+                galleryGrid.classList.toggle('md:grid-cols-2', visibleCount === 2);
+                galleryGrid.classList.toggle('md:grid-cols-3', visibleCount !== 2);
+                gallerySection.classList.remove('hidden');
+                requestAnimationFrame(fitAllRotatedPhotos);
+            }
+        }
+
+        function startHeroSlideRotation(availableSlots) {
+            if (heroSlideTimer) clearInterval(heroSlideTimer);
+            if (availableSlots.length <= 1) return;
+            if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+            heroSlideTimer = setInterval(() => {
+                if (document.hidden || document.body.classList.contains('menu-open')) return;
+                const currentIdx = availableSlots.indexOf(activeHeroSlot);
+                const nextSlot = availableSlots[(currentIdx + 1) % availableSlots.length];
+                setActiveHeroSlide(nextSlot);
+            }, 6500);
+        }
+
+        function loadSlotImage(img) {
+            const primarySlot = img.dataset.slot || 'main';
+            const allowFallback = img.dataset.allowFallback === 'true' && primarySlot !== 'main';
+            const primaryConfig = CAMPUS_PHOTO_SLOTS[primarySlot] || CAMPUS_PHOTO_SLOTS.main;
+
+            const queue = [];
+            if (campusSlotWinners[primarySlot]) {
+                queue.push({ ...campusSlotWinners[primarySlot], isFallback: false });
+            }
+            primaryConfig.sources.forEach(src => {
+                if (!campusSlotWinners[primarySlot] || campusSlotWinners[primarySlot].url !== src.url) {
+                    queue.push({ ...src, isFallback: false });
+                }
+            });
+            if (allowFallback) {
+                if (campusSlotWinners.main) {
+                    queue.push({ ...campusSlotWinners.main, isFallback: true });
+                }
+                CAMPUS_PHOTO_SLOTS.main.sources.forEach(src => {
+                    if (!campusSlotWinners.main || campusSlotWinners.main.url !== src.url) {
+                        queue.push({ ...src, isFallback: true });
+                    }
+                });
+            }
+
+            let idx = 0;
+
+            function applyCandidate(candidate) {
+                if (candidate.isFallback) {
+                    if (img.dataset.fallbackZoom) img.dataset.zoom = img.dataset.fallbackZoom;
+                    if (img.dataset.fallbackPanX) img.dataset.panX = img.dataset.fallbackPanX;
+                    if (img.dataset.fallbackPanY) img.dataset.panY = img.dataset.fallbackPanY;
+                }
+                img.dataset.rotate = String(candidate.rotate);
+                img.dataset.isFallback = String(candidate.isFallback);
+                img.src = candidate.url;
+            }
+
+            img.addEventListener('load', () => {
+                if (!img.naturalWidth) return;
+                const used = queue[Math.max(0, idx - 1)];
+                if (used) {
+                    const targetKey = used.isFallback ? 'main' : primarySlot;
+                    if (!campusSlotWinners[targetKey]) {
+                        campusSlotWinners[targetKey] = { url: used.url, rotate: used.rotate };
+                    }
+                    if (!used.isFallback && primarySlot !== 'main' && !unlockedExtraSlots.has(primarySlot)) {
+                        unlockedExtraSlots.add(primarySlot);
+                        syncHeroAndGallery();
+                    }
+                }
+                window.fitRotatedCampusPhoto(img);
+            });
+
+            img.addEventListener('error', () => {
+                if (idx < queue.length) {
+                    applyCandidate(queue[idx++]);
+                } else {
+                    img.style.display = 'none';
+                }
+            });
+
+            // Reuse eager src on the primary hero photo without re-fetching
+            const existingSrc = img.getAttribute('src');
+            if (existingSrc && queue.length && queue[0].url === existingSrc) {
+                idx = 1;
+                if (img.complete) {
+                    if (img.naturalWidth > 0) {
+                        campusSlotWinners[primarySlot] = { url: queue[0].url, rotate: queue[0].rotate };
+                        window.fitRotatedCampusPhoto(img);
+                    } else if (idx < queue.length) {
+                        applyCandidate(queue[idx++]);
+                    }
+                }
+            } else if (queue.length) {
+                applyCandidate(queue[idx++]);
+            }
+        }
+
+        function initCampusPhotos() {
+            document.querySelectorAll('.rotated-campus-img[data-slot]').forEach(loadSlotImage);
+        }
+
+        // =========================================================================
+        // 2. VCASS-STYLE SMOOTH CURSOR FOLLOWER DOT
+        // =========================================================================
+        function initCursorDot() {
+            try {
+                const dot = document.getElementById('vc-cursor-dot');
+                if (!dot) return;
+                if (!window.matchMedia('(any-pointer: fine)').matches) return;
+
+                const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+                const ease = reducedMotion ? 1 : 0.18;
+
+                let targetX = -100;
+                let targetY = -100;
+                let currentX = -100;
+                let currentY = -100;
+                let isVisible = false;
+                let rafId = null;
+
+                function renderDot() {
+                    currentX += (targetX - currentX) * ease;
+                    currentY += (targetY - currentY) * ease;
+                    dot.style.transform = `translate3d(${currentX.toFixed(2)}px, ${currentY.toFixed(2)}px, 0)`;
+
+                    if (Math.abs(targetX - currentX) > 0.1 || Math.abs(targetY - currentY) > 0.1) {
+                        rafId = requestAnimationFrame(renderDot);
+                    } else {
+                        currentX = targetX;
+                        currentY = targetY;
+                        dot.style.transform = `translate3d(${currentX.toFixed(2)}px, ${currentY.toFixed(2)}px, 0)`;
+                        rafId = null;
+                    }
+                }
+
+                function updateHoverState(target) {
+                    if (!target || !target.closest) return;
+                    const isTextInput = Boolean(target.closest('input, textarea, select, [contenteditable="true"]'));
+                    const isInteractive = !isTextInput && Boolean(
+                        target.closest('a, button, [role="button"], label, .vc-card, .hero-slide-btn, #campus-gallery figure')
+                    );
+                    dot.classList.toggle('is-text', isTextInput);
+                    dot.classList.toggle('is-hovering', isInteractive);
+                }
+
+                window.addEventListener('pointermove', (e) => {
+                    if (e.pointerType === 'touch') return;
+                    targetX = e.clientX;
+                    targetY = e.clientY;
+                    if (!isVisible) {
+                        currentX = targetX;
+                        currentY = targetY;
+                        isVisible = true;
+                        dot.classList.add('is-visible');
+                    }
+                    updateHoverState(e.target);
+                    if (!rafId) rafId = requestAnimationFrame(renderDot);
+                }, { passive: true });
+
+                document.addEventListener('pointerleave', () => {
+                    isVisible = false;
+                    dot.classList.remove('is-visible', 'is-hovering', 'is-text', 'is-pressed');
+                });
+
+                window.addEventListener('blur', () => {
+                    isVisible = false;
+                    dot.classList.remove('is-visible', 'is-pressed');
+                });
+
+                window.addEventListener('pointerdown', (e) => {
+                    if (e.pointerType === 'touch') return;
+                    dot.classList.add('is-pressed');
+                }, { passive: true });
+
+                window.addEventListener('pointerup', () => {
+                    dot.classList.remove('is-pressed');
+                }, { passive: true });
+
+                // Fade dot out smoothly when hovering over the embedded YouTube tutorial iframe
+                const videoWrap = document.getElementById('notes-video-container');
+                if (videoWrap) {
+                    videoWrap.addEventListener('pointerenter', (e) => {
+                        if (e.pointerType === 'touch') return;
+                        isVisible = false;
+                        dot.classList.remove('is-visible', 'is-hovering', 'is-pressed');
+                    });
+                }
+            } catch (e) {
+                console.warn('Cursor dot skipped:', e);
+            }
+        }
+
+        // =========================================================================
+        // 3. VCASS FULL-SCREEN MENU & NAVIGATION HELPERS
+        // =========================================================================
+        // Opens the full-screen navigation overlay, animates the burger icon, and locks scroll
+        function openMenu() {
+            try {
+                const menu = document.getElementById('vcass-menu');
+                const btn = document.getElementById('floating-menu-btn');
+                const label = document.getElementById('menu-btn-label');
+                if (!menu) return;
+
+                menu.classList.add('is-open');
+                menu.setAttribute('aria-hidden', 'false');
+                menu.scrollTop = 0;
+                document.body.classList.add('menu-open');
+                document.documentElement.style.overflow = 'hidden';
+                document.body.style.overflow = 'hidden';
+
+                if (btn) {
+                    btn.setAttribute('aria-expanded', 'true');
+                    btn.setAttribute('aria-label', 'Close navigation menu');
+                }
+                if (label) label.textContent = 'Close';
+            } catch (e) {
+                console.warn('Could not open menu:', e);
+            }
+        }
+
+        // Closes the full-screen navigation overlay and restores background scrolling
+        function closeMenu() {
+            try {
+                const menu = document.getElementById('vcass-menu');
+                const btn = document.getElementById('floating-menu-btn');
+                const label = document.getElementById('menu-btn-label');
+                if (!menu) return;
+
+                menu.classList.remove('is-open');
+                menu.setAttribute('aria-hidden', 'true');
+                document.body.classList.remove('menu-open');
+                document.documentElement.style.overflow = '';
+                document.body.style.overflow = '';
+
+                if (btn) {
+                    btn.setAttribute('aria-expanded', 'false');
+                    btn.setAttribute('aria-label', 'Toggle navigation menu');
+                }
+                if (label) label.textContent = 'Menu';
+            } catch (e) {
+                console.warn('Could not close menu:', e);
+            }
+        }
+
+        // Toggles the navigation overlay open or closed
+        function toggleMenu() {
+            const menu = document.getElementById('vcass-menu');
+            if (!menu) return;
+
+            if (menu.classList.contains('is-open')) {
+                closeMenu();
+            } else {
+                openMenu();
+            }
+        }
+
+        // Expose globally for inline onclick handlers and Escape key shortcuts
+        window.openMenu = openMenu;
+        window.closeMenu = closeMenu;
+        window.toggleMenu = toggleMenu;
+
+        // =========================================================================
+        // 4. MAIN APPLICATION LOGIC
+        // =========================================================================
+        function initApp() {
+            // Initialize multi-photo campus loader & smooth cursor follower dot
+            initCampusPhotos();
+            initCursorDot();
+
+            // Re-fit any cached/already-loaded campus photos and watch resizes
+            fitAllRotatedPhotos();
+            window.addEventListener('load', fitAllRotatedPhotos);
+            window.addEventListener('resize', fitAllRotatedPhotos);
+            if ('ResizeObserver' in window) {
+                const ro = new ResizeObserver(() => fitAllRotatedPhotos());
+                document.querySelectorAll('.rotated-frame').forEach(frame => ro.observe(frame));
+            }
+
+            // Floating header smooth shift on scroll + Parallax collage & hero
+            const heroParallaxWrap = document.getElementById('hero-parallax-wrap');
+            const inActionSection = document.getElementById('in-action');
+            const collageTiles = document.querySelectorAll('.collage-tile[data-parallax]');
+            const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+            // Prepare editorial statement scroll-highlight words
+            const statementEl = document.getElementById('editorial-statement');
+            let scrubWords = [];
+            if (statementEl) {
+                const text = statementEl.textContent.trim();
+                statementEl.innerHTML = text.split(/\s+/).map(w => `<span class="scrub-word">${w}</span>`).join(' ');
+                scrubWords = Array.from(statementEl.querySelectorAll('.scrub-word'));
+            }
+
+            let ticking = false;
+            function updateOnScroll() {
+                const scrollY = window.scrollY || window.pageYOffset;
+                document.body.classList.toggle('is-scrolled', scrollY > 32);
+
+                if (!prefersReducedMotion) {
+                    // Subtle hero background parallax
+                    if (heroParallaxWrap && scrollY < window.innerHeight * 1.2) {
+                        heroParallaxWrap.style.transform = `translate3d(0, ${scrollY * 0.16}px, 0)`;
+                    }
+
+                    // Collage tiles smooth parallax
+                    if (inActionSection && collageTiles.length) {
+                        const rect = inActionSection.getBoundingClientRect();
+                        const vh = window.innerHeight;
+                        if (rect.bottom > -100 && rect.top < vh + 100) {
+                            const centerOffset = rect.top + rect.height / 2 - vh / 2;
+                            collageTiles.forEach(tile => {
+                                const speed = parseFloat(tile.dataset.parallax || '0.08');
+                                tile.style.transform = `translate3d(0, ${(centerOffset * speed).toFixed(1)}px, 0)`;
+                            });
+                        }
+                    }
+
+                    // Editorial statement word-by-word highlight
+                    if (statementEl && scrubWords.length) {
+                        const rect = statementEl.getBoundingClientRect();
+                        const vh = window.innerHeight;
+                        const progress = Math.min(1, Math.max(0, (vh * 0.88 - rect.top) / (vh * 0.52)));
+                        const litCount = Math.ceil(progress * scrubWords.length);
+                        scrubWords.forEach((word, i) => {
+                            word.classList.toggle('is-lit', i < litCount);
+                        });
+                    }
+                }
+                ticking = false;
+            }
+
+            window.addEventListener('scroll', () => {
+                if (!ticking) {
+                    requestAnimationFrame(updateOnScroll);
+                    ticking = true;
+                }
+            }, { passive: true });
+            updateOnScroll();
 
             // --- Helper Functions ---
             function createSemesters() {
@@ -527,11 +2047,7 @@
 
             window.filterNotes = function(query) {
                 const trimmed = query.trim();
-                if (trimmed.length > 0) {
-                    notesSearchClear.classList.remove('hidden');
-                } else {
-                    notesSearchClear.classList.add('hidden');
-                }
+                notesSearchClear.classList.toggle('hidden', trimmed.length === 0);
                 renderNotes(trimmed);
             };
 
@@ -542,85 +2058,149 @@
                 notesSearchInput.focus();
             };
 
-            // --- TAB SWITCHING LOGIC ---
+            window.applyQuickSearch = function(keyword) {
+                notesSearchInput.value = keyword;
+                notesSearchClear.classList.toggle('hidden', keyword.trim().length === 0);
+                renderNotes(keyword);
+            };
+
+            // --- TAB SWITCHING & DEEP-LINK NAVIGATION ---
             window.switchTab = function(tabName) {
-                if(tabName === 'pyq') {
+                const activeClasses = 'px-6 sm:px-8 py-2.5 rounded-full text-xs font-bold uppercase tracking-[0.14em] bg-[#171715] text-[#f4e8d3] transition-all duration-300 min-h-[42px] shadow-sm';
+                const inactiveClasses = 'px-6 sm:px-8 py-2.5 rounded-full text-xs font-bold uppercase tracking-[0.14em] text-[#171715] hover:bg-[#171715]/10 transition-all duration-300 min-h-[42px]';
+
+                if (tabName === 'pyq') {
                     pyqSection.classList.remove('hidden');
                     notesSection.classList.add('hidden');
-                    // Remove & stop video when switching back to PYQ Hub
+                    // Remove & stop video when switching to PYQ Hub
                     notesVideoBanner.classList.add('hidden');
                     notesVideoContainer.innerHTML = '';
-                    // Close & reset search bar when switching back to PYQ Hub
+                    // Hide & reset search bar when switching to PYQ Hub
                     notesSearchWrapper.classList.add('hidden');
                     notesSearchInput.value = '';
                     notesSearchClear.classList.add('hidden');
-                    tabPyq.classList.replace('bg-white', 'bg-blue-600');
-                    tabPyq.classList.replace('text-blue-600', 'text-white');
-                    tabNotes.classList.replace('bg-blue-600', 'bg-white');
-                    tabNotes.classList.replace('text-white', 'text-blue-600');
+                    tabPyq.className = activeClasses;
+                    tabNotes.className = inactiveClasses;
                 } else {
                     pyqSection.classList.add('hidden');
                     notesSection.classList.remove('hidden');
                     // Load embedded YouTube video when Premium Notes opens
                     notesVideoBanner.classList.remove('hidden');
-                    notesVideoContainer.innerHTML = `<iframe src="${NOTES_VIDEO_EMBED_URL}" title="How to Buy Notes Tutorial" class="w-full h-full border-0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>`;
-                    // Show search icon & bar when Premium Notes opens
+                    if (!notesVideoContainer.querySelector('iframe')) {
+                        notesVideoContainer.innerHTML = `<iframe src="${NOTES_VIDEO_EMBED_URL}" title="How to Buy Notes Tutorial" class="w-full h-full border-0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>`;
+                    }
                     notesSearchWrapper.classList.remove('hidden');
                     notesSearchBox.classList.remove('hidden');
-                    tabNotes.classList.replace('bg-white', 'bg-blue-600');
-                    tabNotes.classList.replace('text-blue-600', 'text-white');
-                    tabPyq.classList.replace('bg-blue-600', 'bg-white');
-                    tabPyq.classList.replace('text-white', 'text-blue-600');
-                    renderNotes('');
+                    tabNotes.className = activeClasses;
+                    tabPyq.className = inactiveClasses;
+                    renderNotes(notesSearchInput.value.trim());
                 }
-            }
+            };
+
+            window.goToWorkspace = function(tabName) {
+                window.switchTab(tabName);
+                const el = document.getElementById('workspace');
+                if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            };
+
+            window.menuGoToNotes = function() {
+                window.closeMenu();
+                notesSearchInput.value = '';
+                notesSearchClear.classList.add('hidden');
+                window.goToWorkspace('notes');
+            };
+
+            window.menuGoToVideo = function() {
+                window.closeMenu();
+                window.switchTab('notes');
+                setTimeout(() => {
+                    if (notesVideoBanner) notesVideoBanner.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }, 80);
+            };
+
+            window.menuSearchNotes = function(keyword) {
+                window.closeMenu();
+                window.goToWorkspace('notes');
+                setTimeout(() => {
+                    window.applyQuickSearch(keyword);
+                    notesSearchInput.focus();
+                }, 120);
+            };
+
+            window.menuGoToPyq = function() {
+                window.closeMenu();
+                navigate('home');
+                window.goToWorkspace('pyq');
+            };
+
+            window.menuOpenBranch = function(branchName) {
+                window.closeMenu();
+                currentPath = [];
+                pathStack.length = 0;
+                const branch = pyqData.find(item => item.name === branchName);
+                if (branch && branch.contents) {
+                    pathStack.push(pyqData);
+                    currentPath.push(branch.name);
+                    renderCards(branch.contents);
+                } else {
+                    renderCards(pyqData);
+                }
+                window.goToWorkspace('pyq');
+            };
 
             // --- RENDER FUNCTIONS ---
             let currentPath = [];
             const pathStack = [];
 
-            function getIconHtml(type) {
-                if (type === 'folder') {
-                    return `<svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8 text-blue-500 mb-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20a1 1 0 0 1 1 1v15.5a2.5 2.5 0 0 1-2.5 2.5H6.5a2.5 2.5 0 0 1-2.5-2.5Z"/></svg>`;
-                } else {
-                    return `<svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8 text-indigo-500 mb-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/></svg>`;
-                }
-            }
-            
             function renderCards(data) {
                 mainContainer.innerHTML = '';
                 updateBreadcrumb();
+                backButton.classList.toggle('hidden', currentPath.length === 0);
 
-                if (currentPath.length > 0) {
-                    backButton.classList.remove('hidden');
-                } else {
-                    backButton.classList.add('hidden');
-                }
+                data.forEach((item, index) => {
+                    const isFolder = item.type === 'folder';
+                    const num = String(index + 1).padStart(2, '0');
+                    const subCount = isFolder && item.contents ? `${item.contents.length} ${item.contents.length === 1 ? 'Item' : 'Items'}` : `Year ${item.year}`;
+                    const hasPdf = !isFolder && Boolean(item.pdf_url);
 
-                data.forEach(item => {
                     const card = document.createElement('div');
-                    card.className = 'card bg-white/80 rounded-xl shadow-lg p-6 flex flex-col items-start transition-all duration-300 transform hover:scale-105 hover:shadow-xl cursor-pointer border border-gray-200 backdrop-blur-sm';
-                    card.innerHTML = getIconHtml(item.type);
+                    card.className = 'vc-card group animate-reveal p-6 sm:p-7 flex flex-col justify-between cursor-pointer min-h-[180px]';
+                    card.style.animationDelay = `${Math.min(index * 0.04, 0.36)}s`;
 
-                    const nameHeading = document.createElement('h2');
-                    nameHeading.className = 'text-xl font-bold text-gray-800 mb-1';
-                    nameHeading.textContent = item.name;
-                    card.appendChild(nameHeading);
+                    card.innerHTML = `
+                        <div>
+                            <div class="flex items-start justify-between gap-3 mb-4">
+                                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#f4e8d3] text-[#171715] text-[10px] font-bold uppercase tracking-[0.12em]">
+                                    <span class="w-1.5 h-1.5 rounded-full ${isFolder ? 'bg-[#f2a93b]' : (hasPdf ? 'bg-emerald-600' : 'bg-[#7a756a]')} shrink-0"></span>
+                                    <span>${isFolder ? 'Folder' : (hasPdf ? 'PDF Available' : 'Info')}</span>
+                                </span>
+                                <span class="text-xs font-mono font-semibold text-[#5a574f]/70 pt-1">${num}</span>
+                            </div>
 
-                    if (item.type === 'file') {
-                        const yearText = document.createElement('p');
-                        yearText.className = 'text-gray-500 text-sm';
-                        yearText.textContent = `Year: ${item.year}`;
-                        card.appendChild(yearText);
-                    }
-                    
+                            <h3 class="font-display text-2xl sm:text-[1.65rem] text-[#171715] leading-[1.08] mb-2">${item.name}</h3>
+                            ${!isFolder && item.content ? `<p class="text-xs sm:text-sm text-[#5a574f] leading-relaxed">${item.content}</p>` : ''}
+                        </div>
+
+                        <div class="mt-6 pt-4 border-t border-[#171715]/10 flex items-center justify-between gap-3">
+                            <span class="text-[11px] font-bold uppercase tracking-[0.14em] text-[#5a574f]">${subCount}</span>
+                            <span class="vc-pill-badge bg-[#171715] text-[#f4e8d3] group-hover:bg-[#f2a93b] group-hover:text-[#171715]">
+                                <svg class="arrow-main w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                                <svg class="arrow-clone w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                            </span>
+                        </div>
+                    `;
+
                     card.addEventListener('click', () => {
-                        if (item.type === 'folder') {
+                        if (isFolder && item.contents) {
                             pathStack.push(data);
                             currentPath.push(item.name);
                             renderCards(item.contents);
                         } else {
-                            showModal(`${item.year} | ${item.name}`, item.content, item.pdf_url);
+                            showModal(
+                                item.name,
+                                item.content || 'Question paper details will be updated soon.',
+                                item.pdf_url || null
+                            );
                         }
                     });
 
@@ -631,48 +2211,66 @@
             // Render Note Cards
             function renderNotes(searchQuery = '') {
                 notesContainer.innerHTML = '';
-                const query = searchQuery.toLowerCase();
-                const filteredNotes = query
+                const rawTrimmed = searchQuery.trim();
+                const trimmed = rawTrimmed.toLowerCase();
+                const filteredNotes = trimmed
                     ? notesData.filter(note =>
-                        note.title.toLowerCase().includes(query) ||
-                        note.subject.toLowerCase().includes(query) ||
-                        note.desc.toLowerCase().includes(query)
+                        note.title.toLowerCase().includes(trimmed) ||
+                        note.subject.toLowerCase().includes(trimmed) ||
+                        note.desc.toLowerCase().includes(trimmed)
                     )
                     : notesData;
 
                 if (filteredNotes.length === 0) {
+                    const safeQuery = rawTrimmed.replace(/[&<>"']/g, ch => ({
+                        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+                    }[ch]));
                     notesContainer.innerHTML = `
-                        <div class="col-span-full text-center py-12 bg-white/70 rounded-xl border border-indigo-100">
-                            <p class="text-xl font-bold text-gray-700 mb-2">${query ? 'No Matching Notes Found' : 'No Notes Available Yet'}</p>
-                            <p class="text-gray-500 text-sm">${query ? `No notes matched "${searchQuery}". Try another keyword.` : 'New study materials and handwritten notes will be added soon!'}</p>
+                        <div class="col-span-full text-center py-14 px-6 rounded-3xl bg-[#fdfaf4] border border-[#171715]/12">
+                            <p class="font-display text-3xl text-[#171715] mb-2">${trimmed ? 'No Matching Notes Found' : 'No Notes Available Yet'}</p>
+                            <p class="text-[#5a574f] text-sm mb-5">${trimmed ? `No notes matched "${safeQuery}". Try another keyword.` : 'New study materials and handwritten notes will be added soon!'}</p>
+                            ${trimmed ? `<button type="button" onclick="clearNotesSearch()" class="vc-pill vc-pill-dark"><span>Show All Notes</span><span class="vc-pill-badge">✕</span></button>` : ''}
                         </div>
                     `;
                     return;
                 }
-                filteredNotes.forEach(note => {
+
+                filteredNotes.forEach((note, index) => {
+                    const num = String(index + 1).padStart(2, '0');
                     const card = document.createElement('div');
-                    card.className = 'bg-white rounded-xl shadow-md p-6 flex flex-col justify-between hover:shadow-xl transition-shadow border border-indigo-100';
-                    
+                    card.className = 'vc-card group animate-reveal p-6 sm:p-7 flex flex-col justify-between';
+                    card.style.animationDelay = `${Math.min(index * 0.04, 0.36)}s`;
+
                     card.innerHTML = `
                         <div>
-                            <div class="flex justify-between items-start gap-2 mb-2">
-                                <span class="bg-indigo-100 text-indigo-800 text-xs font-bold px-2 py-1 rounded uppercase tracking-wide">${note.subject}</span>
-                                <span class="text-green-600 font-bold text-lg shrink-0">₹${note.price}</span>
+                            <div class="flex items-start justify-between gap-3 mb-4">
+                                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#f4e8d3] text-[#171715] text-[10px] font-bold uppercase tracking-[0.12em]">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-[#f2a93b] shrink-0"></span>
+                                    <span class="truncate max-w-[165px]">${note.subject}</span>
+                                </span>
+                                <span class="text-xs font-mono font-semibold text-[#5a574f]/70 pt-1">${num}</span>
                             </div>
-                            <h3 class="text-xl font-bold text-gray-800 mb-2">${note.title}</h3>
-                            <div class="inline-flex items-center gap-1.5 bg-blue-50 text-blue-700 text-xs font-semibold px-2.5 py-1 rounded-md border border-blue-100 mb-3">
-                                <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                    <path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/>
-                                </svg>
-                                <span>${note.pages} Pages PDF</span>
+
+                            <h3 class="font-display text-2xl sm:text-[1.7rem] text-[#171715] leading-[1.06] mb-3">${note.title}</h3>
+
+                            <div class="flex items-center gap-3 mb-3.5 text-xs font-semibold text-[#5a574f]">
+                                <span class="inline-flex items-center gap-1.5">
+                                    <svg class="w-3.5 h-3.5 text-[#171715]/70" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/></svg>
+                                    ${note.pages} Pages PDF
+                                </span>
+                                <span class="opacity-35">•</span>
+                                <span class="text-[#171715] font-bold text-sm">₹${note.price}</span>
                             </div>
-                            <p class="text-gray-600 text-sm mb-4">${note.desc}</p>
+
+                            <p class="text-[#5a574f] text-sm leading-relaxed mb-6">${note.desc}</p>
                         </div>
-                        <button onclick="buyNote('${note.id}')" class="w-full bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-bold py-2 px-4 rounded-lg transition-all transform active:scale-95 shadow-md flex items-center justify-center">
-                            <span>Buy Now • ₹${note.price}</span>
-                            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 ml-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z" />
-                            </svg>
+
+                        <button type="button" onclick="buyNote('${note.id}')" class="vc-pill vc-pill-dark w-full">
+                            <span class="roll-link"><span>Buy Now • ₹${note.price}</span><span>Buy Now • ₹${note.price}</span></span>
+                            <span class="vc-pill-badge">
+                                <svg class="arrow-main w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                                <svg class="arrow-clone w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                            </span>
                         </button>
                     `;
                     notesContainer.appendChild(card);
@@ -692,24 +2290,22 @@
                     return;
                 }
 
-                // Open the live Razorpay Payment Page in a new tab (works inside sandboxed previews & iframes)
                 const paymentWindow = window.open(note.paymentLink, '_blank', 'noopener,noreferrer');
                 if (!paymentWindow) {
-                    // Fallback if browser blocks popups
                     window.top.location.href = note.paymentLink;
                 }
-            }
+            };
 
             // --- BREADCRUMB & NAV LOGIC ---
             function updateBreadcrumb() {
-                breadcrumb.innerHTML = '';
-                let pathHtml = `<span class="text-gray-600 font-bold cursor-pointer transition-colors hover:text-blue-600" onclick="navigate('home')">Home</span>`;
+                let pathHtml = `<button type="button" class="text-[#171715] font-bold hover:text-[#c77f16] transition-colors" onclick="navigate('home')">Home</button>`;
                 currentPath.forEach((folder, index) => {
-                    pathHtml += ` <span class="text-gray-400 mx-1">/</span> `;
+                    pathHtml += `<span class="text-[#171715]/30 mx-1.5">/</span>`;
                     if (index === currentPath.length - 1) {
-                        pathHtml += `<span class="text-gray-600">${folder}</span>`;
+                        pathHtml += `<span class="text-[#5a574f]">${folder}</span>`;
                     } else {
-                        pathHtml += `<span class="text-blue-600 font-bold cursor-pointer transition-colors hover:text-blue-700" onclick="navigate('${folder}')">${folder}</span>`;
+                        const safeFolder = folder.replace(/'/g, "\\'");
+                        pathHtml += `<button type="button" class="text-[#171715] font-bold hover:text-[#c77f16] transition-colors" onclick="navigate('${safeFolder}')">${folder}</button>`;
                     }
                 });
                 breadcrumb.innerHTML = pathHtml;
@@ -735,6 +2331,7 @@
             }
             window.navigate = navigate;
 
+            // --- MODAL LOGIC ---
             function showModal(title, content, link = null) {
                 modalTitle.textContent = title;
                 modalContent.textContent = content;
@@ -751,12 +2348,24 @@
                 }, 10);
             }
 
-            modalCloseBtn.addEventListener('click', () => {
+            function closeModal() {
+                if (modal.classList.contains('hidden')) return;
                 modal.firstElementChild.classList.remove('scale-100', 'opacity-100');
                 modal.firstElementChild.classList.add('scale-95', 'opacity-0');
                 setTimeout(() => {
                     modal.classList.add('hidden');
-                }, 300);
+                }, 280);
+            }
+
+            modalCloseBtn.addEventListener('click', closeModal);
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) closeModal();
+            });
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') {
+                    closeModal();
+                    window.closeMenu();
+                }
             });
 
             backButton.addEventListener('click', () => {
@@ -767,58 +2376,21 @@
                 }
             });
 
+            // Initialize views (Premium Notes opens first)
             renderCards(pyqData);
+            window.switchTab('notes');
 
-            // --- Three.js Background Animation ---
-            const canvas = document.getElementById('bg-canvas');
-            const scene = new THREE.Scene();
-            const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
-            const renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, alpha: true });
-            renderer.setSize(window.innerWidth, window.innerHeight);
-            renderer.setPixelRatio(window.devicePixelRatio);
-            camera.position.z = 5;
-
-            const particleGroup = new THREE.Group();
-            scene.add(particleGroup);
-
-            const particleGeometry = new THREE.SphereGeometry(0.05, 16, 16);
-            const particleMaterial = new THREE.MeshBasicMaterial({ color: 0x60a5fa, transparent: true, opacity: 0.7 });
-
-            const particleCount = 200;
-            const particleArray = [];
-            for (let i = 0; i < particleCount; i++) {
-                const particle = new THREE.Mesh(particleGeometry, particleMaterial);
-                particle.position.x = (Math.random() - 0.5) * 20;
-                particle.position.y = (Math.random() - 0.5) * 20;
-                particle.position.z = (Math.random() - 0.5) * 20;
-                particleGroup.add(particle);
-                particleArray.push(particle);
-            }
-            
-            function animate() {
-                requestAnimationFrame(animate);
-                particleGroup.rotation.x += 0.0005;
-                particleGroup.rotation.y += 0.001;
-
-                particleArray.forEach(particle => {
-                    particle.position.x += (Math.random() - 0.5) * 0.01;
-                    particle.position.y += (Math.random() - 0.5) * 0.01;
-                    particle.position.z += (Math.random() - 0.5) * 0.01;
-                    if (particle.position.x > 10) particle.position.x = -10;
-                    if (particle.position.x < -10) particle.position.x = 10;
-                    if (particle.position.y > 10) particle.position.y = -10;
-                    if (particle.position.y < -10) particle.position.y = 10;
-                    if (particle.position.z > 10) particle.position.z = -10;
-                    if (particle.position.z < -10) particle.position.z = 10;
+            // --- Scroll Reveal Observer ---
+            const revealObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        revealObserver.unobserve(entry.target);
+                    }
                 });
-                renderer.render(scene, camera);
-            }
-            window.addEventListener('resize', () => {
-                camera.aspect = window.innerWidth / window.innerHeight;
-                camera.updateProjectionMatrix();
-                renderer.setSize(window.innerWidth, window.innerHeight);
-            });
-            animate();
+            }, { threshold: 0.12 });
+
+            document.querySelectorAll('.scroll-reveal').forEach(el => revealObserver.observe(el));
 
             // --- Calculator Logic ---
             const num1Input = document.getElementById('num1');
@@ -842,7 +2414,7 @@
                         case '+': result = num1 + num2; break;
                         case '-': result = num1 - num2; break;
                         case '*': result = num1 * num2; break;
-                        case '/': 
+                        case '/':
                             if (num2 === 0) {
                                 resultText.textContent = 'Result: Cannot divide by zero';
                                 return;
@@ -854,7 +2426,13 @@
                     resultText.textContent = `Result: ${result}`;
                 });
             });
-        };
+        }
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initApp);
+        } else {
+            initApp();
+        }
     </script>
 </body>
 </html>
