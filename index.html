@@ -278,6 +278,41 @@
             color: var(--vc-dark);
         }
 
+        .vc-pill-amber {
+            background: linear-gradient(135deg, #f2a93b 0%, #f6be61 100%);
+            color: var(--vc-dark);
+            border: 1px solid rgba(255, 240, 210, 0.55);
+            box-shadow: 0 10px 28px rgba(242, 169, 59, 0.36);
+        }
+        .vc-pill-amber:hover {
+            background: linear-gradient(135deg, #f6be61 0%, #f9cd7e 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 14px 34px rgba(242, 169, 59, 0.52);
+        }
+        .vc-pill-amber .vc-pill-badge {
+            background: var(--vc-dark);
+            color: var(--vc-amber);
+        }
+        .vc-pill-amber:hover .vc-pill-badge {
+            background: #262522;
+            color: #f9cd7e;
+        }
+
+        @keyframes upload-glow {
+            0%, 100% {
+                box-shadow: 0 0 0 0 rgba(242, 169, 59, 0.55), 0 10px 26px rgba(242, 169, 59, 0.32);
+            }
+            50% {
+                box-shadow: 0 0 0 9px rgba(242, 169, 59, 0), 0 12px 30px rgba(242, 169, 59, 0.48);
+            }
+        }
+        .vc-upload-highlight {
+            animation: upload-glow 2.6s ease-in-out infinite;
+        }
+        .vc-upload-highlight:hover {
+            animation-play-state: paused;
+        }
+
         .vc-pill-badge {
             width: 36px;
             height: 36px;
@@ -503,6 +538,22 @@
             background: #ffffff;
         }
 
+        /* Refined custom scrollbar for multi-PDF modal list */
+        .vc-modal-scroll::-webkit-scrollbar {
+            width: 6px;
+        }
+        .vc-modal-scroll::-webkit-scrollbar-track {
+            background: rgba(23, 23, 21, 0.06);
+            border-radius: 99px;
+        }
+        .vc-modal-scroll::-webkit-scrollbar-thumb {
+            background: rgba(23, 23, 21, 0.22);
+            border-radius: 99px;
+        }
+        .vc-modal-scroll::-webkit-scrollbar-thumb:hover {
+            background: rgba(23, 23, 21, 0.38);
+        }
+
         /* Loading screen */
         .loading-screen {
             position: fixed;
@@ -586,7 +637,7 @@
 
         /* Reduced motion accessibility */
         @media (prefers-reduced-motion: reduce) {
-            .marquee-track, .vc-amber-dot { animation: none; }
+            .marquee-track, .vc-amber-dot, .vc-upload-highlight { animation: none; }
             .line-mask > span, .animate-reveal, .scroll-reveal {
                 opacity: 1;
                 transform: none;
@@ -692,6 +743,15 @@
                                 <span class="roll-link"><span>DBMS &amp; Electronics</span><span>DBMS &amp; Electronics</span></span>
                             </button>
                         </li>
+                        <li class="pt-3">
+                            <button type="button" onclick="menuOpenUploadPyq()" class="group w-full px-3.5 py-2.5 rounded-2xl bg-[#f2a93b]/14 border border-[#f2a93b]/45 hover:bg-[#f2a93b] hover:text-[#171715] flex items-center justify-between gap-3 text-left text-base font-bold text-[#f4e8d3] transition-colors cursor-pointer">
+                                <span class="inline-flex items-baseline gap-3">
+                                    <span class="text-[11px] font-mono text-[#f2a93b] group-hover:text-[#171715]">07</span>
+                                    <span class="roll-link"><span>+ Upload PYQ Paper</span><span>+ Upload PYQ Paper</span></span>
+                                </span>
+                                <span class="px-2 py-0.5 rounded-full bg-[#f2a93b] text-[#171715] group-hover:bg-[#171715] group-hover:text-[#f2a93b] text-[9px] font-extrabold uppercase tracking-[0.14em] shrink-0">Open</span>
+                            </button>
+                        </li>
                     </ul>
                 </div>
 
@@ -739,6 +799,12 @@
                             <button type="button" onclick="menuOpenBranch('Mechanical Engineering')" class="group w-full py-1.5 flex items-baseline gap-4 text-left text-base text-[#edeae3]/85 hover:text-white transition-colors cursor-pointer">
                                 <span class="text-[11px] font-mono text-[#f2a93b]/80">06</span>
                                 <span class="roll-link"><span>Mechanical Engineering</span><span>Mechanical Engineering</span></span>
+                            </button>
+                        </li>
+                        <li class="pt-2">
+                            <button type="button" onclick="menuOpenUploadPyq()" class="group w-full py-1.5 flex items-baseline gap-4 text-left text-base font-semibold text-[#f2a93b] hover:text-[#f4e8d3] transition-colors cursor-pointer">
+                                <span class="text-[11px] font-mono text-[#f2a93b]">07</span>
+                                <span class="roll-link"><span>+ Upload PYQ Paper</span><span>+ Upload PYQ Paper</span></span>
                             </button>
                         </li>
                     </ul>
@@ -881,6 +947,13 @@
                         </span>
                     </button>
 
+                    <button type="button" onclick="window.openUploadModal && window.openUploadModal()" class="vc-pill vc-pill-amber vc-upload-highlight group">
+                        <span class="roll-link"><span>+ Upload PYQ</span><span>+ Upload PYQ</span></span>
+                        <span class="vc-pill-badge">
+                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                        </span>
+                    </button>
+
                     <span class="vc-amber-dot ml-1 hidden sm:inline-block" aria-hidden="true"></span>
                 </div>
             </div>
@@ -970,7 +1043,7 @@
                                             id="notes-search-input"
                                             oninput="filterNotes(this.value)"
                                             placeholder="Search notes by subject or title..."
-                                            class="w-full pl-1 pr-9 py-2 text-sm bg-transparent text-[#171715] placeholder-[#7a756a] focus:outline-none"
+                                            class="w-full pl-1 pr-9 py-2 text-base sm:text-sm bg-transparent text-[#171715] placeholder-[#7a756a] focus:outline-none"
                                         />
                                         <button type="button" id="notes-search-clear" onclick="clearNotesSearch()" class="hidden absolute right-1 top-1/2 -translate-y-1/2 w-7 h-7 rounded-full bg-[#f4e8d3] text-[#171715] hover:bg-[#171715] hover:text-[#f4e8d3] text-xs font-bold flex items-center justify-center transition-colors" aria-label="Clear search">
                                             ✕
@@ -979,12 +1052,12 @@
                                 </div>
                                 <div class="flex flex-wrap items-center gap-2 mt-4">
                                     <span class="text-[10px] font-bold uppercase tracking-[0.14em] text-[#5a574f] mr-1">Quick:</span>
-                                    <button type="button" onclick="applyQuickSearch('')" class="px-3 py-1 rounded-full text-[11px] font-semibold bg-[#f4e8d3] text-[#171715] hover:bg-[#171715] hover:text-[#f4e8d3] transition-colors">All (10)</button>
-                                    <button type="button" onclick="applyQuickSearch('Mathematics')" class="px-3 py-1 rounded-full text-[11px] font-semibold bg-[#f4e8d3] text-[#171715] hover:bg-[#171715] hover:text-[#f4e8d3] transition-colors">Maths</button>
-                                    <button type="button" onclick="applyQuickSearch('DBMS')" class="px-3 py-1 rounded-full text-[11px] font-semibold bg-[#f4e8d3] text-[#171715] hover:bg-[#171715] hover:text-[#f4e8d3] transition-colors">DBMS</button>
-                                    <button type="button" onclick="applyQuickSearch('Electronics')" class="px-3 py-1 rounded-full text-[11px] font-semibold bg-[#f4e8d3] text-[#171715] hover:bg-[#171715] hover:text-[#f4e8d3] transition-colors">Electronics</button>
-                                    <button type="button" onclick="applyQuickSearch('AI')" class="px-3 py-1 rounded-full text-[11px] font-semibold bg-[#f4e8d3] text-[#171715] hover:bg-[#171715] hover:text-[#f4e8d3] transition-colors">AI / ML</button>
-                                    <button type="button" onclick="applyQuickSearch('Accounting')" class="px-3 py-1 rounded-full text-[11px] font-semibold bg-[#f4e8d3] text-[#171715] hover:bg-[#171715] hover:text-[#f4e8d3] transition-colors">Accounting</button>
+                                    <button type="button" onclick="applyQuickSearch('')" class="px-3 py-1.5 rounded-full text-[11px] font-semibold bg-[#f4e8d3] text-[#171715] hover:bg-[#171715] hover:text-[#f4e8d3] transition-colors">All (10)</button>
+                                    <button type="button" onclick="applyQuickSearch('Mathematics')" class="px-3 py-1.5 rounded-full text-[11px] font-semibold bg-[#f4e8d3] text-[#171715] hover:bg-[#171715] hover:text-[#f4e8d3] transition-colors">Maths</button>
+                                    <button type="button" onclick="applyQuickSearch('DBMS')" class="px-3 py-1.5 rounded-full text-[11px] font-semibold bg-[#f4e8d3] text-[#171715] hover:bg-[#171715] hover:text-[#f4e8d3] transition-colors">DBMS</button>
+                                    <button type="button" onclick="applyQuickSearch('Electronics')" class="px-3 py-1.5 rounded-full text-[11px] font-semibold bg-[#f4e8d3] text-[#171715] hover:bg-[#171715] hover:text-[#f4e8d3] transition-colors">Electronics</button>
+                                    <button type="button" onclick="applyQuickSearch('AI')" class="px-3 py-1.5 rounded-full text-[11px] font-semibold bg-[#f4e8d3] text-[#171715] hover:bg-[#171715] hover:text-[#f4e8d3] transition-colors">AI / ML</button>
+                                    <button type="button" onclick="applyQuickSearch('Accounting')" class="px-3 py-1.5 rounded-full text-[11px] font-semibold bg-[#f4e8d3] text-[#171715] hover:bg-[#171715] hover:text-[#f4e8d3] transition-colors">Accounting</button>
                                 </div>
                             </div>
                         </div>
@@ -1004,17 +1077,73 @@
                             </p>
                             <h2 class="font-display text-4xl sm:text-5xl md:text-6xl text-[#171715]">PYQ Hub</h2>
                         </div>
-                        <p class="text-sm sm:text-base text-[#5a574f] max-w-md md:text-right">
-                            Select your engineering branch, specialization, and semester to view or download available question papers.
-                        </p>
+                        <div class="flex flex-col md:items-end gap-2.5 max-w-md">
+                            <p class="text-sm sm:text-base text-[#5a574f] md:text-right">
+                                Select your engineering branch, specialization, and semester to view or download available question papers.
+                            </p>
+                            <!-- Live Google Drive Sync Status Badge & Refresh Button -->
+                            <div class="inline-flex flex-wrap items-center gap-2 self-start md:self-end">
+                                <span id="pyq-sync-pill" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#fdfaf4] border border-[#171715]/14 text-[10px] font-bold uppercase tracking-[0.13em] text-[#5a574f]" aria-live="polite">
+                                    <span id="pyq-sync-dot" class="w-2 h-2 rounded-full bg-[#f2a93b] animate-pulse shrink-0"></span>
+                                    <span id="pyq-sync-text">Checking Drive...</span>
+                                </span>
+                                <button type="button" id="pyq-refresh-btn" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#fdfaf4] border border-[#171715]/20 hover:bg-[#171715] hover:text-[#f4e8d3] hover:border-[#171715] text-[10px] font-bold uppercase tracking-[0.13em] text-[#171715] transition-colors min-h-[32px] disabled:opacity-60 disabled:cursor-wait" title="Check Google Drive for newly uploaded PYQs">
+                                    <svg id="pyq-refresh-icon" class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
+                                        <path d="M3 3v5h5"/>
+                                        <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/>
+                                        <path d="M16 16h5v5"/>
+                                    </svg>
+                                    <span>Refresh</span>
+                                </button>
+                                <button type="button" id="pyq-upload-open-btn" class="vc-upload-highlight inline-flex items-center gap-2 px-4 sm:px-5 py-2 rounded-full bg-[#f2a93b] hover:bg-[#f6be61] text-[#171715] border border-[#171715]/15 text-[11px] font-extrabold uppercase tracking-[0.13em] transition-all min-h-[38px] cursor-pointer">
+                                    <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                                        <polyline points="17 8 12 3 7 8"/>
+                                        <line x1="12" y1="3" x2="12" y2="15"/>
+                                    </svg>
+                                    <span>Upload PYQ</span>
+                                    <span class="px-1.5 py-0.5 rounded-full bg-[#171715] text-[#f2a93b] text-[8px] font-extrabold tracking-[0.12em]">NEW</span>
+                                </button>
+                            </div>
+                        </div>
                     </div>
 
-                    <nav class="mb-7 p-3.5 sm:p-4 rounded-2xl bg-[#fdfaf4] border border-[#171715]/12 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+                    <!-- Highlighted Community Upload PYQ Banner -->
+                    <div class="mb-5 p-4 sm:p-5 rounded-3xl bg-[#171715] text-[#f4e8d3] border border-[#f2a93b]/45 shadow-lg flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <div class="flex items-start gap-3.5 min-w-0">
+                            <span class="w-11 h-11 rounded-2xl bg-[#f2a93b]/15 border border-[#f2a93b]/45 text-[#f2a93b] flex items-center justify-center shrink-0">
+                                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/>
+                                    <polyline points="14 2 14 8 20 8"/>
+                                    <path d="M12 18v-6"/>
+                                    <path d="m9 15 3-3 3 3"/>
+                                </svg>
+                            </span>
+                            <div class="min-w-0">
+                                <p class="inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.18em] text-[#f2a93b]">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-[#f2a93b]"></span>
+                                    <span>Help DSMNRU Students • Open Contribution</span>
+                                </p>
+                                <p class="text-sm sm:text-base font-bold text-white leading-snug mt-0.5">Koi purana paper hai? Seedhe yahan upload karein!</p>
+                                <p class="text-[11px] sm:text-xs text-[#edeae3]/70 mt-0.5">Auto-checked: Sirf genuine PYQ PDFs accept hoti hain — offensive, sexual ya spam files automatically reject ho jaati hain.</p>
+                            </div>
+                        </div>
+                        <button type="button" onclick="window.openUploadModal && window.openUploadModal()" class="vc-pill vc-pill-amber vc-upload-highlight shrink-0 w-full sm:w-auto">
+                            <span>Upload PYQ PDF</span>
+                            <span class="vc-pill-badge">↑</span>
+                        </button>
+                    </div>
+
+                    <nav class="mb-4 p-3.5 sm:p-4 rounded-2xl bg-[#fdfaf4] border border-[#171715]/12 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
                         <div id="breadcrumb" class="text-[#5a574f] text-xs font-semibold uppercase tracking-[0.12em] flex flex-wrap items-center gap-1"></div>
                         <button type="button" id="back-button" class="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-[#171715] hover:bg-[#2b2a26] text-[#f4e8d3] text-xs font-bold uppercase tracking-[0.14em] transition-all disabled:opacity-50 disabled:cursor-not-allowed hidden min-h-[38px]">
                             <span>← Back</span>
                         </button>
                     </nav>
+
+                    <!-- Subtle Sync Feedback Banner (Only shown when user clicks Refresh & needs info) -->
+                    <div id="pyq-sync-note" class="hidden mb-6 px-4 py-3 rounded-2xl border text-xs sm:text-sm leading-relaxed"></div>
 
                     <main id="main-content" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6"></main>
                 </section>
@@ -1101,38 +1230,32 @@
 
             <div id="campus-gallery-grid" class="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6">
                 <figure class="group relative rounded-2xl overflow-hidden border border-white/10 bg-[#201f1c] aspect-[16/10]" data-gallery-slot="main">
-                    <div class="w-full h-full transition-transform duration-700 ease-out group-hover:scale-[1.04]">
-                        <div class="rotated-frame w-full h-full">
-                            <img alt="DSMNRU Main Campus" class="rotated-campus-img collage-photo-grade" data-slot="main" data-rotate="90" data-zoom="1.05" data-pan-x="0" data-pan-y="-4" referrerpolicy="no-referrer" loading="lazy" />
-                        </div>
+                    <div class="rotated-frame w-full h-full">
+                        <img alt="DSMNRU Campus" class="rotated-campus-img collage-photo-grade" data-slot="main" data-rotate="90" data-zoom="1.05" data-pan-x="0" data-pan-y="-4" referrerpolicy="no-referrer" loading="lazy" />
                     </div>
-                    <figcaption class="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-[#11110f]/90 via-[#11110f]/45 to-transparent flex items-center justify-between text-[11px] font-semibold uppercase tracking-[0.14em] text-[#f4e8d3]">
-                        <span>DSMNRU Campus</span>
-                        <span class="gallery-index font-mono text-[#f2a93b]">01</span>
+                    <figcaption class="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-black/80 via-black/30 to-transparent flex items-center justify-between text-xs text-[#f4e8d3]">
+                        <span class="font-semibold">DSMNRU Campus</span>
+                        <span class="gallery-index font-mono text-[10px] text-[#f2a93b]">01</span>
                     </figcaption>
                 </figure>
 
                 <figure class="hidden group relative rounded-2xl overflow-hidden border border-white/10 bg-[#201f1c] aspect-[16/10]" data-gallery-slot="courtyard">
-                    <div class="w-full h-full transition-transform duration-700 ease-out group-hover:scale-[1.04]">
-                        <div class="rotated-frame w-full h-full">
-                            <img alt="DSMNRU Campus Courtyard" class="rotated-campus-img collage-photo-grade" data-slot="courtyard" data-rotate="0" data-zoom="1.04" data-pan-x="0" data-pan-y="16" referrerpolicy="no-referrer" loading="lazy" />
-                        </div>
+                    <div class="rotated-frame w-full h-full">
+                        <img alt="Campus Courtyard" class="rotated-campus-img collage-photo-grade" data-slot="courtyard" data-rotate="0" data-zoom="1.04" data-pan-x="0" data-pan-y="16" referrerpolicy="no-referrer" loading="lazy" />
                     </div>
-                    <figcaption class="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-[#11110f]/90 via-[#11110f]/45 to-transparent flex items-center justify-between text-[11px] font-semibold uppercase tracking-[0.14em] text-[#f4e8d3]">
-                        <span>Campus Courtyard</span>
-                        <span class="gallery-index font-mono text-[#f2a93b]">02</span>
+                    <figcaption class="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-black/80 via-black/30 to-transparent flex items-center justify-between text-xs text-[#f4e8d3]">
+                        <span class="font-semibold">Campus Courtyard</span>
+                        <span class="gallery-index font-mono text-[10px] text-[#f2a93b]">02</span>
                     </figcaption>
                 </figure>
 
                 <figure class="hidden group relative rounded-2xl overflow-hidden border border-white/10 bg-[#201f1c] aspect-[16/10]" data-gallery-slot="gate">
-                    <div class="w-full h-full transition-transform duration-700 ease-out group-hover:scale-[1.04]">
-                        <div class="rotated-frame w-full h-full">
-                            <img alt="DSMNRU Main Entrance Gate" class="rotated-campus-img collage-photo-grade" data-slot="gate" data-rotate="0" data-zoom="1.04" data-pan-x="0" data-pan-y="20" referrerpolicy="no-referrer" loading="lazy" />
-                        </div>
+                    <div class="rotated-frame w-full h-full">
+                        <img alt="Main Entrance Gate" class="rotated-campus-img collage-photo-grade" data-slot="gate" data-rotate="0" data-zoom="1.04" data-pan-x="0" data-pan-y="20" referrerpolicy="no-referrer" loading="lazy" />
                     </div>
-                    <figcaption class="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-[#11110f]/90 via-[#11110f]/45 to-transparent flex items-center justify-between text-[11px] font-semibold uppercase tracking-[0.14em] text-[#f4e8d3]">
-                        <span>Main Entrance Gate</span>
-                        <span class="gallery-index font-mono text-[#f2a93b]">03</span>
+                    <figcaption class="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-black/80 via-black/30 to-transparent flex items-center justify-between text-xs text-[#f4e8d3]">
+                        <span class="font-semibold">Main Entrance Gate</span>
+                        <span class="gallery-index font-mono text-[10px] text-[#f2a93b]">03</span>
                     </figcaption>
                 </figure>
             </div>
@@ -1140,129 +1263,297 @@
     </section>
 
     <!-- ===================================================================== -->
-    <!-- SECTION 4: WARM CREAM QUICK UTILITY SHEET (Simple Calculator)         -->
+    <!-- SECTION 4: SIMPLE CALCULATOR (Warm Cream Editorial Band)              -->
     <!-- ===================================================================== -->
-    <section id="calculator-section" class="relative z-10 bg-[#f4e8d3] text-[#171715] rounded-t-[28px] sm:rounded-t-[44px] py-16 sm:py-24 px-4 sm:px-8 md:px-12">
-        <div class="scroll-reveal max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-            <div class="lg:col-span-6">
-                <p class="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.2em] text-[#5a574f] mb-3">
+    <section id="calculator-section" class="relative z-10 bg-[#f4e8d3] text-[#171715] rounded-t-[28px] sm:rounded-t-[44px] rounded-b-[28px] sm:rounded-b-[44px] py-14 sm:py-20 px-5 sm:px-8 md:px-12">
+        <div class="max-w-xl mx-auto">
+            <div class="text-center mb-8">
+                <p class="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.2em] text-[#5a574f] mb-2">
                     <span class="vc-amber-dot"></span>
-                    Quick Utility
+                    Quick Study Utility
                 </p>
-                <h2 class="font-display text-4xl sm:text-6xl text-[#171715] mb-4">Simple Calculator</h2>
-                <p class="text-sm sm:text-base text-[#5a574f] max-w-md leading-relaxed">
-                    Run fast checks while revising formulas or totaling your notes — right inside the hub.
-                </p>
+                <h2 class="font-display text-4xl sm:text-5xl text-[#171715]">Simple Calculator</h2>
             </div>
 
-            <div class="lg:col-span-6">
-                <div class="bg-[#fdfaf4] border border-[#171715]/12 rounded-3xl p-6 sm:p-8 shadow-[0_18px_45px_rgba(23,23,21,0.08)]">
-                    <div class="space-y-4">
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                            <input type="number" id="num1" placeholder="First Number" class="w-full px-4 py-3.5 rounded-2xl bg-white border border-[#171715]/18 text-[#171715] text-sm font-medium placeholder-[#7a756a] focus:outline-none focus:border-[#171715] transition-colors">
-                            <input type="number" id="num2" placeholder="Second Number" class="w-full px-4 py-3.5 rounded-2xl bg-white border border-[#171715]/18 text-[#171715] text-sm font-medium placeholder-[#7a756a] focus:outline-none focus:border-[#171715] transition-colors">
-                        </div>
-                        <div class="grid grid-cols-4 gap-3">
-                            <button type="button" class="operator-btn w-full py-3.5 rounded-2xl bg-[#171715] text-[#f4e8d3] text-lg font-bold hover:bg-[#f2a93b] hover:text-[#171715] transition-all active:scale-95 min-h-[50px]" data-op="+">+</button>
-                            <button type="button" class="operator-btn w-full py-3.5 rounded-2xl bg-[#171715] text-[#f4e8d3] text-lg font-bold hover:bg-[#f2a93b] hover:text-[#171715] transition-all active:scale-95 min-h-[50px]" data-op="-">−</button>
-                            <button type="button" class="operator-btn w-full py-3.5 rounded-2xl bg-[#171715] text-[#f4e8d3] text-lg font-bold hover:bg-[#f2a93b] hover:text-[#171715] transition-all active:scale-95 min-h-[50px]" data-op="*">×</button>
-                            <button type="button" class="operator-btn w-full py-3.5 rounded-2xl bg-[#171715] text-[#f4e8d3] text-lg font-bold hover:bg-[#f2a93b] hover:text-[#171715] transition-all active:scale-95 min-h-[50px]" data-op="/">÷</button>
-                        </div>
-                        <div class="mt-2 px-5 py-4 rounded-2xl bg-[#171715] text-[#f4e8d3] flex items-center justify-between">
-                            <span class="text-[10px] font-bold uppercase tracking-[0.18em] text-[#f0d097]">Output</span>
-                            <p id="result-text" class="text-base sm:text-lg font-semibold text-white">Result: </p>
-                        </div>
+            <div class="bg-[#fdfaf4] border border-[#171715]/12 rounded-3xl p-6 sm:p-8 shadow-sm space-y-4">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label for="num1" class="block text-[10px] font-bold uppercase tracking-[0.16em] text-[#5a574f] mb-1.5">First Number</label>
+                        <input type="number" id="num1" inputmode="decimal" placeholder="Enter number" class="w-full px-4 py-3 rounded-2xl bg-white border border-[#171715]/20 focus:border-[#171715] text-base sm:text-sm font-medium text-[#171715] focus:outline-none" />
                     </div>
+                    <div>
+                        <label for="num2" class="block text-[10px] font-bold uppercase tracking-[0.16em] text-[#5a574f] mb-1.5">Second Number</label>
+                        <input type="number" id="num2" inputmode="decimal" placeholder="Enter number" class="w-full px-4 py-3 rounded-2xl bg-white border border-[#171715]/20 focus:border-[#171715] text-base sm:text-sm font-medium text-[#171715] focus:outline-none" />
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-4 gap-3 pt-1">
+                    <button type="button" class="operator-btn py-3 rounded-2xl bg-[#171715] hover:bg-[#f2a93b] text-[#f4e8d3] hover:text-[#171715] font-display text-2xl transition-colors min-h-[50px]" data-op="+" aria-label="Add">+</button>
+                    <button type="button" class="operator-btn py-3 rounded-2xl bg-[#171715] hover:bg-[#f2a93b] text-[#f4e8d3] hover:text-[#171715] font-display text-2xl transition-colors min-h-[50px]" data-op="-" aria-label="Subtract">−</button>
+                    <button type="button" class="operator-btn py-3 rounded-2xl bg-[#171715] hover:bg-[#f2a93b] text-[#f4e8d3] hover:text-[#171715] font-display text-2xl transition-colors min-h-[50px]" data-op="*" aria-label="Multiply">×</button>
+                    <button type="button" class="operator-btn py-3 rounded-2xl bg-[#171715] hover:bg-[#f2a93b] text-[#f4e8d3] hover:text-[#171715] font-display text-2xl transition-colors min-h-[50px]" data-op="/" aria-label="Divide">÷</button>
+                </div>
+
+                <div class="mt-4 p-4 rounded-2xl bg-[#f4e8d3] border border-[#171715]/10 text-center">
+                    <p id="result-text" class="font-display text-2xl sm:text-3xl text-[#171715] break-words">Result: —</p>
                 </div>
             </div>
         </div>
     </section>
 
     <!-- ===================================================================== -->
-    <!-- SECTION 5: VCASS-STYLE DEEP CHARCOAL FOOTER                           -->
+    <!-- SECTION 5: COPYRIGHT & EDITORIAL FOOTER                               -->
     <!-- ===================================================================== -->
-    <!-- Footer: Content Ownership and Copyright Notice -->
-    <footer id="copyright-footer" class="relative z-20 -mt-7 sm:-mt-10 w-full bg-[#171715] text-[#d4d0c7] rounded-t-[28px] sm:rounded-t-[44px] pt-16 sm:pt-20 pb-10 px-5 sm:px-8 md:px-12 overflow-hidden">
-        <div class="scroll-reveal max-w-7xl mx-auto">
-            <!-- Top Footer Row -->
-            <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-8 pb-12 border-b border-white/12">
+    <footer id="copyright-footer" class="relative z-10 w-full bg-[#171715] text-[#edeae3]/75 pt-14 pb-12 px-5 sm:px-8 md:px-12 mt-auto">
+        <div class="max-w-7xl mx-auto space-y-6">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-6 border-b border-white/10">
                 <div>
-                    <div class="inline-flex items-center gap-3 text-[#f4e8d3] mb-3">
-                        <svg class="w-8 h-8 text-[#f2a93b]" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.15" aria-hidden="true">
-                            <circle cx="18" cy="18" r="15" opacity="0.55"/>
-                            <ellipse cx="18" cy="18" rx="6.2" ry="14"/>
-                            <ellipse cx="18" cy="18" rx="6.2" ry="14" transform="rotate(60 18 18)"/>
-                            <ellipse cx="18" cy="18" rx="6.2" ry="14" transform="rotate(120 18 18)"/>
-                        </svg>
-                        <span class="font-editorial text-2xl sm:text-3xl font-semibold tracking-[0.06em]">DSMNRU</span>
-                    </div>
-                    <p class="text-xs sm:text-sm text-[#edeae3]/65 max-w-sm">
-                        Dr. Shakuntala Misra National Rehabilitation University — PYQ Hub &amp; Premium Notes Store.
-                    </p>
+                    <p class="font-editorial text-2xl text-[#f4e8d3] font-semibold tracking-[0.06em]">DSMNRU</p>
+                    <p class="text-xs text-[#edeae3]/60 mt-1">Dr. Shakuntala Misra National Rehabilitation University — PYQ Hub &amp; Notes Store</p>
                 </div>
-
-                <div class="flex flex-wrap items-center gap-x-6 gap-y-3 text-xs font-bold uppercase tracking-[0.14em] text-[#f4e8d3]">
-                    <button type="button" onclick="goToWorkspace('notes')" class="group hover:text-[#f2a93b] transition-colors"><span class="roll-link"><span>Premium Notes</span><span class="text-[#f2a93b]">Premium Notes</span></span></button>
-                    <button type="button" onclick="goToWorkspace('pyq')" class="group hover:text-[#f2a93b] transition-colors"><span class="roll-link"><span>PYQ Hub</span><span class="text-[#f2a93b]">PYQ Hub</span></span></button>
-                    <a href="#in-action" class="group hover:text-[#f2a93b] transition-colors"><span class="roll-link"><span>In Action</span><span class="text-[#f2a93b]">In Action</span></span></a>
-                    <a href="#calculator-section" class="group hover:text-[#f2a93b] transition-colors"><span class="roll-link"><span>Calculator</span><span class="text-[#f2a93b]">Calculator</span></span></a>
-                    <a href="https://www.youtube.com/watch?v=3kGQ6mnyr-w" target="_blank" rel="noopener noreferrer" class="group hover:text-[#f2a93b] transition-colors"><span class="roll-link"><span>Tutorial ↗</span><span class="text-[#f2a93b]">Tutorial ↗</span></span></a>
+                <div class="flex flex-wrap items-center gap-4 text-[11px] font-bold uppercase tracking-[0.14em] text-[#f4e8d3]/80">
+                    <button type="button" onclick="goToWorkspace('notes')" class="hover:text-[#f2a93b] transition-colors">Premium Notes</button>
+                    <button type="button" onclick="goToWorkspace('pyq')" class="hover:text-[#f2a93b] transition-colors">PYQ Hub</button>
+                    <button type="button" onclick="window.openUploadModal && window.openUploadModal()" class="hover:text-[#f2a93b] transition-colors">Upload PYQ</button>
                 </div>
             </div>
 
-            <!-- Middle Row: Exact Copyright & Ownership Notice -->
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 py-12 border-b border-white/12">
-                <div class="lg:col-span-4">
-                    <p class="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.18em] text-[#f2a93b] mb-3">
-                        <span class="w-1.5 h-1.5 rounded-full bg-[#f2a93b]"></span>
-                        Legal &amp; Attribution
-                    </p>
-                    <h3 class="font-display text-2xl sm:text-3xl text-white">
-                        Content Ownership and Copyright Notice
-                    </h3>
-                </div>
-                <div class="lg:col-span-8 space-y-3.5 text-xs sm:text-sm leading-relaxed text-[#edeae3]/68">
-                    <p>
-                        The content published on this website is either original material created by me or information obtained from publicly available sources. I make every effort to ensure that the information shared is accurate, informative, and useful to visitors.
-                    </p>
-                    <p>
-                        Any third-party content, references, or materials remain the property of their respective owners and are used for informational or educational purposes. Wherever applicable, appropriate credit and attribution are provided.
-                    </p>
-                    <p>
-                        If you believe any content on this website infringes your copyright or intellectual property rights, please contact me so that I can review and address your concern promptly.
-                    </p>
-                </div>
-            </div>
-
-            <!-- Bottom Row -->
-            <div class="pt-7 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] uppercase tracking-[0.16em] text-[#edeae3]/50">
-                <span>&copy; 2026 DSMNRU PYQ Hub &amp; Notes Store. All rights reserved.</span>
-                <a href="#hero" class="inline-flex items-center gap-2 text-[#f4e8d3]/80 hover:text-[#f2a93b] transition-colors font-semibold">
-                    <span>Back to Top</span>
-                    <span class="w-7 h-7 rounded-full border border-white/20 flex items-center justify-center">↑</span>
-                </a>
+            <div class="text-xs leading-relaxed text-[#edeae3]/60 space-y-2 max-w-4xl">
+                <p class="font-bold uppercase tracking-[0.14em] text-[#f0d097]">Content Ownership and Copyright Notice</p>
+                <p>
+                    All previous year question papers shared on this portal are compiled for educational and exam-preparation purposes for students of DSMNRU. Original university question papers remain the intellectual property of their respective institution and authors.
+                </p>
+                <p class="pt-1 text-[#edeae3]/45">&copy; 2026 DSMNRU PYQ Hub &amp; Notes Store. All rights reserved.</p>
             </div>
         </div>
     </footer>
 
-    <!-- VCASS-Styled PDF / Info Modal -->
-    <div id="message-modal" class="fixed inset-0 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4 z-[80] hidden transition-opacity duration-300" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-        <div class="bg-[#fdfaf4] border border-[#171715]/15 rounded-3xl p-6 sm:p-8 w-full max-w-sm md:max-w-md shadow-2xl transform transition-all scale-95 opacity-0 duration-300 ease-out text-[#171715]">
-            <p class="inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.18em] text-[#5a574f] mb-2">
-                <span class="w-1.5 h-1.5 rounded-full bg-[#f2a93b]"></span>
-                DSMNRU Archive
-            </p>
-            <h2 id="modal-title" class="font-display text-2xl sm:text-3xl text-[#171715] mb-3 leading-tight"></h2>
-            <p id="modal-content" class="text-sm text-[#5a574f] mb-6 leading-relaxed"></p>
-            <a id="modal-link" href="#" target="_blank" rel="noopener noreferrer" class="vc-pill vc-pill-dark w-full mb-3 hidden">
-                <span>Open PDF</span>
-                <span class="vc-pill-badge">
-                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
-                </span>
-            </a>
-            <button type="button" id="modal-close-btn" class="w-full py-3 px-5 rounded-full border border-[#171715]/25 hover:border-[#171715] hover:bg-[#f4e8d3] text-[#171715] text-xs font-bold uppercase tracking-[0.15em] transition-all">
+    <!-- PDF / Subject Info Modal -->
+    <div id="message-modal" class="fixed inset-0 bg-black/75 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 z-[110] hidden transition-opacity duration-300" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div id="modal-dialog" class="bg-[#fdfaf4] border border-[#171715]/15 rounded-3xl p-5 sm:p-7 w-full max-w-md max-h-[88dvh] flex flex-col shadow-2xl transform transition-all scale-95 opacity-0 duration-300 ease-out text-[#171715]">
+            <div class="flex items-start justify-between gap-3 mb-3 shrink-0">
+                <div class="min-w-0">
+                    <p id="modal-eyebrow" class="inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.18em] text-[#5a574f] mb-1">
+                        <span class="w-1.5 h-1.5 rounded-full bg-[#f2a93b]"></span>
+                        <span>DSMNRU Archive</span>
+                    </p>
+                    <h2 id="modal-title" class="font-display text-2xl sm:text-3xl text-[#171715] leading-tight break-words"></h2>
+                </div>
+                <button type="button" id="modal-close-x" aria-label="Close modal" class="w-9 h-9 rounded-full bg-[#f4e8d3] hover:bg-[#171715] hover:text-[#f4e8d3] text-[#171715] text-xs font-bold flex items-center justify-center shrink-0 transition-colors">
+                    ✕
+                </button>
+            </div>
+
+            <p id="modal-content" class="text-xs sm:text-sm text-[#5a574f] leading-relaxed mb-4 shrink-0"></p>
+
+            <!-- Year-Grouped Multi-PDF List (Shown for subject folders with multiple papers) -->
+            <div id="modal-pdf-list" class="hidden vc-modal-scroll overflow-y-auto flex-1 space-y-4 pr-1 mb-4"></div>
+
+            <!-- Single-PDF Actions -->
+            <div id="modal-single-actions" class="space-y-2 mb-3 shrink-0">
+                <a id="modal-link" href="#" target="_blank" rel="noopener noreferrer" class="hidden vc-pill vc-pill-dark w-full">
+                    <span>Open PDF</span>
+                    <span class="vc-pill-badge">↗</span>
+                </a>
+                <a id="modal-download-link" href="#" target="_blank" rel="noopener noreferrer" class="hidden w-full py-2.5 px-5 rounded-full bg-[#f4e8d3] hover:bg-[#f2a93b] text-[#171715] text-xs font-bold uppercase tracking-[0.14em] transition-colors inline-flex items-center justify-center gap-1.5">
+                    <span>Download PDF ↓</span>
+                </a>
+            </div>
+
+            <button type="button" id="modal-add-paper-btn" class="hidden w-full py-2.5 px-5 rounded-full bg-[#f4e8d3] hover:bg-[#f2a93b] text-[#171715] text-xs font-bold uppercase tracking-[0.14em] transition-colors shrink-0 inline-flex items-center justify-center gap-1.5">
+                <span>+ Add Another Paper to This Subject</span>
+            </button>
+
+            <button type="button" id="modal-close-btn" class="mt-2.5 w-full py-3 px-5 rounded-full border border-[#171715]/25 hover:border-[#171715] hover:bg-[#f4e8d3] text-[#171715] text-xs font-bold uppercase tracking-[0.15em] transition-all shrink-0">
                 Close
             </button>
+        </div>
+    </div>
+
+    <!-- Public Upload PYQ Modal (Anyone can contribute a PDF directly into Drive) -->
+    <div id="upload-pyq-modal" class="fixed inset-0 bg-black/75 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 z-[120] hidden transition-opacity duration-300" role="dialog" aria-modal="true" aria-labelledby="upload-modal-title">
+        <div id="upload-modal-dialog" class="bg-[#fdfaf4] border border-[#171715]/15 rounded-3xl p-5 sm:p-7 w-full max-w-lg max-h-[90dvh] flex flex-col shadow-2xl transform transition-all scale-95 opacity-0 duration-300 ease-out text-[#171715]">
+            <div class="flex items-start justify-between gap-3 mb-3 shrink-0">
+                <div class="min-w-0">
+                    <p class="inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.18em] text-[#5a574f] mb-1">
+                        <span class="w-1.5 h-1.5 rounded-full bg-[#f2a93b]"></span>
+                        <span>Community Contribution</span>
+                    </p>
+                    <h2 id="upload-modal-title" class="font-display text-2xl sm:text-3xl text-[#171715] leading-tight">Upload PYQ Paper</h2>
+                    <p class="text-xs text-[#5a574f] mt-0.5">Koi bhi student PDF upload kar sakta hai — seedhe sahi folder me attach ho jayegi.</p>
+                </div>
+                <button type="button" id="upload-close-x" aria-label="Close upload modal" class="w-9 h-9 rounded-full bg-[#f4e8d3] hover:bg-[#171715] hover:text-[#f4e8d3] text-[#171715] text-xs font-bold flex items-center justify-center shrink-0 transition-colors">
+                    ✕
+                </button>
+            </div>
+
+            <!-- Upload Form -->
+            <form id="upload-pyq-form" class="flex flex-col flex-1 min-h-0" novalidate>
+                <div id="upload-form-scroll" class="vc-modal-scroll overflow-y-auto flex-1 space-y-3.5 pr-1 pb-2">
+                <!-- Hidden honeypot field against automated spam bots -->
+                <input type="text" id="upload-website" name="website" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true" />
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label for="upload-branch" class="block text-[10px] font-bold uppercase tracking-[0.15em] text-[#5a574f] mb-1.5">Branch *</label>
+                        <select id="upload-branch" required class="w-full px-3.5 py-2.5 rounded-2xl bg-white border border-[#171715]/20 focus:border-[#171715] text-base sm:text-sm font-medium text-[#171715] focus:outline-none"></select>
+                    </div>
+
+                    <div id="upload-spec-wrap">
+                        <label for="upload-spec" class="block text-[10px] font-bold uppercase tracking-[0.15em] text-[#5a574f] mb-1.5">Specialization *</label>
+                        <select id="upload-spec" class="w-full px-3.5 py-2.5 rounded-2xl bg-white border border-[#171715]/20 focus:border-[#171715] text-base sm:text-sm font-medium text-[#171715] focus:outline-none"></select>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label for="upload-semester" class="block text-[10px] font-bold uppercase tracking-[0.15em] text-[#5a574f] mb-1.5">Semester *</label>
+                        <select id="upload-semester" required class="w-full px-3.5 py-2.5 rounded-2xl bg-white border border-[#171715]/20 focus:border-[#171715] text-base sm:text-sm font-medium text-[#171715] focus:outline-none">
+                            <option value="Semester 01">Semester 01</option>
+                            <option value="Semester 02">Semester 02</option>
+                            <option value="Semester 03">Semester 03</option>
+                            <option value="Semester 04">Semester 04</option>
+                            <option value="Semester 05">Semester 05</option>
+                            <option value="Semester 06">Semester 06</option>
+                            <option value="Semester 07">Semester 07</option>
+                            <option value="Semester 08">Semester 08</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="upload-subject" class="block text-[10px] font-bold uppercase tracking-[0.15em] text-[#5a574f] mb-1.5">Subject Name *</label>
+                        <input type="text" id="upload-subject" list="upload-subject-list" maxlength="60" required placeholder="e.g. Python, DBMS..." class="w-full px-3.5 py-2.5 rounded-2xl bg-white border border-[#171715]/20 focus:border-[#171715] text-base sm:text-sm font-medium text-[#171715] placeholder-[#7a756a] focus:outline-none" />
+                        <datalist id="upload-subject-list"></datalist>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label for="upload-year" class="block text-[10px] font-bold uppercase tracking-[0.15em] text-[#5a574f] mb-1.5">Exam Year *</label>
+                        <select id="upload-year" required class="w-full px-3.5 py-2.5 rounded-2xl bg-white border border-[#171715]/20 focus:border-[#171715] text-base sm:text-sm font-medium text-[#171715] focus:outline-none">
+                            <option value="2027">2027</option>
+                            <option value="2026" selected>2026</option>
+                            <option value="2025">2025</option>
+                            <option value="2024">2024</option>
+                            <option value="2023">2023</option>
+                            <option value="2022">2022</option>
+                            <option value="2021">2021</option>
+                            <option value="2020">2020</option>
+                            <option value="2019">2019</option>
+                            <option value="2018">2018</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="upload-exam-type" class="block text-[10px] font-bold uppercase tracking-[0.15em] text-[#5a574f] mb-1.5">Paper / Exam Type *</label>
+                        <select id="upload-exam-type" required class="w-full px-3.5 py-2.5 rounded-2xl bg-white border border-[#171715]/20 focus:border-[#171715] text-base sm:text-sm font-medium text-[#171715] focus:outline-none">
+                            <option value="End Sem">End Sem</option>
+                            <option value="Mid Sem">Mid Sem</option>
+                            <option value="CT-1">CT-1</option>
+                            <option value="CT-2">CT-2</option>
+                            <option value="Back Paper">Back Paper</option>
+                            <option value="Set A">Set A</option>
+                            <option value="Set B">Set B</option>
+                            <option value="Solution">Solution</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div id="upload-exam-custom-wrap" class="hidden">
+                    <label for="upload-exam-custom" class="block text-[10px] font-bold uppercase tracking-[0.15em] text-[#5a574f] mb-1.5">Custom Paper Label *</label>
+                    <input type="text" id="upload-exam-custom" maxlength="35" placeholder="e.g. Supplementary, Lab Paper" class="w-full px-3.5 py-2.5 rounded-2xl bg-white border border-[#171715]/20 focus:border-[#171715] text-base sm:text-sm font-medium text-[#171715] placeholder-[#7a756a] focus:outline-none" />
+                </div>
+
+                <!-- PDF Dropzone (Native label + sibling sr-only input for 100% Safari/iOS/Android reliability) -->
+                <div>
+                    <span class="block text-[10px] font-bold uppercase tracking-[0.15em] text-[#5a574f] mb-1.5">Select PDF File (Max 10 MB) *</span>
+                    <input type="file" id="upload-file-input" accept="application/pdf,.pdf" class="sr-only" />
+                    <label for="upload-file-input" id="upload-dropzone" class="block rounded-2xl border-2 border-dashed border-[#f2a93b]/70 hover:border-[#171715] bg-white hover:bg-[#f9f3e7] px-4 py-5 text-center transition-colors cursor-pointer select-none">
+                        <div id="upload-dropzone-empty" class="space-y-2">
+                            <div class="w-11 h-11 mx-auto rounded-full bg-[#f2a93b]/20 text-[#171715] flex items-center justify-center">
+                                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/><path d="M12 18v-6"/><path d="m9 15 3-3 3 3"/></svg>
+                            </div>
+                            <p class="text-xs sm:text-sm font-semibold text-[#171715]">PDF choose karne ke liye yahan tap karein ya drop karein</p>
+                            <span class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-[#171715] text-[#f4e8d3] text-[10px] font-bold uppercase tracking-[0.13em]">Choose PDF File</span>
+                            <p class="text-[11px] text-[#5a574f]">Sirf <strong>.pdf</strong> file • Maximum <strong>10 MB</strong></p>
+                        </div>
+                        <div id="upload-dropzone-selected" class="hidden flex items-center justify-between gap-2.5 text-left">
+                            <div class="flex items-center gap-3 min-w-0">
+                                <span class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-800 text-[10px] font-extrabold uppercase flex items-center justify-center shrink-0">PDF</span>
+                                <div class="min-w-0">
+                                    <p id="upload-file-name" class="text-xs sm:text-sm font-bold text-[#171715] truncate"></p>
+                                    <p id="upload-file-size" class="text-[11px] text-[#5a574f]"></p>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-1.5 shrink-0">
+                                <button type="button" id="upload-file-change" class="px-3 py-1.5 rounded-full bg-[#f4e8d3] hover:bg-[#171715] hover:text-[#f4e8d3] text-[10px] font-bold uppercase tracking-[0.1em] text-[#171715] transition-colors">
+                                    Change
+                                </button>
+                                <button type="button" id="upload-file-clear" aria-label="Remove selected file" class="w-8 h-8 rounded-full bg-rose-100 hover:bg-rose-600 hover:text-white text-rose-800 text-xs font-bold flex items-center justify-center transition-colors">
+                                    ✕
+                                </button>
+                            </div>
+                        </div>
+                    </label>
+                </div>
+
+                <div>
+                    <label for="upload-contributor" class="block text-[10px] font-bold uppercase tracking-[0.15em] text-[#5a574f] mb-1.5">Your Name (Optional)</label>
+                    <input type="text" id="upload-contributor" maxlength="50" placeholder="e.g. Rahul Verma" class="w-full px-3.5 py-2.5 rounded-2xl bg-white border border-[#171715]/20 focus:border-[#171715] text-base sm:text-sm font-medium text-[#171715] placeholder-[#7a756a] focus:outline-none" />
+                </div>
+
+                <!-- Live Saved Location Preview -->
+                <div class="rounded-2xl bg-[#f4e8d3]/75 border border-[#171715]/10 px-3.5 py-2.5 text-[11px] text-[#5a574f]">
+                    <span class="font-bold uppercase tracking-[0.1em] text-[#171715]">Save Location:</span>
+                    <span id="upload-path-preview" class="break-words ml-1 font-mono text-[10px] sm:text-[11px]"></span>
+                </div>
+
+                <!-- Auto-Moderation Notice -->
+                <div class="rounded-2xl bg-[#171715]/[0.04] border border-[#171715]/10 px-3.5 py-2 text-[11px] text-[#5a574f] flex items-start gap-2">
+                    <span class="text-emerald-700 font-bold shrink-0">✓</span>
+                    <span><strong class="text-[#171715]">Auto-Moderation Active:</strong> Offensive, sexual, spam links, ya duplicate PDFs automatically reject ho jaati hain.</span>
+                </div>
+                </div>
+
+                <!-- Sticky Footer: Error / Progress / Submit Button -->
+                <div class="shrink-0 pt-3 mt-2 border-t border-[#171715]/10 bg-[#fdfaf4] space-y-2.5">
+                    <div id="upload-error" class="hidden rounded-2xl bg-rose-50 border border-rose-300 px-3.5 py-2.5 text-xs text-rose-900 leading-relaxed" role="alert"></div>
+                    <div id="upload-progress" class="hidden rounded-2xl bg-amber-50 border border-amber-300 px-3.5 py-3 text-xs text-amber-950 flex items-center gap-2.5">
+                        <svg class="w-4 h-4 animate-spin shrink-0 text-[#c77f16]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M21 12a9 9 0 1 1-6.22-8.56"/></svg>
+                        <span id="upload-progress-text">Uploading PDF to Google Drive... Please wait.</span>
+                    </div>
+
+                    <button type="submit" id="upload-submit-btn" class="vc-pill vc-pill-amber w-full disabled:opacity-60 disabled:cursor-wait">
+                        <span id="upload-submit-label">Upload PYQ PDF</span>
+                        <span class="vc-pill-badge">
+                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                        </span>
+                    </button>
+                </div>
+            </form>
+
+            <!-- Success View (Shown after upload completes) -->
+            <div id="upload-success-view" class="hidden py-4 text-center space-y-4">
+                <div id="upload-success-icon" class="w-14 h-14 mx-auto rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center text-2xl font-bold">✓</div>
+                <div class="space-y-1.5">
+                    <h3 id="upload-success-title" class="font-display text-2xl sm:text-3xl text-[#171715]">PYQ Uploaded!</h3>
+                    <p id="upload-success-msg" class="text-xs sm:text-sm text-[#5a574f] leading-relaxed"></p>
+                    <p id="upload-success-path" class="mt-2 inline-block rounded-xl bg-[#f4e8d3] px-3 py-1.5 text-[11px] font-mono text-[#171715] break-all"></p>
+                </div>
+                <div class="space-y-2 pt-2">
+                    <a id="upload-success-open" href="#" target="_blank" rel="noopener noreferrer" class="vc-pill vc-pill-dark w-full hidden">
+                        <span>Open Uploaded PDF</span>
+                        <span class="vc-pill-badge">↗</span>
+                    </a>
+                    <button type="button" id="upload-success-view-hub" class="w-full py-3 px-5 rounded-full bg-[#f4e8d3] hover:bg-[#f2a93b] text-[#171715] text-xs font-bold uppercase tracking-[0.14em] transition-colors">
+                        View in PYQ Hub
+                    </button>
+                    <button type="button" id="upload-success-another" class="w-full py-2.5 px-5 rounded-full border border-[#171715]/25 hover:border-[#171715] text-[#171715] text-xs font-bold uppercase tracking-[0.14em] transition-colors">
+                        + Upload Another PYQ
+                    </button>
+                </div>
+            </div>
         </div>
     </div>
 
@@ -1573,7 +1864,7 @@
                     if (!target || !target.closest) return;
                     const isTextInput = Boolean(target.closest('input, textarea, select, [contenteditable="true"]'));
                     const isInteractive = !isTextInput && Boolean(
-                        target.closest('a, button, [role="button"], label, .vc-card, .hero-slide-btn, #campus-gallery figure')
+                        target.closest('a, button, [role="button"], label, .vc-card, .hero-slide-btn, #campus-gallery figure, #upload-dropzone')
                     );
                     dot.classList.toggle('is-text', isTextInput);
                     dot.classList.toggle('is-hovering', isInteractive);
@@ -1707,6 +1998,7 @@
             fitAllRotatedPhotos();
             window.addEventListener('load', fitAllRotatedPhotos);
             window.addEventListener('resize', fitAllRotatedPhotos);
+            window.addEventListener('orientationchange', () => setTimeout(fitAllRotatedPhotos, 180));
             if ('ResizeObserver' in window) {
                 const ro = new ResizeObserver(() => fitAllRotatedPhotos());
                 document.querySelectorAll('.rotated-frame').forEach(frame => ro.observe(frame));
@@ -1773,21 +2065,126 @@
             }, { passive: true });
             updateOnScroll();
 
-            // --- Helper Functions ---
+            // --- SAFE STRING / URL / SORT HELPERS ---
+            function escapeHtml(value) {
+                return String(value ?? '').replace(/[&<>"']/g, ch => ({
+                    '&': '&amp;',
+                    '<': '&lt;',
+                    '>': '&gt;',
+                    '"': '&quot;',
+                    "'": '&#39;'
+                }[ch]));
+            }
+
+            function sanitizeHttpUrl(url) {
+                const raw = String(url || '').trim();
+                return /^https?:\/\//i.test(raw) ? raw : '';
+            }
+
+            function naturalCompare(a, b) {
+                return String(a || '').localeCompare(String(b || ''), undefined, { numeric: true, sensitivity: 'base' });
+            }
+
+            function extractDriveFileId(url) {
+                if (!url) return '';
+                const s = String(url);
+                const m1 = s.match(/\/d\/([a-zA-Z0-9_-]{10,})/);
+                if (m1) return m1[1];
+                const m2 = s.match(/[?&]id=([a-zA-Z0-9_-]{10,})/);
+                if (m2) return m2[1];
+                return '';
+            }
+
+            function isPlaceholderItem(item) {
+                return Boolean(
+                    item &&
+                    item.type === 'file' &&
+                    !item.pdf_url &&
+                    !item.fromDrive &&
+                    String(item.name || '').trim().toLowerCase() === 'coming soon'
+                );
+            }
+
+            // Normalizes folder names so slight casing/shorthand differences in Google Drive match existing folders
+            function normalizeNodeKey(name, depth = 0) {
+                let key = String(name || '')
+                    .toLowerCase()
+                    .trim()
+                    .replace(/&/g, ' and ')
+                    .replace(/[_]+/g, ' ')
+                    .replace(/\s+/g, ' ');
+
+                // Match "Sem 1", "Sem 01", "Semester 1" -> "semester 01"
+                const semMatch = key.match(/^sem(?:ester)?\s*0?([1-8])$/);
+                if (semMatch) {
+                    return `semester 0${semMatch[1]}`;
+                }
+
+                // Helpful branch aliases at root level
+                if (depth === 0) {
+                    const branchAliases = {
+                        'cse': 'computer science and engineering',
+                        'cs': 'computer science and engineering',
+                        'computer science': 'computer science and engineering',
+                        'civil': 'civil engineering',
+                        'ce': 'civil engineering',
+                        'mechanical': 'mechanical engineering',
+                        'me': 'mechanical engineering'
+                    };
+                    if (branchAliases[key]) return branchAliases[key];
+                }
+
+                // Helpful specialization aliases inside CSE
+                if (depth === 1) {
+                    const specAliases = {
+                        'core': 'cse core',
+                        'ai and ds': 'aids',
+                        'ai and fm': 'aifm'
+                    };
+                    if (specAliases[key]) return specAliases[key];
+                }
+
+                return key;
+            }
+
+            function isSemesterFolderName(name) {
+                return /^sem(?:ester)?\s*0?[1-8]$/i.test(String(name || '').trim());
+            }
+
+            // True when a folder represents a single subject holding PDFs directly (opens year-grouped popup modal)
+            function isSubjectFolder(folder) {
+                if (!folder || folder.type !== 'folder' || !Array.isArray(folder.contents)) return false;
+                if (folder.contents.length === 0) return false;
+                if (isSemesterFolderName(folder.name)) return false;
+                const allFiles = folder.contents.every(item => item && item.type === 'file');
+                const hasRealPaper = folder.contents.some(item => !isPlaceholderItem(item) && (item.pdf_url || item.fromDrive));
+                return allFiles && hasRealPaper;
+            }
+
             function createSemesters() {
                 const sems = [];
-                for(let i=1; i<=8; i++) {
+                for (let i = 1; i <= 8; i++) {
                     sems.push({
                         type: 'folder',
                         name: `Semester ${i.toString().padStart(2, '0')}`,
-                        contents: [{ type: 'file', name: 'Coming Soon', year: 2026, content: 'Content will be updated shortly.' }] 
+                        contents: [{ type: 'file', name: 'Coming Soon', year: 2026, content: 'Content will be updated shortly.' }]
                     });
                 }
                 return sems;
             }
 
-            // --- DATA: PYQ ---
-            const pyqData = [
+            function cloneTree(nodes) {
+                return JSON.parse(JSON.stringify(nodes || []));
+            }
+
+            // --- GOOGLE DRIVE APPS SCRIPT LIVE SYNC CONFIGURATION ---
+            const PYQ_DRIVE_API_URL = 'https://script.google.com/macros/s/AKfycbyv_MMZrZVjeRx3EnbuYnktdsgcysYPP1wGVxqNDQO0wS3KZOkWO22JQ3pGFO9ety4/exec';
+            const PYQ_CACHE_KEY = 'dsmnru_pyq_drive_cache_v1';
+            const PYQ_CACHE_TTL_MS = 5 * 60 * 1000; // 5 minutes (matches Code.gs cache)
+            const PYQ_MAX_UPLOAD_MB = 10;
+
+            // --- DEFAULT / SAVED PYQ DATA (Always preserved as safe backup & merged with Drive) ---
+            const defaultPyqData = [
                 { type: 'folder', name: 'ECE', contents: createSemesters() },
                 { type: 'folder', name: 'EE', contents: createSemesters() },
                 { type: 'folder', name: 'Civil Engineering', contents: createSemesters() },
@@ -1909,6 +2306,210 @@
                 }
             ];
 
+            // Active PYQ tree rendered on screen (starts with defaultPyqData, updated seamlessly by Drive sync)
+            let pyqData = cloneTree(defaultPyqData);
+
+            // Sanitizes and normalizes nodes returned by Google Apps Script
+            function normalizeDriveNodes(nodes) {
+                if (!Array.isArray(nodes)) return [];
+                const clean = [];
+                nodes.forEach(item => {
+                    if (!item || typeof item !== 'object') return;
+                    if (item.type === 'file') {
+                        const pdfUrl = sanitizeHttpUrl(item.pdf_url);
+                        if (!pdfUrl) return;
+                        const fileName = String(item.fileName || item.name || 'Question Paper.pdf').trim();
+                        const baseName = String(item.name || fileName.replace(/\.pdf$/i, '')).trim() || 'Question Paper';
+                        const yearNum = item.year ? Number(item.year) : null;
+                        clean.push({
+                            type: 'file',
+                            id: String(item.id || extractDriveFileId(pdfUrl) || ''),
+                            name: baseName,
+                            fileName: fileName,
+                            label: String(item.label || baseName).trim(),
+                            year: Number.isFinite(yearNum) && yearNum > 0 ? yearNum : null,
+                            size: String(item.size || '').trim(),
+                            content: String(item.content || '').trim(),
+                            pdf_url: pdfUrl,
+                            download_url: sanitizeHttpUrl(item.download_url) || pdfUrl,
+                            fromDrive: true
+                        });
+                    } else if (item.type === 'folder') {
+                        const folderName = String(item.name || '').trim();
+                        if (!folderName) return;
+                        clean.push({
+                            type: 'folder',
+                            name: folderName,
+                            contents: normalizeDriveNodes(item.contents),
+                            fromDrive: true
+                        });
+                    }
+                });
+                return clean;
+            }
+
+            function countDriveFiles(nodes) {
+                if (!Array.isArray(nodes)) return 0;
+                return nodes.reduce((sum, node) => {
+                    if (!node) return sum;
+                    if (node.type === 'file') return sum + (node.fromDrive ? 1 : 0);
+                    if (node.type === 'folder') return sum + countDriveFiles(node.contents);
+                    return sum;
+                }, 0);
+            }
+
+            function countAllPdfs(nodes) {
+                if (!Array.isArray(nodes)) return 0;
+                return nodes.reduce((sum, node) => {
+                    if (!node) return sum;
+                    if (node.type === 'file') return sum + (node.pdf_url ? 1 : 0);
+                    if (node.type === 'folder') return sum + countAllPdfs(node.contents);
+                    return sum;
+                }, 0);
+            }
+
+            function deduplicateFileList(files) {
+                const seen = new Set();
+                const result = [];
+                files.forEach(file => {
+                    if (!file || file.type !== 'file') return;
+                    const driveId = file.id || extractDriveFileId(file.pdf_url);
+                    const dedupKey = driveId
+                        ? `id:${driveId}`
+                        : (file.pdf_url ? `url:${file.pdf_url}` : `name:${normalizeNodeKey(file.fileName || file.name)}:${file.year || ''}`);
+                    if (seen.has(dedupKey)) return;
+                    seen.add(dedupKey);
+                    result.push(file);
+                });
+                return result;
+            }
+
+            function sortFilesByYearDesc(files) {
+                return files.slice().sort((a, b) => {
+                    const yDiff = (Number(b.year) || 0) - (Number(a.year) || 0);
+                    if (yDiff !== 0) return yDiff;
+                    return naturalCompare(a.label || a.fileName || a.name, b.label || b.fileName || b.name);
+                });
+            }
+
+            // Merges live Google Drive tree into defaultPyqData without removing legacy papers
+            function mergePyqTrees(baseNodes, driveNodes, depth = 0) {
+                const merged = cloneTree(baseNodes);
+                if (!Array.isArray(driveNodes) || driveNodes.length === 0) {
+                    return merged;
+                }
+
+                // If Drive supplies at least one real (non-empty) item here, clear dummy "Coming Soon" placeholders
+                const hasRealDriveContent = driveNodes.some(n =>
+                    n.type === 'file' || (n.type === 'folder' && Array.isArray(n.contents) && n.contents.length > 0)
+                );
+                if (hasRealDriveContent) {
+                    for (let i = merged.length - 1; i >= 0; i--) {
+                        if (isPlaceholderItem(merged[i])) {
+                            merged.splice(i, 1);
+                        }
+                    }
+                }
+
+                driveNodes.forEach(dNode => {
+                    const dKey = normalizeNodeKey(dNode.name, depth);
+
+                    if (dNode.type === 'folder') {
+                        const existingFolderIdx = merged.findIndex(m =>
+                            m.type === 'folder' && normalizeNodeKey(m.name, depth) === dKey
+                        );
+                        if (existingFolderIdx !== -1) {
+                            const existingFolder = merged[existingFolderIdx];
+                            existingFolder.contents = mergePyqTrees(existingFolder.contents || [], dNode.contents || [], depth + 1);
+                            if (countDriveFiles(dNode.contents) > 0) {
+                                existingFolder.hasDriveUpdates = true;
+                            }
+                            return;
+                        }
+
+                        // If Drive has a subject folder matching an existing single-file subject (e.g. "Python"),
+                        // upgrade it to a subject folder containing both Drive PDFs and the original PDF!
+                        const existingFileIdx = merged.findIndex(m =>
+                            m.type === 'file' && !isPlaceholderItem(m) && normalizeNodeKey(m.name, depth) === dKey
+                        );
+                        if (existingFileIdx !== -1) {
+                            const legacyFile = merged[existingFileIdx];
+                            const combinedFiles = [];
+                            if (dNode.contents && dNode.contents.length) {
+                                dNode.contents.forEach(child => combinedFiles.push(child));
+                            }
+                            if (legacyFile.pdf_url) {
+                                const legacyDriveId = extractDriveFileId(legacyFile.pdf_url);
+                                combinedFiles.push({
+                                    type: 'file',
+                                    id: legacyDriveId,
+                                    name: legacyFile.name,
+                                    fileName: `${legacyFile.year ? legacyFile.year + ' - ' : ''}${legacyFile.name}.pdf`,
+                                    label: 'Question Paper',
+                                    year: legacyFile.year || null,
+                                    content: legacyFile.content || '',
+                                    pdf_url: legacyFile.pdf_url,
+                                    download_url: legacyDriveId ? `https://drive.google.com/uc?export=download&id=${legacyDriveId}` : legacyFile.pdf_url,
+                                    fromDrive: false
+                                });
+                            }
+
+                            const folderChildren = sortFilesByYearDesc(deduplicateFileList(combinedFiles));
+                            const nestedSubfolders = (dNode.contents || []).filter(c => c.type === 'folder');
+                            merged[existingFileIdx] = {
+                                type: 'folder',
+                                name: legacyFile.name,
+                                content: legacyFile.content || '',
+                                contents: nestedSubfolders.concat(folderChildren),
+                                hasDriveUpdates: countDriveFiles(dNode.contents) > 0
+                            };
+                            return;
+                        }
+
+                        // Brand new folder added directly in Google Drive
+                        const newFolder = cloneTree([dNode])[0];
+                        newFolder.hasDriveUpdates = countDriveFiles(dNode.contents) > 0;
+                        merged.push(newFolder);
+                    } else if (dNode.type === 'file') {
+                        // Avoid duplicating if the exact same Drive file URL/ID already exists here
+                        const dId = dNode.id || extractDriveFileId(dNode.pdf_url);
+                        const existingIdx = merged.findIndex(m => {
+                            if (m.type !== 'file') return false;
+                            const mId = m.id || extractDriveFileId(m.pdf_url);
+                            if (dId && mId && dId === mId) return true;
+                            if (m.pdf_url && dNode.pdf_url && m.pdf_url === dNode.pdf_url) return true;
+                            return normalizeNodeKey(m.name, depth) === dKey && (m.year || null) === (dNode.year || null);
+                        });
+                        if (existingIdx !== -1) {
+                            // Keep existing description if present, upgrade with fresh Drive metadata/link
+                            merged[existingIdx] = {
+                                ...merged[existingIdx],
+                                ...dNode,
+                                content: merged[existingIdx].content || dNode.content || ''
+                            };
+                        } else {
+                            merged.push(cloneTree([dNode])[0]);
+                        }
+                    }
+                });
+
+                // Keep semester lists naturally ordered (Semester 01 .. Semester 08)
+                const allSemesters = merged.length > 0 && merged.every(m => m.type === 'folder' && isSemesterFolderName(m.name));
+                if (allSemesters) {
+                    merged.sort((a, b) => naturalCompare(a.name, b.name));
+                }
+
+                // Deduplicate & sort when a folder contains only files
+                if (merged.length > 1 && merged.every(m => m.type === 'file')) {
+                    const hasAnyDrive = merged.some(m => m.fromDrive);
+                    if (hasAnyDrive) {
+                        return sortFilesByYearDesc(deduplicateFileList(merged));
+                    }
+                }
+
+                return merged;
+            }
+
             // --- DATA: PREMIUM NOTES ---
             const notesData = [
                 {
@@ -2017,12 +2618,25 @@
             const mainContainer = document.getElementById('main-content');
             const notesContainer = document.getElementById('notes-grid');
             const modal = document.getElementById('message-modal');
+            const modalDialog = document.getElementById('modal-dialog');
+            const modalEyebrow = document.getElementById('modal-eyebrow');
             const modalTitle = document.getElementById('modal-title');
             const modalContent = document.getElementById('modal-content');
+            const modalPdfList = document.getElementById('modal-pdf-list');
+            const modalSingleActions = document.getElementById('modal-single-actions');
             const modalCloseBtn = document.getElementById('modal-close-btn');
+            const modalCloseX = document.getElementById('modal-close-x');
             const modalLink = document.getElementById('modal-link');
+            const modalDownloadLink = document.getElementById('modal-download-link');
+            const modalAddPaperBtn = document.getElementById('modal-add-paper-btn');
+            const pyqUploadOpenBtn = document.getElementById('pyq-upload-open-btn');
             const backButton = document.getElementById('back-button');
             const breadcrumb = document.getElementById('breadcrumb');
+            const pyqSyncDot = document.getElementById('pyq-sync-dot');
+            const pyqSyncText = document.getElementById('pyq-sync-text');
+            const pyqRefreshBtn = document.getElementById('pyq-refresh-btn');
+            const pyqRefreshIcon = document.getElementById('pyq-refresh-icon');
+            const pyqSyncNote = document.getElementById('pyq-sync-note');
             const pyqSection = document.getElementById('pyq-section');
             const notesSection = document.getElementById('notes-section');
             const tabPyq = document.getElementById('tab-pyq');
@@ -2036,6 +2650,42 @@
 
             // --- NOTES VIDEO EMBED URL ---
             const NOTES_VIDEO_EMBED_URL = 'https://www.youtube.com/embed/3kGQ6mnyr-w?rel=0&playsinline=1';
+
+            // --- SYNC STATUS UI HELPERS ---
+            function setSyncStatus(state, label) {
+                if (!pyqSyncDot || !pyqSyncText) return;
+                const dotMap = {
+                    loading: 'w-2 h-2 rounded-full bg-[#f2a93b] animate-pulse shrink-0',
+                    synced: 'w-2 h-2 rounded-full bg-emerald-600 shrink-0',
+                    fallback: 'w-2 h-2 rounded-full bg-[#7a756a] shrink-0',
+                    error: 'w-2 h-2 rounded-full bg-rose-600 shrink-0'
+                };
+                pyqSyncDot.className = dotMap[state] || dotMap.fallback;
+                pyqSyncText.textContent = label;
+            }
+
+            let syncNoteTimer = null;
+            function showSyncNote(message, tone = 'info', autoHideMs = 0) {
+                if (!pyqSyncNote) return;
+                if (syncNoteTimer) clearTimeout(syncNoteTimer);
+                if (!message) {
+                    pyqSyncNote.classList.add('hidden');
+                    pyqSyncNote.textContent = '';
+                    return;
+                }
+                const toneClasses = {
+                    info: 'mb-6 px-4 py-3 rounded-2xl border text-xs sm:text-sm leading-relaxed bg-[#fdfaf4] border-[#171715]/14 text-[#5a574f]',
+                    success: 'mb-6 px-4 py-3 rounded-2xl border text-xs sm:text-sm leading-relaxed bg-emerald-50 border-emerald-300 text-emerald-950',
+                    error: 'mb-6 px-4 py-3 rounded-2xl border text-xs sm:text-sm leading-relaxed bg-amber-50 border-amber-400/70 text-amber-950'
+                };
+                pyqSyncNote.className = toneClasses[tone] || toneClasses.info;
+                pyqSyncNote.textContent = message;
+                if (autoHideMs > 0) {
+                    syncNoteTimer = setTimeout(() => {
+                        pyqSyncNote.classList.add('hidden');
+                    }, autoHideMs);
+                }
+            }
 
             // --- NOTES SEARCH HELPERS ---
             window.toggleNotesSearchInput = function() {
@@ -2129,256 +2779,1221 @@
 
             window.menuGoToPyq = function() {
                 window.closeMenu();
-                navigate('home');
+                currentPath = [];
+                renderCurrentPyqView();
                 window.goToWorkspace('pyq');
             };
 
             window.menuOpenBranch = function(branchName) {
                 window.closeMenu();
-                currentPath = [];
-                pathStack.length = 0;
-                const branch = pyqData.find(item => item.name === branchName);
-                if (branch && branch.contents) {
-                    pathStack.push(pyqData);
-                    currentPath.push(branch.name);
-                    renderCards(branch.contents);
-                } else {
-                    renderCards(pyqData);
-                }
+                const targetKey = normalizeNodeKey(branchName, 0);
+                const branch = pyqData.find(item => item.type === 'folder' && normalizeNodeKey(item.name, 0) === targetKey);
+                currentPath = branch ? [branch.name] : [];
+                renderCurrentPyqView();
                 window.goToWorkspace('pyq');
             };
 
-            // --- RENDER FUNCTIONS ---
+            window.menuOpenUploadPyq = function() {
+                window.closeMenu();
+                openUploadModal({ path: currentPath.slice(), subject: '' });
+            };
+
+            // --- RENDER PREMIUM NOTES ---
+            function renderNotes(searchQuery = '') {
+                const q = String(searchQuery || '').trim().toLowerCase();
+                const filtered = q
+                    ? notesData.filter(note =>
+                        note.title.toLowerCase().includes(q) ||
+                        note.subject.toLowerCase().includes(q) ||
+                        note.desc.toLowerCase().includes(q)
+                    )
+                    : notesData;
+
+                if (filtered.length === 0) {
+                    notesContainer.innerHTML = `
+                        <div class="col-span-full text-center py-14 px-6 rounded-3xl bg-[#fdfaf4] border border-[#171715]/12">
+                            <p class="font-display text-3xl text-[#171715] mb-2">No Notes Found</p>
+                            <p class="text-[#5a574f] text-sm mb-5">No study material matched "${escapeHtml(searchQuery)}". Try another subject keyword.</p>
+                            <button type="button" onclick="clearNotesSearch()" class="vc-pill vc-pill-dark">
+                                <span>Show All Notes</span>
+                                <span class="vc-pill-badge">↺</span>
+                            </button>
+                        </div>
+                    `;
+                    return;
+                }
+
+                notesContainer.innerHTML = filtered.map((note, idx) => {
+                    const num = String(idx + 1).padStart(2, '0');
+                    const payUrl = sanitizeHttpUrl(note.paymentLink);
+                    return `
+                        <article class="vc-card group p-5 sm:p-6 flex flex-col justify-between h-full">
+                            <div>
+                                <div class="flex items-center justify-between gap-2 mb-4">
+                                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#f4e8d3] text-[#171715] text-[10px] font-bold uppercase tracking-[0.13em] max-w-[78%] truncate">
+                                        <span class="w-1.5 h-1.5 rounded-full bg-[#f2a93b] shrink-0"></span>
+                                        <span class="truncate">${escapeHtml(note.subject)}</span>
+                                    </span>
+                                    <span class="text-[11px] font-mono text-[#5a574f]/70 shrink-0">${num}</span>
+                                </div>
+                                <h3 class="font-display text-2xl sm:text-[1.7rem] text-[#171715] leading-[1.06] mb-2 break-words">${escapeHtml(note.title)}</h3>
+                                <p class="text-xs sm:text-sm text-[#5a574f] leading-relaxed">${escapeHtml(note.desc)}</p>
+                            </div>
+
+                            <div class="mt-6 pt-4 border-t border-[#171715]/10 space-y-4">
+                                <div class="flex items-baseline justify-between gap-2">
+                                    <span class="font-display text-3xl text-[#171715]">₹${escapeHtml(note.price)}</span>
+                                    <span class="px-2.5 py-1 rounded-full bg-[#f4e8d3]/80 text-[#5a574f] text-[10px] font-bold uppercase tracking-[0.13em]">${escapeHtml(note.pages)} Pages • PDF</span>
+                                </div>
+                                ${payUrl ? `
+                                    <a href="${escapeHtml(payUrl)}" target="_blank" rel="noopener noreferrer" class="vc-pill vc-pill-dark w-full">
+                                        <span class="roll-link"><span>Buy &amp; Download</span><span>Buy &amp; Download</span></span>
+                                        <span class="vc-pill-badge">
+                                            <svg class="arrow-main w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                                            <svg class="arrow-clone w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                                        </span>
+                                    </a>
+                                ` : ''}
+                            </div>
+                        </article>
+                    `;
+                }).join('');
+            }
+
+            // --- PYQ HUB NAVIGATION & RENDERING ---
             let currentPath = [];
-            const pathStack = [];
+
+            function getCurrentFolderItems() {
+                let items = pyqData;
+                const resolvedPath = [];
+                for (let depth = 0; depth < currentPath.length; depth++) {
+                    const targetKey = normalizeNodeKey(currentPath[depth], depth);
+                    const match = items.find(node => node.type === 'folder' && normalizeNodeKey(node.name, depth) === targetKey);
+                    if (!match || !Array.isArray(match.contents)) break;
+                    resolvedPath.push(match.name);
+                    items = match.contents;
+                }
+                currentPath = resolvedPath;
+                return items;
+            }
+
+            function renderCurrentPyqView() {
+                const items = getCurrentFolderItems();
+                if (backButton) {
+                    backButton.classList.toggle('hidden', currentPath.length === 0);
+                }
+                renderBreadcrumb();
+                renderCards(items);
+            }
 
             function renderCards(data) {
                 mainContainer.innerHTML = '';
-                updateBreadcrumb();
-                backButton.classList.toggle('hidden', currentPath.length === 0);
 
-                data.forEach((item, index) => {
-                    const isFolder = item.type === 'folder';
-                    const num = String(index + 1).padStart(2, '0');
-                    const subCount = isFolder && item.contents ? `${item.contents.length} ${item.contents.length === 1 ? 'Item' : 'Items'}` : `Year ${item.year}`;
-                    const hasPdf = !isFolder && Boolean(item.pdf_url);
-
-                    const card = document.createElement('div');
-                    card.className = 'vc-card group animate-reveal p-6 sm:p-7 flex flex-col justify-between cursor-pointer min-h-[180px]';
-                    card.style.animationDelay = `${Math.min(index * 0.04, 0.36)}s`;
-
-                    card.innerHTML = `
-                        <div>
-                            <div class="flex items-start justify-between gap-3 mb-4">
-                                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#f4e8d3] text-[#171715] text-[10px] font-bold uppercase tracking-[0.12em]">
-                                    <span class="w-1.5 h-1.5 rounded-full ${isFolder ? 'bg-[#f2a93b]' : (hasPdf ? 'bg-emerald-600' : 'bg-[#7a756a]')} shrink-0"></span>
-                                    <span>${isFolder ? 'Folder' : (hasPdf ? 'PDF Available' : 'Info')}</span>
-                                </span>
-                                <span class="text-xs font-mono font-semibold text-[#5a574f]/70 pt-1">${num}</span>
-                            </div>
-
-                            <h3 class="font-display text-2xl sm:text-[1.65rem] text-[#171715] leading-[1.08] mb-2">${item.name}</h3>
-                            ${!isFolder && item.content ? `<p class="text-xs sm:text-sm text-[#5a574f] leading-relaxed">${item.content}</p>` : ''}
-                        </div>
-
-                        <div class="mt-6 pt-4 border-t border-[#171715]/10 flex items-center justify-between gap-3">
-                            <span class="text-[11px] font-bold uppercase tracking-[0.14em] text-[#5a574f]">${subCount}</span>
-                            <span class="vc-pill-badge bg-[#171715] text-[#f4e8d3] group-hover:bg-[#f2a93b] group-hover:text-[#171715]">
-                                <svg class="arrow-main w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-                                <svg class="arrow-clone w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-                            </span>
+                if (!Array.isArray(data) || data.length === 0) {
+                    mainContainer.innerHTML = `
+                        <div class="col-span-full text-center py-14 px-6 rounded-3xl bg-[#fdfaf4] border border-[#171715]/12">
+                            <p class="font-display text-3xl text-[#171715] mb-2">Coming Soon</p>
+                            <p class="text-[#5a574f] text-sm mb-5">Is folder me abhi koi PDF uploaded nahi hai. Aap pehli PDF upload karke sabki help kar sakte hain!</p>
+                            <button type="button" onclick="window.openUploadModal()" class="vc-pill vc-pill-dark">
+                                <span>+ Upload First PYQ</span>
+                                <span class="vc-pill-badge">↑</span>
+                            </button>
                         </div>
                     `;
+                    return;
+                }
 
-                    card.addEventListener('click', () => {
-                        if (isFolder && item.contents) {
-                            pathStack.push(data);
-                            currentPath.push(item.name);
-                            renderCards(item.contents);
-                        } else {
-                            showModal(
-                                item.name,
-                                item.content || 'Question paper details will be updated soon.',
-                                item.pdf_url || null
-                            );
+                data.forEach((item, idx) => {
+                    const num = String(idx + 1).padStart(2, '0');
+                    const card = document.createElement('button');
+                    card.type = 'button';
+                    card.className = 'vc-card group p-5 sm:p-6 flex flex-col justify-between text-left min-h-[168px] w-full cursor-pointer';
+
+                    if (item.type === 'folder') {
+                        const subjectMode = isSubjectFolder(item);
+                        const pdfCount = countAllPdfs(item.contents || []);
+                        const years = subjectMode
+                            ? Array.from(new Set((item.contents || []).map(f => f.year).filter(Boolean))).sort((a, b) => Number(b) - Number(a))
+                            : [];
+
+                        let dotClass = 'bg-[#f2a93b]';
+                        let badgeText = currentPath.length === 0 ? 'Branch' : 'Folder';
+                        if (subjectMode) {
+                            dotClass = 'bg-emerald-600';
+                            badgeText = `${pdfCount} ${pdfCount === 1 ? 'Paper' : 'Papers'}`;
+                        } else if (isSemesterFolderName(item.name)) {
+                            badgeText = pdfCount > 0 ? `${pdfCount} ${pdfCount === 1 ? 'PDF' : 'PDFs'}` : 'Semester';
+                        } else if (pdfCount === 0) {
+                            dotClass = 'bg-[#8d887d]';
                         }
-                    });
+
+                        const footerLabel = subjectMode
+                            ? 'View All Papers'
+                            : (pdfCount > 0 ? `Open • ${pdfCount} ${pdfCount === 1 ? 'PDF' : 'PDFs'}` : 'Open Folder');
+
+                        card.innerHTML = `
+                            <div class="w-full">
+                                <div class="flex items-center justify-between gap-2 mb-3.5">
+                                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#f4e8d3] text-[#171715] text-[10px] font-bold uppercase tracking-[0.13em]">
+                                        <span class="w-1.5 h-1.5 rounded-full ${dotClass}"></span>
+                                        <span>${escapeHtml(badgeText)}</span>
+                                    </span>
+                                    <span class="text-[11px] font-mono text-[#5a574f]/70">${num}</span>
+                                </div>
+                                <h3 class="font-display text-2xl sm:text-[1.65rem] text-[#171715] leading-[1.06] break-words">${escapeHtml(item.name)}</h3>
+                                ${item.content ? `<p class="text-xs text-[#5a574f] mt-1.5 line-clamp-2">${escapeHtml(item.content)}</p>` : ''}
+                                ${years.length ? `<p class="text-[11px] text-[#5a574f] mt-2 font-medium">Years: ${escapeHtml(years.join(', '))}</p>` : ''}
+                            </div>
+                            <div class="w-full mt-5 pt-3.5 border-t border-[#171715]/10 flex items-center justify-between gap-2">
+                                <span class="text-[10px] font-bold uppercase tracking-[0.13em] text-[#5a574f]">${escapeHtml(footerLabel)}</span>
+                                <span class="w-8 h-8 rounded-full bg-[#171715] text-[#f4e8d3] group-hover:bg-[#f2a93b] group-hover:text-[#171715] flex items-center justify-center text-xs transition-colors shrink-0">→</span>
+                            </div>
+                        `;
+
+                        card.addEventListener('click', () => {
+                            if (subjectMode) {
+                                showSubjectModal(item.name, item.contents || [], item.content || '');
+                            } else {
+                                currentPath.push(item.name);
+                                renderCurrentPyqView();
+                            }
+                        });
+                    } else {
+                        const hasPdf = Boolean(sanitizeHttpUrl(item.pdf_url));
+                        const placeholder = isPlaceholderItem(item);
+                        const yearLabel = item.year ? `Year ${item.year}` : (hasPdf ? 'PDF' : 'Soon');
+                        const badgeBg = hasPdf ? 'bg-emerald-100 text-emerald-900' : 'bg-[#f4e8d3] text-[#5a574f]';
+                        const dotClass = hasPdf ? 'bg-emerald-600' : 'bg-[#8d887d]';
+
+                        card.innerHTML = `
+                            <div class="w-full">
+                                <div class="flex items-center justify-between gap-2 mb-3.5">
+                                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full ${badgeBg} text-[10px] font-bold uppercase tracking-[0.13em]">
+                                        <span class="w-1.5 h-1.5 rounded-full ${dotClass}"></span>
+                                        <span>${escapeHtml(yearLabel)}</span>
+                                    </span>
+                                    <span class="text-[11px] font-mono text-[#5a574f]/70">${escapeHtml(item.size || num)}</span>
+                                </div>
+                                <h3 class="font-display text-2xl sm:text-[1.65rem] text-[#171715] leading-[1.06] break-words">${escapeHtml(item.name)}</h3>
+                                ${item.content ? `<p class="text-xs text-[#5a574f] mt-1.5 leading-relaxed">${escapeHtml(item.content)}</p>` : ''}
+                            </div>
+                            <div class="w-full mt-5 pt-3.5 border-t border-[#171715]/10 flex items-center justify-between gap-2">
+                                <span class="text-[10px] font-bold uppercase tracking-[0.13em] ${hasPdf ? 'text-[#171715]' : 'text-[#5a574f]'}">${hasPdf ? 'Open / Download PDF' : 'Coming Soon'}</span>
+                                <span class="w-8 h-8 rounded-full bg-[#171715] text-[#f4e8d3] group-hover:bg-[#f2a93b] group-hover:text-[#171715] flex items-center justify-center text-xs transition-colors shrink-0">${hasPdf ? '↗' : 'i'}</span>
+                            </div>
+                        `;
+
+                        card.addEventListener('click', () => {
+                            if (hasPdf) {
+                                const driveId = item.id || extractDriveFileId(item.pdf_url);
+                                const dlUrl = sanitizeHttpUrl(item.download_url) || (driveId ? `https://drive.google.com/uc?export=download&id=${driveId}` : '');
+                                const desc = [item.content, item.year ? `Exam Year: ${item.year}` : '', item.size || ''].filter(Boolean).join(' • ');
+                                showModal(item.name, desc || 'Click below to open or download this PDF.', item.pdf_url, dlUrl);
+                            } else {
+                                showModal(item.name, item.content || 'This question paper will be updated shortly.');
+                            }
+                            if (!placeholder) {
+                                activeSubjectContext = { path: currentPath.slice(), subject: item.name };
+                                if (modalAddPaperBtn) modalAddPaperBtn.classList.remove('hidden');
+                            }
+                        });
+                    }
 
                     mainContainer.appendChild(card);
                 });
             }
 
-            // Render Note Cards
-            function renderNotes(searchQuery = '') {
-                notesContainer.innerHTML = '';
-                const rawTrimmed = searchQuery.trim();
-                const trimmed = rawTrimmed.toLowerCase();
-                const filteredNotes = trimmed
-                    ? notesData.filter(note =>
-                        note.title.toLowerCase().includes(trimmed) ||
-                        note.subject.toLowerCase().includes(trimmed) ||
-                        note.desc.toLowerCase().includes(trimmed)
-                    )
-                    : notesData;
-
-                if (filteredNotes.length === 0) {
-                    const safeQuery = rawTrimmed.replace(/[&<>"']/g, ch => ({
-                        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-                    }[ch]));
-                    notesContainer.innerHTML = `
-                        <div class="col-span-full text-center py-14 px-6 rounded-3xl bg-[#fdfaf4] border border-[#171715]/12">
-                            <p class="font-display text-3xl text-[#171715] mb-2">${trimmed ? 'No Matching Notes Found' : 'No Notes Available Yet'}</p>
-                            <p class="text-[#5a574f] text-sm mb-5">${trimmed ? `No notes matched "${safeQuery}". Try another keyword.` : 'New study materials and handwritten notes will be added soon!'}</p>
-                            ${trimmed ? `<button type="button" onclick="clearNotesSearch()" class="vc-pill vc-pill-dark"><span>Show All Notes</span><span class="vc-pill-badge">✕</span></button>` : ''}
-                        </div>
-                    `;
-                    return;
-                }
-
-                filteredNotes.forEach((note, index) => {
-                    const num = String(index + 1).padStart(2, '0');
-                    const card = document.createElement('div');
-                    card.className = 'vc-card group animate-reveal p-6 sm:p-7 flex flex-col justify-between';
-                    card.style.animationDelay = `${Math.min(index * 0.04, 0.36)}s`;
-
-                    card.innerHTML = `
-                        <div>
-                            <div class="flex items-start justify-between gap-3 mb-4">
-                                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#f4e8d3] text-[#171715] text-[10px] font-bold uppercase tracking-[0.12em]">
-                                    <span class="w-1.5 h-1.5 rounded-full bg-[#f2a93b] shrink-0"></span>
-                                    <span class="truncate max-w-[165px]">${note.subject}</span>
-                                </span>
-                                <span class="text-xs font-mono font-semibold text-[#5a574f]/70 pt-1">${num}</span>
-                            </div>
-
-                            <h3 class="font-display text-2xl sm:text-[1.7rem] text-[#171715] leading-[1.06] mb-3">${note.title}</h3>
-
-                            <div class="flex items-center gap-3 mb-3.5 text-xs font-semibold text-[#5a574f]">
-                                <span class="inline-flex items-center gap-1.5">
-                                    <svg class="w-3.5 h-3.5 text-[#171715]/70" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/></svg>
-                                    ${note.pages} Pages PDF
-                                </span>
-                                <span class="opacity-35">•</span>
-                                <span class="text-[#171715] font-bold text-sm">₹${note.price}</span>
-                            </div>
-
-                            <p class="text-[#5a574f] text-sm leading-relaxed mb-6">${note.desc}</p>
-                        </div>
-
-                        <button type="button" onclick="buyNote('${note.id}')" class="vc-pill vc-pill-dark w-full">
-                            <span class="roll-link"><span>Buy Now • ₹${note.price}</span><span>Buy Now • ₹${note.price}</span></span>
-                            <span class="vc-pill-badge">
-                                <svg class="arrow-main w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-                                <svg class="arrow-clone w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-                            </span>
-                        </button>
-                    `;
-                    notesContainer.appendChild(card);
-                });
-            }
-
-            // --- SIMPLE NO-BACKEND PAYMENT LINK HANDLER ---
-            window.buyNote = function(noteId) {
-                const note = notesData.find(n => n.id === noteId);
-                if (!note) return;
-
-                if (!note.paymentLink) {
-                    showModal(
-                        'Payment Link Not Set Yet',
-                        `To enable payments for "${note.title}" (₹${note.price}), create a Payment Page in your Razorpay Dashboard, set its Redirect URL to your Google Drive PDF, and paste the link into paymentLink in index.html.`
-                    );
-                    return;
-                }
-
-                const paymentWindow = window.open(note.paymentLink, '_blank', 'noopener,noreferrer');
-                if (!paymentWindow) {
-                    window.top.location.href = note.paymentLink;
-                }
-            };
-
-            // --- BREADCRUMB & NAV LOGIC ---
-            function updateBreadcrumb() {
-                let pathHtml = `<button type="button" class="text-[#171715] font-bold hover:text-[#c77f16] transition-colors" onclick="navigate('home')">Home</button>`;
-                currentPath.forEach((folder, index) => {
-                    pathHtml += `<span class="text-[#171715]/30 mx-1.5">/</span>`;
-                    if (index === currentPath.length - 1) {
-                        pathHtml += `<span class="text-[#5a574f]">${folder}</span>`;
+            function renderBreadcrumb() {
+                let pathHtml = `<button type="button" data-crumb-depth="-1" class="text-[#171715] font-bold hover:text-[#b46d0e] transition-colors">Home</button>`;
+                currentPath.forEach((segment, idx) => {
+                    pathHtml += `<span class="text-[#171715]/30 mx-1">/</span>`;
+                    if (idx === currentPath.length - 1) {
+                        pathHtml += `<span class="text-[#5a574f]">${escapeHtml(segment)}</span>`;
                     } else {
-                        const safeFolder = folder.replace(/'/g, "\\'");
-                        pathHtml += `<button type="button" class="text-[#171715] font-bold hover:text-[#c77f16] transition-colors" onclick="navigate('${safeFolder}')">${folder}</button>`;
+                        pathHtml += `<button type="button" data-crumb-depth="${idx}" class="text-[#171715] font-bold hover:text-[#b46d0e] transition-colors">${escapeHtml(segment)}</button>`;
                     }
                 });
                 breadcrumb.innerHTML = pathHtml;
             }
 
-            function navigate(target) {
+            breadcrumb.addEventListener('click', (e) => {
+                const btn = e.target.closest('[data-crumb-depth]');
+                if (!btn) return;
+                const depth = Number(btn.dataset.crumbDepth);
+                if (Number.isNaN(depth)) return;
+                currentPath = depth < 0 ? [] : currentPath.slice(0, depth + 1);
+                renderCurrentPyqView();
+            });
+
+            window.navigate = function(target) {
                 if (target === 'home') {
                     currentPath = [];
-                    pathStack.length = 0;
-                    renderCards(pyqData);
+                    renderCurrentPyqView();
                 } else {
                     const targetIndex = currentPath.indexOf(target);
                     if (targetIndex !== -1) {
                         currentPath = currentPath.slice(0, targetIndex + 1);
-                        pathStack.length = targetIndex + 1;
-                        let dataToRender = pyqData;
-                        currentPath.forEach(folderName => {
-                            dataToRender = dataToRender.find(item => item.name === folderName)?.contents || [];
-                        });
-                        renderCards(dataToRender);
+                        renderCurrentPyqView();
                     }
                 }
-            }
-            window.navigate = navigate;
+            };
 
-            // --- MODAL LOGIC ---
-            function showModal(title, content, link = null) {
+            // --- LIVE GOOGLE DRIVE SYNC ---
+            let isSyncingDrive = false;
+            let lastDriveNodes = [];
+
+            function readCachedDriveTree() {
+                try {
+                    const raw = localStorage.getItem(PYQ_CACHE_KEY);
+                    if (!raw) return null;
+                    const parsed = JSON.parse(raw);
+                    if (!parsed || !Array.isArray(parsed.data)) return null;
+                    if (Date.now() - Number(parsed.savedAt || 0) > PYQ_CACHE_TTL_MS) return null;
+                    return parsed.data;
+                } catch (e) {
+                    return null;
+                }
+            }
+
+            function writeCachedDriveTree(data) {
+                try {
+                    localStorage.setItem(PYQ_CACHE_KEY, JSON.stringify({
+                        savedAt: Date.now(),
+                        data
+                    }));
+                } catch (e) {
+                    // Ignore storage quota / sandbox restrictions
+                }
+            }
+
+            function applyDriveTree(driveNodes, isFromCache = false) {
+                const cleanNodes = normalizeDriveNodes(driveNodes);
+                lastDriveNodes = cleanNodes;
+                const drivePdfCount = countDriveFiles(cleanNodes);
+                pyqData = mergePyqTrees(defaultPyqData, cleanNodes, 0);
+                renderCurrentPyqView();
+
+                if (drivePdfCount > 0) {
+                    setSyncStatus('synced', `Drive Synced • ${drivePdfCount} PDF${drivePdfCount === 1 ? '' : 's'}`);
+                } else {
+                    setSyncStatus('synced', isFromCache ? 'Drive Connected • Ready' : 'Drive Connected • 0 Drive PDFs');
+                }
+                return drivePdfCount;
+            }
+
+            async function syncPyqFromDrive({ forceRefresh = false, userInitiated = false } = {}) {
+                if (!PYQ_DRIVE_API_URL || isSyncingDrive) return;
+
+                // Show instant cached Drive tree on initial load when fresh
+                if (!forceRefresh) {
+                    const cached = readCachedDriveTree();
+                    if (cached) {
+                        applyDriveTree(cached, true);
+                        return;
+                    }
+                }
+
+                isSyncingDrive = true;
+                if (pyqRefreshBtn) pyqRefreshBtn.disabled = true;
+                if (pyqRefreshIcon) pyqRefreshIcon.classList.add('animate-spin');
+                setSyncStatus('loading', forceRefresh ? 'Refreshing Drive...' : 'Syncing Drive...');
+                if (userInitiated) showSyncNote('');
+
+                const controller = 'AbortController' in window ? new AbortController() : null;
+                const timeoutId = controller ? setTimeout(() => controller.abort(), 14000) : null;
+
+                try {
+                    const sep = PYQ_DRIVE_API_URL.includes('?') ? '&' : '?';
+                    const endpoint = forceRefresh
+                        ? `${PYQ_DRIVE_API_URL}${sep}refresh=1&t=${Date.now()}`
+                        : PYQ_DRIVE_API_URL;
+
+                    // Keep request strictly header-free so Google Apps Script avoids CORS preflight
+                    const response = await fetch(endpoint, {
+                        method: 'GET',
+                        redirect: 'follow',
+                        signal: controller ? controller.signal : undefined
+                    });
+
+                    if (!response.ok) {
+                        throw new Error(`HTTP ${response.status}`);
+                    }
+
+                    const rawText = await response.text();
+                    let payload;
+                    try {
+                        payload = JSON.parse(rawText);
+                    } catch (parseErr) {
+                        // Apps Script returns an HTML login page when "Who has access" is not set to "Anyone"
+                        throw new Error('AUTH_OR_HTML');
+                    }
+
+                    if (!payload || payload.ok === false || !Array.isArray(payload.data)) {
+                        throw new Error((payload && payload.error) || 'Invalid Drive response');
+                    }
+
+                    writeCachedDriveTree(payload.data);
+                    const count = applyDriveTree(payload.data, false);
+
+                    if (userInitiated) {
+                        if (count > 0) {
+                            showSyncNote(`Google Drive successfully synced! ${count} PDF${count === 1 ? '' : 's'} loaded from "${payload.rootName || 'DSMNRU PYQs'}".`, 'success', 4500);
+                        } else {
+                            showSyncNote(`Google Drive ("${payload.rootName || 'DSMNRU PYQs'}") successfully connected hai! Abhi us folder me 0 PDFs hain — jaise hi aap PDF upload karke Refresh dabayenge, woh yahan apne aap dikh jayegi.`, 'info', 6500);
+                        }
+                    }
+                } catch (err) {
+                    const isAuthError = err && err.message === 'AUTH_OR_HTML';
+                    const isTimeout = err && err.name === 'AbortError';
+                    setSyncStatus(userInitiated ? 'error' : 'fallback', 'Saved PYQs • Offline');
+                    if (userInitiated) {
+                        if (isAuthError) {
+                            showSyncNote('Google Drive se data open nahi ho paya. Apps Script me Deploy → Manage deployments check karein ki "Who has access" = "Anyone" aur "Execute as" = "Me" set hai.', 'error');
+                        } else if (isTimeout) {
+                            showSyncNote('Google Drive response slow tha (timeout). Aapke saare purane PYQs safe hain — thodi der baad dubara Refresh try karein.', 'error');
+                        } else {
+                            showSyncNote('Google Drive sync temporarily unavailable hai (aapke saare saved PYQs dikh rahe hain). Dobara Refresh try karein.', 'error');
+                        }
+                    }
+                } finally {
+                    if (timeoutId) clearTimeout(timeoutId);
+                    isSyncingDrive = false;
+                    if (pyqRefreshBtn) pyqRefreshBtn.disabled = false;
+                    if (pyqRefreshIcon) pyqRefreshIcon.classList.remove('animate-spin');
+                }
+            }
+
+            if (pyqRefreshBtn) {
+                pyqRefreshBtn.addEventListener('click', () => {
+                    syncPyqFromDrive({ forceRefresh: true, userInitiated: true });
+                });
+            }
+
+            // --- MODAL LOGIC (Supports both single PDF/info & year-grouped multi-PDF subject modal) ---
+            let modalCloseTimer = null;
+            let activeSubjectContext = null;
+
+            function openModalShell() {
+                if (modalCloseTimer) {
+                    clearTimeout(modalCloseTimer);
+                    modalCloseTimer = null;
+                }
+                modal.classList.remove('hidden');
+                requestAnimationFrame(() => {
+                    modalDialog.classList.remove('scale-95', 'opacity-0');
+                    modalDialog.classList.add('scale-100', 'opacity-100');
+                });
+            }
+
+            function showModal(title, content, link = null, downloadLink = null) {
+                const safeLink = sanitizeHttpUrl(link);
+                const safeDownload = sanitizeHttpUrl(downloadLink);
+
+                modalDialog.classList.remove('max-w-lg');
+                modalDialog.classList.add('max-w-md');
+                modalEyebrow.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-[#f2a93b]"></span><span>DSMNRU Archive</span>';
                 modalTitle.textContent = title;
-                modalContent.textContent = content;
-                if (link) {
-                    modalLink.href = link;
+                modalContent.textContent = content || '';
+                modalContent.classList.toggle('hidden', !content);
+
+                modalPdfList.classList.add('hidden');
+                modalPdfList.innerHTML = '';
+                modalSingleActions.classList.remove('hidden');
+                activeSubjectContext = null;
+                if (modalAddPaperBtn) modalAddPaperBtn.classList.add('hidden');
+
+                if (safeLink) {
+                    modalLink.href = safeLink;
                     modalLink.classList.remove('hidden');
                 } else {
                     modalLink.classList.add('hidden');
                 }
-                modal.classList.remove('hidden');
-                setTimeout(() => {
-                    modal.firstElementChild.classList.remove('scale-95', 'opacity-0');
-                    modal.firstElementChild.classList.add('scale-100', 'opacity-100');
-                }, 10);
+
+                if (safeDownload && safeDownload !== safeLink) {
+                    modalDownloadLink.href = safeDownload;
+                    modalDownloadLink.classList.remove('hidden');
+                } else {
+                    modalDownloadLink.classList.add('hidden');
+                }
+
+                openModalShell();
+            }
+
+            // Opens a scrollable year-grouped popup showing all PDFs uploaded inside a subject folder
+            function showSubjectModal(subjectTitle, files, description = '') {
+                const realFiles = sortFilesByYearDesc(
+                    (files || []).filter(f => f && f.type === 'file' && !isPlaceholderItem(f))
+                );
+
+                modalDialog.classList.remove('max-w-md');
+                modalDialog.classList.add('max-w-lg');
+                modalEyebrow.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span><span>${realFiles.length} ${realFiles.length === 1 ? 'Paper Available' : 'Papers Available'}</span>`;
+                modalTitle.textContent = subjectTitle;
+
+                const subText = description
+                    ? `${description} — select any paper below to open or download.`
+                    : 'Select any question paper below to view or download (grouped by year).';
+                modalContent.textContent = subText;
+                modalContent.classList.remove('hidden');
+
+                modalSingleActions.classList.add('hidden');
+                modalLink.classList.add('hidden');
+                modalDownloadLink.classList.add('hidden');
+                activeSubjectContext = { path: currentPath.slice(), subject: subjectTitle };
+                if (modalAddPaperBtn) modalAddPaperBtn.classList.remove('hidden');
+
+                // Group files by year descending
+                const groups = {};
+                realFiles.forEach(file => {
+                    const y = file.year ? String(file.year) : 'Other';
+                    if (!groups[y]) groups[y] = [];
+                    groups[y].push(file);
+                });
+
+                const sortedYears = Object.keys(groups).sort((a, b) => {
+                    if (a === 'Other') return 1;
+                    if (b === 'Other') return -1;
+                    return Number(b) - Number(a);
+                });
+
+                modalPdfList.innerHTML = sortedYears.map(year => {
+                    const rows = groups[year].map(file => {
+                        const openUrl = sanitizeHttpUrl(file.pdf_url);
+                        const driveId = file.id || extractDriveFileId(openUrl);
+                        const dlUrl = sanitizeHttpUrl(file.download_url) || (driveId ? `https://drive.google.com/uc?export=download&id=${driveId}` : '');
+                        const heading = file.label || file.name || 'Question Paper';
+                        const metaParts = [];
+                        if (file.fileName) metaParts.push(file.fileName);
+                        if (file.size) metaParts.push(file.size);
+                        const metaText = metaParts.join(' • ');
+
+                        const dlBtn = (dlUrl && dlUrl !== openUrl)
+                            ? `<a href="${escapeHtml(dlUrl)}" target="_blank" rel="noopener noreferrer" aria-label="Download ${escapeHtml(heading)}" title="Download PDF" class="w-9 h-9 rounded-full bg-[#f4e8d3] hover:bg-[#171715] hover:text-[#f4e8d3] text-[#171715] flex items-center justify-center text-xs font-bold shrink-0 transition-colors">↓</a>`
+                            : '';
+
+                        const openBtn = openUrl
+                            ? `<a href="${escapeHtml(openUrl)}" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-full bg-[#171715] hover:bg-[#f2a93b] hover:text-[#171715] text-[#f4e8d3] text-[11px] font-bold uppercase tracking-[0.1em] transition-colors shrink-0 min-h-[36px] inline-flex items-center">Open ↗</a>`
+                            : '';
+
+                        return `
+                            <div class="flex items-center justify-between gap-3 p-3.5 rounded-2xl bg-white border border-[#171715]/12 hover:border-[#171715]/30 transition-colors">
+                                <div class="min-w-0 flex-1">
+                                    <p class="text-sm font-bold text-[#171715] truncate">${escapeHtml(heading)}</p>
+                                    ${metaText ? `<p class="text-[11px] text-[#5a574f] truncate mt-0.5">${escapeHtml(metaText)}</p>` : ''}
+                                </div>
+                                <div class="flex items-center gap-1.5 shrink-0">
+                                    ${dlBtn}
+                                    ${openBtn}
+                                </div>
+                            </div>
+                        `;
+                    }).join('');
+
+                    return `
+                        <div>
+                            <div class="flex items-center gap-2 mb-2">
+                                <span class="px-2.5 py-0.5 rounded-full bg-[#f4e8d3] text-[#171715] text-[11px] font-bold uppercase tracking-[0.14em]">${escapeHtml(year)}</span>
+                                <span class="text-[11px] text-[#5a574f]">${groups[year].length} ${groups[year].length === 1 ? 'paper' : 'papers'}</span>
+                            </div>
+                            <div class="space-y-2">${rows}</div>
+                        </div>
+                    `;
+                }).join('');
+
+                modalPdfList.scrollTop = 0;
+                modalPdfList.classList.remove('hidden');
+                openModalShell();
             }
 
             function closeModal() {
                 if (modal.classList.contains('hidden')) return;
-                modal.firstElementChild.classList.remove('scale-100', 'opacity-100');
-                modal.firstElementChild.classList.add('scale-95', 'opacity-0');
-                setTimeout(() => {
+                modalDialog.classList.remove('scale-100', 'opacity-100');
+                modalDialog.classList.add('scale-95', 'opacity-0');
+                modalCloseTimer = setTimeout(() => {
                     modal.classList.add('hidden');
+                    modalCloseTimer = null;
                 }, 280);
             }
 
             modalCloseBtn.addEventListener('click', closeModal);
+            modalCloseX.addEventListener('click', closeModal);
+            if (modalAddPaperBtn) {
+                modalAddPaperBtn.addEventListener('click', () => {
+                    const ctx = activeSubjectContext
+                        ? { path: activeSubjectContext.path.slice(), subject: activeSubjectContext.subject }
+                        : { path: currentPath.slice(), subject: '' };
+                    closeModal();
+                    openUploadModal(ctx);
+                });
+            }
             modal.addEventListener('click', (e) => {
                 if (e.target === modal) closeModal();
             });
             document.addEventListener('keydown', (e) => {
                 if (e.key === 'Escape') {
                     closeModal();
+                    if (!isUploadingPyq) closeUploadModal();
                     window.closeMenu();
                 }
             });
 
-            backButton.addEventListener('click', () => {
-                if (pathStack.length > 0) {
-                    currentPath.pop();
-                    const previousData = pathStack.pop();
-                    renderCards(previousData);
+            // --- PUBLIC PYQ UPLOAD MODAL LOGIC ---
+            const uploadModal = document.getElementById('upload-pyq-modal');
+            const uploadDialog = document.getElementById('upload-modal-dialog');
+            const uploadCloseX = document.getElementById('upload-close-x');
+            const uploadForm = document.getElementById('upload-pyq-form');
+            const uploadFormScroll = document.getElementById('upload-form-scroll');
+            const uploadBranch = document.getElementById('upload-branch');
+            const uploadSpecWrap = document.getElementById('upload-spec-wrap');
+            const uploadSpec = document.getElementById('upload-spec');
+            const uploadSemester = document.getElementById('upload-semester');
+            const uploadSubject = document.getElementById('upload-subject');
+            const uploadSubjectList = document.getElementById('upload-subject-list');
+            const uploadYear = document.getElementById('upload-year');
+            const uploadExamType = document.getElementById('upload-exam-type');
+            const uploadExamCustomWrap = document.getElementById('upload-exam-custom-wrap');
+            const uploadExamCustom = document.getElementById('upload-exam-custom');
+            const uploadContributor = document.getElementById('upload-contributor');
+            const uploadWebsite = document.getElementById('upload-website');
+            const uploadDropzone = document.getElementById('upload-dropzone');
+            const uploadFileInput = document.getElementById('upload-file-input');
+            const uploadDropzoneEmpty = document.getElementById('upload-dropzone-empty');
+            const uploadDropzoneSelected = document.getElementById('upload-dropzone-selected');
+            const uploadFileNameEl = document.getElementById('upload-file-name');
+            const uploadFileSizeEl = document.getElementById('upload-file-size');
+            const uploadFileChange = document.getElementById('upload-file-change');
+            const uploadFileClear = document.getElementById('upload-file-clear');
+            const uploadPathPreview = document.getElementById('upload-path-preview');
+            const uploadError = document.getElementById('upload-error');
+            const uploadProgress = document.getElementById('upload-progress');
+            const uploadProgressText = document.getElementById('upload-progress-text');
+            const uploadSubmitBtn = document.getElementById('upload-submit-btn');
+            const uploadSubmitLabel = document.getElementById('upload-submit-label');
+            const uploadSuccessView = document.getElementById('upload-success-view');
+            const uploadSuccessIcon = document.getElementById('upload-success-icon');
+            const uploadSuccessTitle = document.getElementById('upload-success-title');
+            const uploadSuccessMsg = document.getElementById('upload-success-msg');
+            const uploadSuccessPath = document.getElementById('upload-success-path');
+            const uploadSuccessOpen = document.getElementById('upload-success-open');
+            const uploadSuccessViewHub = document.getElementById('upload-success-view-hub');
+            const uploadSuccessAnother = document.getElementById('upload-success-another');
+
+            let selectedPdfFile = null;
+            let isUploadingPyq = false;
+            let uploadCloseTimer = null;
+            let lastUploadedPath = [];
+            let lastUploadAt = 0;
+
+            const PYQ_MIN_UPLOAD_BYTES = 400;
+            const PYQ_UPLOAD_COOLDOWN_MS = 8000;
+
+            // --- AUTOMATIC OFFENSIVE / SEXUAL / SPAM MODERATION (Client-side instant check; also enforced on Apps Script server) ---
+            function normalizeModerationText(input, repeatCap) {
+                let s = String(input || '').toLowerCase();
+                s = s.replace(/\b(sex\s+ratio|sexual\s+reproduction|sex\s+determination|sex\s+chromosomes?|gender\s+and\s+sex)\b/gi, ' ');
+                s = s
+                    .replace(/[@4]/g, 'a')
+                    .replace(/3/g, 'e')
+                    .replace(/[1!|]/g, 'i')
+                    .replace(/0/g, 'o')
+                    .replace(/[$5]/g, 's')
+                    .replace(/7/g, 't')
+                    .replace(/[^a-z0-9\s]/g, ' ');
+                const replacement = repeatCap === 2 ? '$1$1' : '$1';
+                s = s.replace(/([a-z])\1{2,}/g, replacement);
+                s = s.replace(/\b(?:[a-z]\s+){2,}[a-z]\b/g, m => m.replace(/\s+/g, ''));
+                return s.replace(/\s+/g, ' ').trim();
+            }
+
+            const MOD_SEXUAL_RE = /\b(porn|porno|pornography|pornhub|xnxx|xvideos|xhamster|redtube|brazzers|onlyfans|hentai|nsfw|xxx+|erotica|sex|sexy|sexchat|sext|sexting|nude|nudes|naked|boob|boobs|tits|titties|pussy|vagina|penis|dick|cock|dildo|blowjob|handjob|cumshot|orgasm|masturbat\w*|milf|escort|callgirl|call\s+girl|stripper|camgirl|threesome|incest|fetish|rape|rapist|chudai|chudna|chudwa\w*|chod|chodna|chodu|nangi|nanga|suhagrat|desisex|gandi\s+baat|mutth\w*|xxxvideo\w*)\b/i;
+            const MOD_OFFENSIVE_RE = /\b(fuck\w*|motherfuck\w*|fck|fuk|shit\w*|bullshit|bitch\w*|bastard|asshole|dumbass|jackass|cunt|whore|slut|retard\w*|faggot|nigger|nigga|kill\s+yourself|chutiya\w*|chutiye|chutiyapa|chut|lund|lauda|lavda|laude|gaand|gand\s+mar\w*|gandu|bhosd\w*|bhosad\w*|madarchod|maderchod|bhenchod|behenchod|behanchod|harami|haramkhor|kamina|kamine|kaminey|kutta|kutte|kutiya|randi\w*|jhatu|jhaatu|tatti|saala|saale|suar|bakchod\w*|raand)\b/i;
+            const MOD_SPAM_RE = /\b(join\s+(?:my|our)\s+(?:telegram|whatsapp|channel|group)|telegram\s*(?:channel|group|link|id)?|whatsapp\s*(?:group|number|me|only)?|dm\s+(?:me|for|now)|inbox\s+me|subscribe\s+(?:now|my)|follow\s+(?:me|us)\s+on|earn\s+(?:money|daily|online)|free\s+(?:money|cash|iphone|recharge|followers|bitcoin)|make\s+money\s+(?:fast|online)|work\s+from\s+home|part\s+time\s+job|guaranteed\s+profit|investment\s+plan|instant\s+loan|personal\s+loan|crypto\s+(?:signal|trading)|binary\s+trading|forex\s+signal|betting|online\s+casino|casino|1xbet|parimatch|dream11|rummy|aviator\s+game|satta\s*matka|matka|lottery|jackpot|win\s+cash|mod\s+apk|cracked\s+app|promo\s+code|coupon\s+code|click\s+here|buy\s+followers|vip\s+signal|paid\s+promotion|contact\s+for\s+ads)\b/i;
+            const MOD_URL_RE = /(https?:\/\/|www\.|\b[a-z0-9-]+\.(com|in|net|org|xyz|tk|ml|ga|cf|gq|top|click|site|online|club|vip|io|me|ly|cc|gg)\b)/i;
+            const MOD_JUNK_SUBJECT_RE = /^(test|testing|asdf|asdfg|asdfgh|qwerty|zxcvb|abcd|abcde|hello|hi|hii|hiii|bye|spam|junk|random|nothing|none|na|xyz|abc|demo|fake|lol|haha|hehe|sample)$/i;
+
+            function checkFieldModeration(rawValue, label, isSubject = false) {
+                const raw = String(rawValue || '').trim();
+                if (!raw) return null;
+
+                if (MOD_URL_RE.test(raw)) {
+                    return `Rejected (Spam): ${label} me website ya link daalna allowed nahi hai.`;
+                }
+                const digitsOnly = raw.replace(/\D/g, '');
+                if (digitsOnly.length >= 10) {
+                    return `Rejected (Spam): ${label} me phone number ya long digits allowed nahi hain.`;
+                }
+
+                const lower = raw.toLowerCase();
+                if (/\bxxx+\b/i.test(lower)) {
+                    return `Rejected: ${label} me inappropriate/sexual content detect hua hai.`;
+                }
+
+                const norm1 = normalizeModerationText(raw, 1);
+                const norm2 = normalizeModerationText(raw, 2);
+
+                if (MOD_SEXUAL_RE.test(norm1) || MOD_SEXUAL_RE.test(norm2)) {
+                    return `Rejected: ${label} me offensive ya sexual content detect hua hai. Sirf genuine PYQs upload karein.`;
+                }
+                if (MOD_OFFENSIVE_RE.test(norm1) || MOD_OFFENSIVE_RE.test(norm2)) {
+                    return `Rejected: ${label} me offensive ya abusive language detect hui hai.`;
+                }
+                if (MOD_SPAM_RE.test(lower) || MOD_SPAM_RE.test(norm1)) {
+                    return `Rejected (Spam): ${label} me promotional ya spam words detect hue hain.`;
+                }
+
+                if (isSubject) {
+                    if (!/[a-zA-Z]/.test(raw) || /(.)\1{4,}/i.test(raw) || MOD_JUNK_SUBJECT_RE.test(lower)) {
+                        return 'Rejected (Spam): Please subject ka asli naam likhein (jaise Python, DBMS, Physics).';
+                    }
+                }
+                return null;
+            }
+
+            function formatUploadBytes(bytes) {
+                const n = Number(bytes) || 0;
+                if (n < 1024) return `${n} B`;
+                if (n < 1024 * 1024) return `${Math.round(n / 1024)} KB`;
+                return `${(n / (1024 * 1024)).toFixed(2)} MB`;
+            }
+
+            function showUploadError(msg) {
+                if (!uploadError) return;
+                if (!msg) {
+                    uploadError.classList.add('hidden');
+                    uploadError.textContent = '';
+                } else {
+                    uploadError.textContent = msg;
+                    uploadError.classList.remove('hidden');
+                }
+            }
+
+            function setUploadingState(active, statusText = '') {
+                isUploadingPyq = active;
+                if (uploadSubmitBtn) uploadSubmitBtn.disabled = active;
+                if (uploadSubmitLabel) uploadSubmitLabel.textContent = active ? 'Uploading...' : 'Upload PYQ PDF';
+                if (uploadCloseX) uploadCloseX.disabled = active;
+                if (uploadProgress) {
+                    uploadProgress.classList.toggle('hidden', !active);
+                    if (statusText && uploadProgressText) uploadProgressText.textContent = statusText;
+                }
+            }
+
+            function getUploadSpecializationsForBranch(branchName) {
+                const branchKey = normalizeNodeKey(branchName, 0);
+                const isCse = branchKey === 'computer science and engineering';
+                const branchNode = pyqData.find(n => n.type === 'folder' && normalizeNodeKey(n.name, 0) === branchKey);
+                const specs = [];
+                const seen = new Set();
+
+                if (isCse) {
+                    ['AIFM', 'AIDS', 'CSE CORE'].forEach(s => {
+                        const k = normalizeNodeKey(s, 1);
+                        if (!seen.has(k)) { seen.add(k); specs.push(s); }
+                    });
+                }
+
+                if (branchNode && Array.isArray(branchNode.contents)) {
+                    branchNode.contents.forEach(child => {
+                        if (child.type === 'folder' && !isSemesterFolderName(child.name) && child.name.charAt(0) !== '_') {
+                            const k = normalizeNodeKey(child.name, 1);
+                            if (!seen.has(k)) { seen.add(k); specs.push(child.name); }
+                        }
+                    });
+                }
+                return specs;
+            }
+
+            function populateUploadBranches(preferredBranch = '') {
+                const ordered = [];
+                const seen = new Set();
+                ['Computer Science & Engineering', 'ECE', 'EE', 'Civil Engineering', 'Mechanical Engineering'].forEach(b => {
+                    const k = normalizeNodeKey(b, 0);
+                    if (!seen.has(k)) { seen.add(k); ordered.push(b); }
+                });
+                pyqData.forEach(node => {
+                    if (node.type === 'folder' && node.name.charAt(0) !== '_') {
+                        const k = normalizeNodeKey(node.name, 0);
+                        if (!seen.has(k)) { seen.add(k); ordered.push(node.name); }
+                    }
+                });
+
+                uploadBranch.innerHTML = ordered.map(b => `<option value="${escapeHtml(b)}">${escapeHtml(b)}</option>`).join('');
+                if (preferredBranch) {
+                    const prefKey = normalizeNodeKey(preferredBranch, 0);
+                    const match = ordered.find(b => normalizeNodeKey(b, 0) === prefKey);
+                    if (match) uploadBranch.value = match;
+                }
+            }
+
+            function populateUploadSpecializations(preferredSpec = '') {
+                const specs = getUploadSpecializationsForBranch(uploadBranch.value);
+                if (specs.length > 0) {
+                    uploadSpec.innerHTML = specs.map(s => `<option value="${escapeHtml(s)}">${escapeHtml(s)}</option>`).join('');
+                    uploadSpec.required = true;
+                    uploadSpecWrap.classList.remove('hidden');
+                    if (preferredSpec) {
+                        const prefKey = normalizeNodeKey(preferredSpec, 1);
+                        const match = specs.find(s => normalizeNodeKey(s, 1) === prefKey);
+                        if (match) uploadSpec.value = match;
+                    }
+                } else {
+                    uploadSpec.innerHTML = '';
+                    uploadSpec.required = false;
+                    uploadSpecWrap.classList.add('hidden');
+                }
+            }
+
+            function populateUploadSubjects() {
+                const pathParts = [uploadBranch.value];
+                if (!uploadSpecWrap.classList.contains('hidden') && uploadSpec.value) {
+                    pathParts.push(uploadSpec.value);
+                }
+                pathParts.push(uploadSemester.value);
+
+                let items = pyqData;
+                for (let i = 0; i < pathParts.length; i++) {
+                    const key = normalizeNodeKey(pathParts[i], i);
+                    const match = items.find(n => n.type === 'folder' && normalizeNodeKey(n.name, i) === key);
+                    if (!match || !Array.isArray(match.contents)) {
+                        items = [];
+                        break;
+                    }
+                    items = match.contents;
+                }
+
+                const subjects = [];
+                const seen = new Set();
+                items.forEach(item => {
+                    if (!item || isPlaceholderItem(item)) return;
+                    const label = String(item.name || '').trim();
+                    if (!label) return;
+                    const k = label.toLowerCase();
+                    if (!seen.has(k)) {
+                        seen.add(k);
+                        subjects.push(label);
+                    }
+                });
+                subjects.sort(naturalCompare);
+                uploadSubjectList.innerHTML = subjects.map(s => `<option value="${escapeHtml(s)}"></option>`).join('');
+            }
+
+            function getEffectiveExamType() {
+                return uploadExamType.value === 'Other'
+                    ? uploadExamCustom.value.trim()
+                    : uploadExamType.value;
+            }
+
+            function updateUploadPathPreview() {
+                const parts = [uploadBranch.value || 'Branch'];
+                if (!uploadSpecWrap.classList.contains('hidden') && uploadSpec.value) {
+                    parts.push(uploadSpec.value);
+                }
+                parts.push(uploadSemester.value || 'Semester 01');
+                parts.push(uploadSubject.value.trim() || 'Subject');
+                const yr = uploadYear.value || '2026';
+                const exam = getEffectiveExamType() || 'Question Paper';
+                parts.push(`${yr} - ${exam}.pdf`);
+                uploadPathPreview.textContent = parts.join(' / ');
+            }
+
+            function setSelectedPdfFile(file) {
+                showUploadError('');
+                if (!file) {
+                    selectedPdfFile = null;
+                    uploadFileInput.value = '';
+                    uploadDropzoneEmpty.classList.remove('hidden');
+                    uploadDropzoneSelected.classList.add('hidden');
+                    return;
+                }
+                const looksLikePdf = file.type === 'application/pdf' || /\.pdf$/i.test(file.name);
+                if (!looksLikePdf) {
+                    showUploadError('Sirf .pdf file select karein (images ya Word files supported nahi hain).');
+                    setSelectedPdfFile(null);
+                    return;
+                }
+                if (file.size === 0) {
+                    showUploadError('Selected PDF file khaali hai. Please valid PDF chunein.');
+                    setSelectedPdfFile(null);
+                    return;
+                }
+                if (file.size < PYQ_MIN_UPLOAD_BYTES) {
+                    showUploadError('Selected PDF file bahut chhoti ya corrupt lag rahi hai. Please valid question paper PDF chunein.');
+                    setSelectedPdfFile(null);
+                    return;
+                }
+                if (file.size > PYQ_MAX_UPLOAD_MB * 1024 * 1024) {
+                    showUploadError(`File bahut badi hai (${formatUploadBytes(file.size)}). Please ${PYQ_MAX_UPLOAD_MB} MB se chhoti PDF upload karein.`);
+                    setSelectedPdfFile(null);
+                    return;
+                }
+
+                selectedPdfFile = file;
+                uploadFileNameEl.textContent = file.name;
+                uploadFileSizeEl.textContent = formatUploadBytes(file.size);
+                uploadDropzoneEmpty.classList.add('hidden');
+                uploadDropzoneSelected.classList.remove('hidden');
+            }
+
+            function readFileAsBase64(file) {
+                return new Promise((resolve, reject) => {
+                    const reader = new FileReader();
+                    reader.onload = () => {
+                        const result = String(reader.result || '');
+                        const idx = result.indexOf(',');
+                        resolve(idx !== -1 ? result.slice(idx + 1) : result);
+                    };
+                    reader.onerror = () => reject(new Error('Could not read the selected PDF file.'));
+                    reader.readAsDataURL(file);
+                });
+            }
+
+            function openUploadModal(prefill = null) {
+                try {
+                if (!uploadModal) return;
+                if (uploadCloseTimer) {
+                    clearTimeout(uploadCloseTimer);
+                    uploadCloseTimer = null;
+                }
+
+                const ctxPath = prefill && Array.isArray(prefill.path) ? prefill.path : currentPath.slice();
+                const prefBranch = ctxPath[0] || '';
+                populateUploadBranches(prefBranch);
+
+                const hasSpecs = !uploadSpecWrap.classList.contains('hidden') || getUploadSpecializationsForBranch(uploadBranch.value).length > 0;
+                const prefSpec = hasSpecs ? (ctxPath[1] || '') : '';
+                populateUploadSpecializations(prefSpec);
+
+                const semIndex = !uploadSpecWrap.classList.contains('hidden') ? 2 : 1;
+                const prefSem = ctxPath[semIndex] || '';
+                const semMatch = String(prefSem).match(/^(?:sem(?:ester)?\s*)?0?([1-8])$/i);
+                uploadSemester.value = semMatch ? `Semester 0${semMatch[1]}` : 'Semester 01';
+
+                populateUploadSubjects();
+
+                const prefSubject = (prefill && prefill.subject) ? prefill.subject : (ctxPath[semIndex + 1] || '');
+                uploadSubject.value = prefSubject;
+                uploadExamType.value = 'End Sem';
+                uploadExamCustom.value = '';
+                uploadExamCustomWrap.classList.add('hidden');
+                setSelectedPdfFile(null);
+                showUploadError('');
+                setUploadingState(false);
+
+                uploadForm.classList.remove('hidden');
+                uploadSuccessView.classList.add('hidden');
+                if (uploadFormScroll) uploadFormScroll.scrollTop = 0;
+                updateUploadPathPreview();
+
+                document.documentElement.style.overflow = 'hidden';
+                document.body.style.overflow = 'hidden';
+                uploadModal.classList.remove('hidden');
+                requestAnimationFrame(() => {
+                    uploadDialog.classList.remove('scale-95', 'opacity-0');
+                    uploadDialog.classList.add('scale-100', 'opacity-100');
+                });
+                } catch (err) {
+                    console.error('Failed to open upload modal:', err);
+                }
+            }
+
+            function closeUploadModal() {
+                if (!uploadModal || uploadModal.classList.contains('hidden') || isUploadingPyq) return;
+                uploadDialog.classList.remove('scale-100', 'opacity-100');
+                uploadDialog.classList.add('scale-95', 'opacity-0');
+                uploadCloseTimer = setTimeout(() => {
+                    uploadModal.classList.add('hidden');
+                    if (!document.body.classList.contains('menu-open')) {
+                        document.documentElement.style.overflow = '';
+                        document.body.style.overflow = '';
+                    }
+                    uploadCloseTimer = null;
+                }, 280);
+            }
+
+            window.openUploadModal = openUploadModal;
+
+            if (pyqUploadOpenBtn) {
+                pyqUploadOpenBtn.addEventListener('click', () => {
+                    openUploadModal({ path: currentPath.slice(), subject: '' });
+                });
+            }
+            if (uploadCloseX) uploadCloseX.addEventListener('click', closeUploadModal);
+            if (uploadModal) {
+                uploadModal.addEventListener('click', (e) => {
+                    if (e.target === uploadModal) closeUploadModal();
+                });
+            }
+
+            uploadBranch.addEventListener('change', () => {
+                populateUploadSpecializations('');
+                populateUploadSubjects();
+                updateUploadPathPreview();
+            });
+            uploadSpec.addEventListener('change', () => {
+                populateUploadSubjects();
+                updateUploadPathPreview();
+            });
+            uploadSemester.addEventListener('change', () => {
+                populateUploadSubjects();
+                updateUploadPathPreview();
+            });
+            uploadSubject.addEventListener('input', updateUploadPathPreview);
+            uploadYear.addEventListener('change', updateUploadPathPreview);
+            uploadExamType.addEventListener('change', () => {
+                const isOther = uploadExamType.value === 'Other';
+                uploadExamCustomWrap.classList.toggle('hidden', !isOther);
+                if (isOther) uploadExamCustom.focus();
+                updateUploadPathPreview();
+            });
+            uploadExamCustom.addEventListener('input', updateUploadPathPreview);
+
+            // Native <label for="upload-file-input"> opens the PDF picker cleanly without recursive click bugs
+            if (uploadFileChange) {
+                uploadFileChange.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    uploadFileInput.click();
+                });
+            }
+            if (uploadFileClear) {
+                uploadFileClear.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    setSelectedPdfFile(null);
+                });
+            }
+            uploadFileInput.addEventListener('change', (e) => {
+                const file = e.target.files && e.target.files[0];
+                if (file) setSelectedPdfFile(file);
+            });
+            uploadDropzone.addEventListener('dragover', (e) => {
+                e.preventDefault();
+                uploadDropzone.classList.add('border-[#171715]', 'bg-[#f9f3e7]');
+            });
+            uploadDropzone.addEventListener('dragleave', () => {
+                uploadDropzone.classList.remove('border-[#171715]', 'bg-[#f9f3e7]');
+            });
+            uploadDropzone.addEventListener('drop', (e) => {
+                e.preventDefault();
+                uploadDropzone.classList.remove('border-[#171715]', 'bg-[#f9f3e7]');
+                const file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+                if (file) setSelectedPdfFile(file);
+            });
+
+            uploadForm.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                if (isUploadingPyq) return;
+                showUploadError('');
+
+                const branchVal = uploadBranch.value.trim();
+                const specVal = uploadSpecWrap.classList.contains('hidden') ? '' : uploadSpec.value.trim();
+                const semVal = uploadSemester.value.trim();
+                const subjectVal = uploadSubject.value.trim();
+                const yearVal = Number(uploadYear.value);
+                const examVal = getEffectiveExamType();
+                const contributorVal = uploadContributor.value.trim();
+
+                if (!branchVal) {
+                    showUploadError('Please branch select karein.');
+                    return;
+                }
+                if (!uploadSpecWrap.classList.contains('hidden') && !specVal) {
+                    showUploadError('Please specialization select karein.');
+                    return;
+                }
+                if (subjectVal.length < 2) {
+                    showUploadError('Please subject ka sahi naam likhein (kam se kam 2 letters).');
+                    uploadSubject.focus();
+                    return;
+                }
+                if (!examVal) {
+                    showUploadError('Please paper / exam type enter karein.');
+                    uploadExamCustom.focus();
+                    return;
+                }
+                if (!selectedPdfFile) {
+                    showUploadError('Please upload karne ke liye koi .pdf file choose karein.');
+                    return;
+                }
+
+                // Instant client-side cooldown & offensive/sexual/spam check (server enforces the same + deep PDF check)
+                const nowMs = Date.now();
+                if (nowMs - lastUploadAt < PYQ_UPLOAD_COOLDOWN_MS) {
+                    const waitSec = Math.ceil((PYQ_UPLOAD_COOLDOWN_MS - (nowMs - lastUploadAt)) / 1000);
+                    showUploadError(`Please agla PYQ upload karne se pehle ${waitSec} second ruk jayein.`);
+                    return;
+                }
+
+                const cleanFileTitle = String(selectedPdfFile.name || '').replace(/\.pdf$/i, '');
+                const modError =
+                    checkFieldModeration(subjectVal, 'Subject Name', true) ||
+                    checkFieldModeration(examVal, 'Paper / Exam Type', false) ||
+                    checkFieldModeration(contributorVal, 'Your Name', false) ||
+                    checkFieldModeration(cleanFileTitle, 'PDF File Name', false);
+                if (modError) {
+                    showUploadError(modError);
+                    return;
+                }
+
+                setUploadingState(true, 'PDF verify & read ho rahi hai...');
+                const controller = 'AbortController' in window ? new AbortController() : null;
+                const timeoutId = controller ? setTimeout(() => controller.abort(), 35000) : null;
+
+                try {
+                    const base64Data = await readFileAsBase64(selectedPdfFile);
+                    setUploadingState(true, 'Google Drive me upload ho rahi hai...');
+
+                    const payload = {
+                        branch: branchVal,
+                        specialization: specVal,
+                        semester: semVal,
+                        subject: subjectVal,
+                        year: yearVal,
+                        examType: examVal,
+                        contributor: contributorVal,
+                        website: uploadWebsite ? uploadWebsite.value : '',
+                        fileName: selectedPdfFile.name,
+                        fileData: base64Data
+                    };
+
+                    // Using text/plain keeps this a CORS-simple POST so Google Apps Script runs without preflight error
+                    const response = await fetch(PYQ_DRIVE_API_URL, {
+                        method: 'POST',
+                        redirect: 'follow',
+                        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                        body: JSON.stringify(payload),
+                        signal: controller ? controller.signal : undefined
+                    });
+
+                    const rawText = await response.text();
+                    let result;
+                    try {
+                        result = JSON.parse(rawText);
+                    } catch (parseErr) {
+                        if (/doPost|not found/i.test(rawText) || /<html/i.test(rawText)) {
+                            throw new Error('NOT_DEPLOYED');
+                        }
+                        throw new Error('Server se unexpected response aaya. Dobara try karein.');
+                    }
+
+                    if (!result || result.ok === false) {
+                        throw new Error((result && result.error) || 'Upload fail ho gaya. Dobara try karein.');
+                    }
+
+                    const isPending = Boolean(result.pendingApproval);
+                    const savedFile = result.file || {};
+                    lastUploadAt = Date.now();
+                    lastUploadedPath = Array.isArray(savedFile.path) ? savedFile.path : [branchVal, specVal, semVal, subjectVal].filter(Boolean);
+
+                    // Optimistically attach the uploaded PDF into the live tree immediately (even if Apps Script cache takes a moment)
+                    const optimisticFileNode = {
+                        type: 'file',
+                        id: String(savedFile.id || ''),
+                        name: String(savedFile.name || `${yearVal} - ${examVal}`).trim(),
+                        fileName: String(savedFile.fileName || `${yearVal} - ${examVal}.pdf`).trim(),
+                        label: examVal,
+                        year: yearVal,
+                        size: String(savedFile.size || formatUploadBytes(selectedPdfFile.size)),
+                        content: contributorVal ? `Uploaded by ${contributorVal}` : 'Uploaded via DSMNRU Website',
+                        pdf_url: sanitizeHttpUrl(savedFile.pdf_url),
+                        download_url: sanitizeHttpUrl(savedFile.download_url) || sanitizeHttpUrl(savedFile.pdf_url),
+                        fromDrive: true
+                    };
+                    const optimisticTree = cloneTree(lastDriveNodes);
+                    let targetList = optimisticTree;
+                    for (let pIdx = 0; pIdx < lastUploadedPath.length; pIdx++) {
+                        const segName = lastUploadedPath[pIdx];
+                        const segKey = normalizeNodeKey(segName, pIdx);
+                        let foundFolder = targetList.find(n => n.type === 'folder' && normalizeNodeKey(n.name, pIdx) === segKey);
+                        if (!foundFolder) {
+                            foundFolder = { type: 'folder', name: segName, contents: [], fromDrive: true };
+                            targetList.push(foundFolder);
+                        }
+                        if (!Array.isArray(foundFolder.contents)) foundFolder.contents = [];
+                        targetList = foundFolder.contents;
+                    }
+                    if (optimisticFileNode.pdf_url) {
+                        targetList.push(optimisticFileNode);
+                        applyDriveTree(optimisticTree, true);
+                    }
+
+                    // Clear cached tree and refresh PYQ Hub from Drive
+                    try { localStorage.removeItem(PYQ_CACHE_KEY); } catch (storageErr) {}
+                    if (!isPending) {
+                        setTimeout(() => {
+                            syncPyqFromDrive({ forceRefresh: true, userInitiated: false });
+                        }, 1200);
+                    }
+
+                    uploadSuccessIcon.textContent = isPending ? '⏳' : '✓';
+                    uploadSuccessIcon.className = isPending
+                        ? 'w-14 h-14 mx-auto rounded-full bg-amber-100 text-amber-800 flex items-center justify-center text-2xl font-bold'
+                        : 'w-14 h-14 mx-auto rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center text-2xl font-bold';
+                    uploadSuccessTitle.textContent = isPending ? 'Submitted for Review!' : 'PYQ Uploaded!';
+                    uploadSuccessMsg.textContent = result.message || 'Thank you for contributing!';
+                    uploadSuccessPath.textContent = savedFile.displayPath || uploadPathPreview.textContent;
+
+                    const safeOpenUrl = sanitizeHttpUrl(savedFile.pdf_url);
+                    if (safeOpenUrl && !isPending) {
+                        uploadSuccessOpen.href = safeOpenUrl;
+                        uploadSuccessOpen.classList.remove('hidden');
+                    } else {
+                        uploadSuccessOpen.classList.add('hidden');
+                    }
+                    uploadSuccessViewHub.classList.toggle('hidden', isPending);
+
+                    uploadForm.classList.add('hidden');
+                    uploadSuccessView.classList.remove('hidden');
+                    setSelectedPdfFile(null);
+                } catch (err) {
+                    if (err && err.name === 'AbortError') {
+                        showUploadError('Upload me zyada time lag gaya (timeout). Internet speed check karein ya chhoti PDF try karein.');
+                    } else if (err && err.message === 'NOT_DEPLOYED') {
+                        showUploadError('Direct upload abhi activate nahi hua hai. Apps Script me naya Code.gs paste karke Deploy → Manage deployments → Edit (✏️) → New version par deploy karein.');
+                    } else if (err && /failed to fetch|load failed|networkerror/i.test(String(err.message || ''))) {
+                        showUploadError('Upload connect nahi ho paya. Check karein ki Apps Script me updated Code.gs "New version" aur "Who has access: Anyone" ke saath deploy hai.');
+                    } else {
+                        showUploadError((err && err.message) || 'Upload fail ho gaya. Dobara try karein.');
+                    }
+                } finally {
+                    if (timeoutId) clearTimeout(timeoutId);
+                    setUploadingState(false);
                 }
             });
 
-            // Initialize views (Premium Notes opens first)
-            renderCards(pyqData);
+            uploadSuccessAnother.addEventListener('click', () => {
+                uploadSuccessView.classList.add('hidden');
+                uploadForm.classList.remove('hidden');
+                if (uploadFormScroll) uploadFormScroll.scrollTop = 0;
+                showUploadError('');
+                setSelectedPdfFile(null);
+                populateUploadSubjects();
+                updateUploadPathPreview();
+            });
+
+            uploadSuccessViewHub.addEventListener('click', () => {
+                closeUploadModal();
+                window.switchTab('pyq');
+                if (lastUploadedPath.length > 1) {
+                    currentPath = lastUploadedPath.slice(0, -1);
+                }
+                renderCurrentPyqView();
+                showSyncNote('Thank you! Aapka uploaded PYQ niche subject card me add ho gaya hai.', 'success', 5000);
+                const el = document.getElementById('pyq-section');
+                if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
+
+            backButton.addEventListener('click', () => {
+                if (currentPath.length > 0) {
+                    currentPath.pop();
+                    renderCurrentPyqView();
+                }
+            });
+
+            // Initialize views (Premium Notes opens first) & kick off background Drive sync
+            renderCurrentPyqView();
             window.switchTab('notes');
+            syncPyqFromDrive({ forceRefresh: false, userInitiated: false });
 
             // --- Scroll Reveal Observer ---
             const revealObserver = new IntersectionObserver((entries) => {
